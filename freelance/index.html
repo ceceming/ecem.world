@@ -73,8 +73,7 @@
   .row { padding: 16px 0; border-bottom: 1px solid var(--rule); }
   .row .name { margin: 0 0 3px; font-size: 15px; }
   .row .scope { margin: 0; color: var(--dim); }
-  .row .hours { color: var(--faint); white-space: nowrap; }
-  .row .problem { margin: 0; }
+    .row .problem { margin: 0; }
   .price { font-size: 15px; white-space: nowrap; }
   .price small { display: block; font-size: 11px; color: var(--dim); }
   .group + .group { margin-top: 44px; }
@@ -115,7 +114,7 @@
   /* Phones: the way in stays on screen. */
   .dock { display: none; }
   @media (max-width: 760px) {
-    .enquire { margin-top: 2px; margin-left: 12px; }
+    .enquire { margin-top: 4px; }
     .dock { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--rule); text-align: center; }
     .dock .btn { width: 100%; }
     main { padding-bottom: 120px; }
@@ -129,6 +128,7 @@
     .row, .tl .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .price { text-align: left; }
     .price small { display: inline; margin-left: 6px; }
+    .price small:first-child { margin: 0 5px 0 0; }
     .row .problem { color: var(--fg); }
     .row .problem::before { content: "Solves: "; color: var(--faint); }
     .tl .row span:nth-child(2) { color: var(--dim); }
@@ -152,11 +152,11 @@
   <div class="intro">
     <h1><span>[ Freelance Services ]</span></h1>
     <p class="sub caps">Art Direction, Brand &amp; Web Design · Toronto, ON</p>
-    <p class="lead">Flat rates are fixed for the scope described and include 2 rounds of revisions. The hourly rate applies to extra revisions, added scope and small one-off requests. Estimated hours are shown.</p>
+    <p class="lead">Every project is quoted after a short discovery call. The prices below are where each service starts; your quote is fixed for the scope we agree and includes 2 rounds of revisions.</p>
     <ul class="facts caps">
-      <li>Hourly rate <b>$48/h</b></li>
       <li>Prices in <b>CAD</b></li>
-      <li><b>Introductory</b> rates</li>
+      <li><b>2 revision rounds</b> included</li>
+      <li>Quoted after a <b>discovery call</b></li>
     </ul>
     <div class="actions">
       <a class="btn" href="mailto:hello@ecem.world?subject=Project%20enquiry&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Start a project ]</a>
@@ -177,91 +177,91 @@
 
     <div class="group">
       <h3>Web Design</h3>
-      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Flat rate</span></div>
+      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Price</span></div>
       <div class="row">
-        <div><p class="name">Landing page</p><p class="scope">1 page, mobile-ready, contact or sign-up form, basic search setup (page titles, descriptions) <span class="hours">· ~20 h</span></p></div>
+        <div><p class="name">Landing page</p><p class="scope">1 page, mobile-ready, contact or sign-up form, basic search setup (page titles, descriptions)</p></div>
         <p class="problem">You need one clear page to explain the offer and collect leads, fast.</p>
-        <div class="price">$950<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Landing%20page&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$1,500<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Landing%20page&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Sign-up / waitlist page</p><p class="scope">1 page + email list connection (Mailchimp, Substack, Kit) <span class="hours">· ~12 h</span></p></div>
+        <div><p class="name">Sign-up / waitlist page</p><p class="scope">1 page + email list connection (Mailchimp, Substack, Kit)</p></div>
         <p class="problem">You're pre-launch and need to start building an audience now.</p>
-        <div class="price">$575<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Sign-up%20/%20waitlist%20page&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$950<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Sign-up%20/%20waitlist%20page&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Starter website</p><p class="scope">Up to 5 pages: Home, About, Services, Basic Blog, Contact <span class="hours">· ~40 h</span></p></div>
+        <div><p class="name">Starter website</p><p class="scope">Up to 5 pages: Home, About, Services, Basic Blog, Contact</p></div>
         <p class="problem">You have no site, or a DIY one that undersells you.</p>
-        <div class="price">$1,900<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Starter%20website&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$3,200<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Starter%20website&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Business / portfolio website</p><p class="scope">6–10 pages, blog + CMS, booking or gallery, basic search setup <span class="hours">· ~70 h</span></p></div>
+        <div><p class="name">Business / portfolio website</p><p class="scope">6–10 pages, blog + CMS, booking or gallery, basic search setup</p></div>
         <p class="problem">Your business has outgrown a starter site and needs room for content.</p>
-        <div class="price">$3,350<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Business%20/%20portfolio%20website&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$5,500<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Business%20/%20portfolio%20website&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Shopify store</p><p class="scope">Theme customization, up to 25 products, payments, shipping, launch <span class="hours">· ~60 h</span></p></div>
+        <div><p class="name">Shopify store</p><p class="scope">Theme customization, up to 25 products, payments, shipping, launch</p></div>
         <p class="problem">You want to start selling online without building from scratch.</p>
-        <div class="price">$2,900<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Shopify%20store&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$5,000<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Shopify%20store&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Custom e-commerce</p><p class="scope">Custom-designed Shopify store, 25+ products, collections, integrations <span class="hours">· ~100+ h</span></p></div>
+        <div><p class="name">Custom e-commerce</p><p class="scope">Custom-designed Shopify store, 25+ products, collections, integrations</p></div>
         <p class="problem">Your brand needs a store that looks and works unlike a template.</p>
-        <div class="price"><small>from</small>$4,800<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Custom%20e-commerce&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$8,500<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Custom%20e-commerce&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Website refresh</p><p class="scope">Redesign of an existing site, up to 4 pages <span class="hours">· ~30 h</span></p></div>
+        <div><p class="name">Website refresh</p><p class="scope">Redesign of an existing site, up to 4 pages</p></div>
         <p class="problem">Your site works but looks dated or off-brand.</p>
-        <div class="price">$1,450<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Website%20refresh&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$2,400<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Website%20refresh&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
         <div><p class="name">Website care plan</p><p class="scope">Monthly updates, edits, backups, up to 4 h/month</p></div>
         <p class="problem">You don't have time to keep the site current.</p>
-        <div class="price">$190<small>per month</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Website%20care%20plan&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$250<small>per month</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Website%20care%20plan&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
     </div>
 
     <div class="group">
       <h3>Substack for Founders</h3>
-      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Flat rate</span></div>
+      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Price</span></div>
       <div class="row">
-        <div><p class="name">Substack launch</p><p class="scope">Publication design (logo, header, colours), About page, welcome email, sections, first post written for you <span class="hours">· ~12 h</span></p></div>
+        <div><p class="name">Substack launch</p><p class="scope">Publication design (logo, header, colours), About page, welcome email, sections, first post written for you</p></div>
         <p class="problem">You want a newsletter but don't know where to start.</p>
-        <div class="price">$575<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20launch&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$950<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20launch&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Substack Lite</p><p class="scope">2 posts/month written for you, scheduling, basic engagement <span class="hours">· ~17 h/month</span></p></div>
+        <div><p class="name">Substack Lite</p><p class="scope">2 posts/month written for you, scheduling, basic engagement</p></div>
         <p class="problem">You need a steady presence without a big commitment.</p>
-        <div class="price">$815<small>per month</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20Lite&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$1,300<small>per month</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20Lite&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Substack Growth</p><p class="scope">4 weekly posts written for you, content curation, comments and Notes engagement, cross-promotion, monthly report <span class="hours">· ~30 h/month</span></p></div>
+        <div><p class="name">Substack Growth</p><p class="scope">4 weekly posts written for you, content curation, comments and Notes engagement, cross-promotion, monthly report</p></div>
         <p class="problem">Your venture needs consistent exposure but you have no time to write.</p>
-        <div class="price">$1,440<small>per month</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20Growth&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$2,400<small>per month</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20Growth&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
     </div>
 
     <div class="group">
       <h3>Brand Refresh</h3>
-      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Flat rate</span></div>
+      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Price</span></div>
       <div class="row">
-        <div><p class="name">Logo refresh</p><p class="scope">3 concepts, 2 revision rounds, final files for print and web <span class="hours">· ~30 h</span></p></div>
+        <div><p class="name">Logo refresh</p><p class="scope">3 concepts, 2 revision rounds, final files for print and web</p></div>
         <p class="problem">Your logo looks dated or doesn't fit where the brand is going.</p>
-        <div class="price">$1,440<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Logo%20refresh&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$2,400<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Logo%20refresh&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Brand refresh package</p><p class="scope">Logo, colour palette, typography, mini brand guide <span class="hours">· ~55 h</span></p></div>
+        <div><p class="name">Brand refresh package</p><p class="scope">Logo, colour palette, typography, mini brand guide</p></div>
         <p class="problem">Your brand looks inconsistent across channels.</p>
-        <div class="price">$2,640<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Brand%20refresh%20package&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$4,400<br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Brand%20refresh%20package&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Packaging design</p><p class="scope">Per SKU, dieline layout, print-ready files <span class="hours">· ~15 h</span></p></div>
+        <div><p class="name">Packaging design</p><p class="scope">Per SKU, dieline layout, print-ready files</p></div>
         <p class="problem">Your product doesn't stand out on the shelf or online.</p>
-        <div class="price">$720<small>per SKU</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Packaging%20design&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$1,200<small>per SKU</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Packaging%20design&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
       <div class="row">
-        <div><p class="name">Merch design</p><p class="scope">Per item (t-shirt, tote, cap, stickers), print-ready files <span class="hours">· ~5 h</span></p></div>
+        <div><p class="name">Merch design</p><p class="scope">Per item (t-shirt, tote, cap, stickers), print-ready files</p></div>
         <p class="problem">You want merch that feels like the brand, not a template.</p>
-        <div class="price">$240<small>per item</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Merch%20design&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
+        <div class="price"><small>from</small>$400<small>per item</small><br><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Merch%20design&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Enquire</a></div>
       </div>
     </div>
   </section>
@@ -307,13 +307,13 @@
   <section id="terms" aria-labelledby="h-terms">
     <h2 id="h-terms">Terms</h2>
     <dl class="terms">
-      <dt>Revisions</dt><dd>2 rounds included per deliverable. Extra rounds are billed at $48/h.</dd>
+      <dt>Revisions</dt><dd>2 rounds included per deliverable. Extra rounds are quoted separately, with approval first.</dd>
       <dt>Third-party costs</dt><dd>Shopify plans, domains, hosting, paid apps, fonts, stock images and printing are paid by the client directly.</dd>
       <dt>Ownership</dt><dd>Full rights to final deliverables transfer to the client once paid in full. Unused concepts and working files stay with the designer.</dd>
       <dt>Portfolio use</dt><dd>The designer may show the finished work in her portfolio and on social media unless agreed otherwise in writing.</dd>
       <dt>Client responsibilities</dt><dd>Provide content, brand assets, logins and feedback on time. Delays over 2 weeks may move the project to the next open slot.</dd>
-      <dt>Out of scope</dt><dd>Anything not listed is quoted separately or billed at $48/h, with approval first.</dd>
-      <dt>Cancellation</dt><dd>The deposit is non-refundable. If the client cancels mid-project, completed work is billed at the hourly rate.</dd>
+      <dt>Out of scope</dt><dd>Anything not in the agreed quote is quoted separately, with approval first.</dd>
+      <dt>Cancellation</dt><dd>The deposit is non-refundable. If the client cancels mid-project, the work completed so far is billed.</dd>
       <dt>Substack content</dt><dd>Posts are written by the designer in the client's voice and approved by the client before publishing. Growth results are not guaranteed.</dd>
     </dl>
   </section>
