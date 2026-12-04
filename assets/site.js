@@ -103,7 +103,7 @@
       // when scrolled near (see watchVideos), then autoplay as usual.
       inner = `<video ${eager ? 'src' : 'data-src'}="${esc(light)}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''}
         ${light !== full ? `onerror="if(this.getAttribute('src')&&!this.dataset.full){this.dataset.full=1;this.src='${esc(full)}'}"` : ''}
-        autoplay muted loop playsinline preload="${eager ? 'metadata' : 'none'}" aria-label="${esc(m.alt)}"></video>`;
+        autoplay muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="${eager ? 'metadata' : 'none'}" aria-label="${esc(m.alt)}"></video>`;
     } else if (m.type === 'html') {
       // An HTML piece runs sealed off from the site (no access to its pages
       // or to the studio's sign-in), and loads only when scrolled near.
@@ -154,6 +154,13 @@
     });
   }
   new MutationObserver(() => watchVideos()).observe(document.documentElement, { childList: true, subtree: true });
+
+  // The work shown here isn't offered for download: no right-click "Save
+  // as", no dragging images out, no long-press save on phones (with the CSS
+  // in site.css). Links, text and the CV download are unaffected.
+  const MEDIA = 'img, video, picture, .frame, .w-cover, #lightbox, .portrait';
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest(MEDIA)) e.preventDefault(); });
+  document.addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest('img, video')) e.preventDefault(); });
 
   const badge = (p) => (PREVIEW && p.status !== 'published' ? `<span class="badge">${esc(p.status)}</span>` : '');
 
@@ -478,7 +485,7 @@
     const stage = lightbox.querySelector('.lb-stage');
     stage.innerHTML = img
       ? `<img src="${esc(img.getAttribute('src'))}" alt="${esc(img.alt)}">`
-      : `<video src="${esc(vid.getAttribute('src') || vid.dataset.src)}" autoplay loop playsinline controls></video>`;
+      : `<video src="${esc(vid.getAttribute('src') || vid.dataset.src)}" autoplay loop playsinline controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture></video>`;
     if (vid) stage.querySelector('video').muted = vid.muted;
     const count = lightbox.querySelector('.lb-count');
     if (count) count.textContent = `${at + 1} / ${gallery.length}`;
