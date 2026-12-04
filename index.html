@@ -147,7 +147,9 @@
      orbit and leave with it. */
   .top {
     position: fixed; left: 0; right: 0; top: 0; z-index: 12;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px;
+    /* Boxes sized by importance: PORTFOLIO longest, CONTACT shortest;
+       then Instagram and LinkedIn as icons at the right. */
+    display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.4fr) minmax(0, 1.5fr) minmax(0, 1.15fr) auto; gap: 0 14px; align-items: stretch;
     padding: 14px 16px 0;
     opacity: 0; transition: opacity 900ms ease 300ms;
   }
@@ -161,11 +163,25 @@
   }
   .top a:hover { border-color: #fff; background: #111; }
   .top .short { display: none; }
+  .top .icons { display: flex; align-items: center; gap: 16px; padding: 0 2px 0 6px; }
+  .top a.icon { border: 0; padding: 0; background: none; width: 20px; height: 20px; display: block; opacity: 0.85; transition: opacity 200ms ease; overflow: visible; }
+  .top a.icon:hover { opacity: 1; background: none; }
+  .top a.icon svg { width: 100%; height: 100%; display: block; }
   @media (max-width: 600px) {
-    .top { gap: 0 8px; padding: 10px 12px 0; }
-    .top a { font-size: 10px; letter-spacing: 0.08em; padding: 7px 4px; }
+    .top { gap: 0 6px; padding: 10px 12px 0; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.25fr) minmax(0, 1fr) auto auto; }
+    .top a[href^="mailto"] { padding: 7px 5px; letter-spacing: 0.04em; }
+    .top a { font-size: 9.5px; letter-spacing: 0.06em; padding: 7px 3px; }
+    .top .icons { gap: 10px; padding: 0 0 0 4px; }
+    .top a.icon { width: 17px; height: 17px; }
     .top .long { display: none; }
     .top .short { display: inline; }
+  }
+  @media (max-width: 340px) {
+    .top { gap: 0 4px; padding: 10px 8px 0; }
+    .top a { font-size: 8.5px; letter-spacing: 0.03em; padding: 7px 2px; }
+    .top a[href^="mailto"] { padding: 7px 3px; letter-spacing: 0.02em; }
+    .top .icons { gap: 8px; padding-left: 2px; }
+    .top a.icon { width: 15px; height: 15px; }
   }
   .leaving .top { opacity: 0 !important; transition: opacity 380ms ease !important; }
   .no-anim .top { transition: none !important; }
@@ -186,6 +202,10 @@
   <a href="/freelance/"><span class="long">Freelance Services</span><span class="short">Freelance</span></a>
   <a href="/cv/">CV</a>
   <a href="mailto:hello@ecem.world">Contact</a>
+  <span class="icons">
+    <a class="icon" href="https://www.instagram.com/ecem.zip/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="icon" href="https://www.linkedin.com/in/ecem-%C3%B6zt%C3%BCrk/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="4.9" r="2.3"/><path d="M10 9h3.8v1.7c.6-1.1 2-2 3.9-2 3.3 0 4.3 2.1 4.3 5.2V21h-4v-6.3c0-1.6-.4-2.7-1.9-2.7-1.6 0-2.1 1.2-2.1 2.8V21h-4z"/></svg></a>
+  </span>
 </nav>
 
 <main class="sky" aria-label="ecem.world">
@@ -206,9 +226,7 @@
   const BODIES = [
     { ring: 0, label: '[ PORTFOLIO ]', href: '/portfolio/', mark: true, big: true, at: -24 },
     { ring: 0, label: '[ I WILL DESIGN & SUPPLY YOUR MERCH ]', href: '/merch/', mark: true, at: 45 },
-    { ring: 1, label: '[ INSTAGRAM ]', href: 'https://www.instagram.com/ecem.zip/', away: true, at: -74 },
     { ring: 1, label: '[ FREELANCE SERVICES ]', href: '/freelance/', mark: true, at: -42 },
-    { ring: 2, label: '[ LINKEDIN ]', href: 'https://www.linkedin.com/in/ecem-%C3%B6zt%C3%BCrk/', away: true, at: 88 },
     { ring: 2, label: '[ EMAIL ME ]', href: 'mailto:hello@ecem.world', at: 62 },
     { ring: 2, label: '[ CV ]', href: '/cv/', at: 40 },
     { ring: 2, label: '[ ME ]', href: '/portfolio/#/about', at: -40 },
