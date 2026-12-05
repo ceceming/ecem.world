@@ -123,7 +123,8 @@
 
   /* What I offer: three cards, side by side on desktop, stacked on phones. */
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-  .card { border: 1px solid rgba(255, 255, 255, 0.35); padding: 26px 24px 24px; display: flex; flex-direction: column; }
+  .card { border: 1px solid rgba(255, 255, 255, 0.35); padding: 26px 24px 24px; display: flex; flex-direction: column;; transition: box-shadow 300ms ease, border-color 300ms ease; }
+  .card:hover { border-color: #fff; box-shadow: 0 0 22px rgba(255, 255, 255, 0.28), 0 0 2px rgba(255, 255, 255, 0.6); }
   .card h3 { margin: 0 0 8px; font-size: 26px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
   .card-line { margin: 0 0 18px; color: var(--dim); }
   .offer { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--rule); }
@@ -132,7 +133,7 @@
   .when { color: var(--faint); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; align-self: center; }
   .o-desc { grid-column: 1 / -1; color: var(--dim); font-size: 12px; }
   .card-btn { margin-top: auto; align-self: flex-start; }
-  #services .note { margin-top: 18px; }
+  #services .note, #good-to-know .note { margin-top: 16px; }
   @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } .card h3 { font-size: 22px; } }
 
   /* Phones: every row stacks; the price sits under the service. */
@@ -181,13 +182,23 @@
   <nav class="index caps" aria-label="On this page">
     <a href="#services">What I offer</a>
     <a href="#process">Process</a>
-    <a href="#payment">Payment</a>
-    <a href="#terms">Terms</a>
+    <a href="#good-to-know">Good to know</a>
   </nav>
 
   <section id="services" aria-labelledby="h-services">
     <h2 id="h-services">What I offer</h2>
     <div class="cards">
+      <article class="card" aria-labelledby="c-brand">
+        <h3 id="c-brand">Branding</h3>
+        <p class="card-line">A look that fits where your brand is going, on screen and on the shelf.</p>
+        <ul class="offer">
+          <li><span class="o-name">Logo refresh</span><span class="when">2–3 weeks</span><span class="o-desc">Three concepts, final files for print and web</span></li>
+          <li><span class="o-name">Brand refresh package</span><span class="when">4–5 weeks</span><span class="o-desc">Logo, colours, type and a mini brand guide</span></li>
+          <li><span class="o-name">Packaging design</span><span class="when">1–3 weeks</span><span class="o-desc">Per product, print-ready to your printer’s specs</span></li>
+          <li><span class="o-name">Merch design</span><span class="when">1–3 weeks</span><span class="o-desc">T-shirts, totes, caps and stickers</span></li>
+        </ul>
+        <a class="btn card-btn" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Branding&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Ask for a quote ]</a>
+      </article>
       <article class="card" aria-labelledby="c-web">
         <h3 id="c-web">Web Design</h3>
         <p class="card-line">Sites and stores that say what you do, and sell it.</p>
@@ -214,17 +225,6 @@
         </ul>
         <a class="btn card-btn" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Social%20Media&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Ask for a quote ]</a>
       </article>
-      <article class="card" aria-labelledby="c-brand">
-        <h3 id="c-brand">Brand</h3>
-        <p class="card-line">A look that fits where your brand is going, on screen and on the shelf.</p>
-        <ul class="offer">
-          <li><span class="o-name">Logo refresh</span><span class="when">2–3 weeks</span><span class="o-desc">Three concepts, final files for print and web</span></li>
-          <li><span class="o-name">Brand refresh package</span><span class="when">4–5 weeks</span><span class="o-desc">Logo, colours, type and a mini brand guide</span></li>
-          <li><span class="o-name">Packaging design</span><span class="when">1–3 weeks</span><span class="o-desc">Per product, print-ready to your printer’s specs</span></li>
-          <li><span class="o-name">Merch design</span><span class="when">1–3 weeks</span><span class="o-desc">T-shirts, totes, caps and stickers</span></li>
-        </ul>
-        <a class="btn card-btn" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Brand&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Ask for a quote ]</a>
-      </article>
     </div>
     <p class="note">Work starts once the deposit is paid and all content (text, photos, logins) has been sent. Timelines assume feedback within 3 business days.</p>
   </section>
@@ -240,29 +240,16 @@
     </ol>
   </section>
 
-  <section id="payment" aria-labelledby="h-payment">
-    <h2 id="h-payment">Payment Terms</h2>
+  <section id="good-to-know" aria-labelledby="h-know">
+    <h2 id="h-know">Good to know</h2>
     <dl class="terms">
-      <dt>Deposit</dt><dd>50% upfront to book the project; 50% on final delivery or launch. Larger projects: 40% deposit, 30% at design approval, 30% at launch.</dd>
-      <dt>Monthly plans</dt><dd>Billed on the 1st of each month, in advance. Minimum 3 months; cancel with 30 days' notice.</dd>
-      <dt>Due date</dt><dd>Invoices are due within 14 days.</dd>
-      <dt>Late payments</dt><dd>1.5% per month on overdue balances; work pauses after 14 days overdue.</dd>
-      <dt>Payment methods</dt><dd>Interac e-Transfer or bank transfer; credit card via Stripe (+3% processing).</dd>
+      <dt>Payment</dt><dd>50% to book, 50% at launch; larger projects in three stages. Monthly plans are billed in advance, 3 months minimum.</dd>
+      <dt>Revisions</dt><dd>2 rounds included. Anything extra is quoted first.</dd>
+      <dt>Outside costs</dt><dd>Hosting, domains, paid apps, fonts, stock images and printing are paid by you directly.</dd>
+      <dt>Ownership</dt><dd>The final work is yours once paid in full. I may show it in my portfolio unless we agree otherwise.</dd>
+      <dt>Cancellation</dt><dd>The deposit isn't refundable; work done so far is billed.</dd>
     </dl>
-  </section>
-
-  <section id="terms" aria-labelledby="h-terms">
-    <h2 id="h-terms">Terms</h2>
-    <dl class="terms">
-      <dt>Revisions</dt><dd>2 rounds included per deliverable. Extra rounds are quoted separately, with approval first.</dd>
-      <dt>Third-party costs</dt><dd>Shopify plans, domains, hosting, paid apps, fonts, stock images and printing are paid by the client directly.</dd>
-      <dt>Ownership</dt><dd>Full rights to final deliverables transfer to the client once paid in full. Unused concepts and working files stay with the designer.</dd>
-      <dt>Portfolio use</dt><dd>The designer may show the finished work in her portfolio and on social media unless agreed otherwise in writing.</dd>
-      <dt>Client responsibilities</dt><dd>Provide content, brand assets, logins and feedback on time. Delays over 2 weeks may move the project to the next open slot.</dd>
-      <dt>Out of scope</dt><dd>Anything not in the agreed quote is quoted separately, with approval first.</dd>
-      <dt>Cancellation</dt><dd>The deposit is non-refundable. If the client cancels mid-project, the work completed so far is billed.</dd>
-      <dt>Substack content</dt><dd>Posts are written by the designer in the client's voice and approved by the client before publishing. Growth results are not guaranteed.</dd>
-    </dl>
+    <p class="note">Full terms come with your written quote.</p>
   </section>
 
   <div class="cta" id="contact">
