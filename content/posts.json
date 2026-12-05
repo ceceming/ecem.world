@@ -184,6 +184,15 @@
           "feed": true
         },
         {
+          "type": "video",
+          "src": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0.mp4",
+          "w": 1920,
+          "h": 1080,
+          "alt": "",
+          "poster": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0-poster.webp",
+          "feed": true
+        },
+        {
           "type": "image",
           "src": "media/mvoneg/products-200-draft02-z927.webp",
           "w": 1080,
