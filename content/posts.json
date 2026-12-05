@@ -1,6 +1,13 @@
 {
   "posts": [
     {
+      "id": "g70qei",
+      "type": "writing",
+      "status": "published",
+      "slug": "brands-need-artists-like-real-art",
+      "substack": "https://luckbug.substack.com/p/brands-need-artists-like-real-art"
+    },
+    {
       "id": "vnost",
       "type": "project",
       "status": "published",
