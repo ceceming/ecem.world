@@ -110,9 +110,14 @@ async function fromApi(base) {
 
 // Third route: rss2json.com reads the feed from its own servers, which
 // Substack does not challenge, and hands it back as JSON. Free, no key, and
-// refreshed about hourly — the same rhythm as this script.
+// asked for a fresh read every time (see below).
 async function fromService(feed) {
-  const data = JSON.parse(await get(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}`));
+  // rss2json keeps a copy of each feed and serves that (refreshing it only
+  // afterwards), so a new post could wait a whole extra run. A different
+  // address each time (Substack ignores the extra parameter) makes it read
+  // the feed afresh.
+  const fresh = `${feed}${feed.includes('?') ? '&' : '?'}t=${Date.now()}`;
+  const data = JSON.parse(await get(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(fresh)}`));
   if (data.status !== 'ok' || !data.items || !data.items.length) throw new Error(`rss2json: ${data.message || 'no posts'}`);
   return data.items.map((i) => {
     const html = i.content || '';
