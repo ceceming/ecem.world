@@ -120,6 +120,21 @@
     main { padding-bottom: 120px; }
   }
 
+
+  /* What I offer: three cards, side by side on desktop, stacked on phones. */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .card { border: 1px solid rgba(255, 255, 255, 0.35); padding: 26px 24px 24px; display: flex; flex-direction: column; }
+  .card h3 { margin: 0 0 8px; font-size: 26px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
+  .card-line { margin: 0 0 18px; color: var(--dim); }
+  .offer { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--rule); }
+  .offer li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .o-name { font-size: 14px; }
+  .when { color: var(--faint); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; align-self: center; }
+  .o-desc { grid-column: 1 / -1; color: var(--dim); font-size: 12px; }
+  .card-btn { margin-top: auto; align-self: flex-start; }
+  #services .note { margin-top: 18px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } .card h3 { font-size: 22px; } }
+
   /* Phones: every row stacks; the price sits under the service. */
   @media (max-width: 760px) {
     .intro { padding: 48px 0 32px; }
@@ -165,7 +180,6 @@
 
   <nav class="index caps" aria-label="On this page">
     <a href="#services">What I offer</a>
-    <a href="#timelines">Timelines</a>
     <a href="#process">Process</a>
     <a href="#payment">Payment</a>
     <a href="#terms">Terms</a>
@@ -173,112 +187,46 @@
 
   <section id="services" aria-labelledby="h-services">
     <h2 id="h-services">What I offer</h2>
-
-    <div class="group">
-      <h3>Web Design</h3>
-      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Quote</span></div>
-      <div class="row">
-        <div><p class="name">Landing page</p><p class="scope">1 page, mobile-ready, contact or sign-up form, basic search setup (page titles, descriptions)</p></div>
-        <p class="problem">You need one clear page to explain the offer and collect leads, fast.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Landing%20page&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Sign-up / waitlist page</p><p class="scope">1 page + email list connection (Mailchimp, Substack, Kit)</p></div>
-        <p class="problem">You're pre-launch and need to start building an audience now.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Sign-up%20/%20waitlist%20page&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Starter website</p><p class="scope">Up to 5 pages: Home, About, Services, Basic Blog, Contact</p></div>
-        <p class="problem">You have no site, or a DIY one that undersells you.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Starter%20website&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Business / portfolio website</p><p class="scope">6–10 pages, blog + CMS, booking or gallery, basic search setup</p></div>
-        <p class="problem">Your business has outgrown a starter site and needs room for content.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Business%20/%20portfolio%20website&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Shopify store</p><p class="scope">Theme customization, up to 25 products, payments, shipping, launch</p></div>
-        <p class="problem">You want to start selling online without building from scratch.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Shopify%20store&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Custom e-commerce</p><p class="scope">Custom-designed Shopify store, 25+ products, collections, integrations</p></div>
-        <p class="problem">Your brand needs a store that looks and works unlike a template.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Custom%20e-commerce&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Website refresh</p><p class="scope">Redesign of an existing site, up to 4 pages</p></div>
-        <p class="problem">Your site works but looks dated or off-brand.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Website%20refresh&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Website care plan</p><p class="scope">Monthly updates, edits, backups, up to 4 h/month</p></div>
-        <p class="problem">You don't have time to keep the site current.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Website%20care%20plan&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
+    <div class="cards">
+      <article class="card" aria-labelledby="c-web">
+        <h3 id="c-web">Web Design</h3>
+        <p class="card-line">Sites and stores that say what you do, and sell it.</p>
+        <ul class="offer">
+          <li><span class="o-name">Landing page</span><span class="when">1–2 weeks</span><span class="o-desc">One clear page with a contact or sign-up form</span></li>
+          <li><span class="o-name">Sign-up / waitlist page</span><span class="when">1–2 weeks</span><span class="o-desc">Start building your list before launch</span></li>
+          <li><span class="o-name">Starter website</span><span class="when">3–4 weeks</span><span class="o-desc">Up to 5 pages, with a simple blog</span></li>
+          <li><span class="o-name">Business / portfolio website</span><span class="when">5–7 weeks</span><span class="o-desc">6–10 pages, blog, booking or gallery</span></li>
+          <li><span class="o-name">Shopify store</span><span class="when">4–6 weeks</span><span class="o-desc">Up to 25 products, payments and shipping</span></li>
+          <li><span class="o-name">Custom e-commerce</span><span class="when">8–12 weeks</span><span class="o-desc">A store designed from scratch, 25+ products</span></li>
+          <li><span class="o-name">Website refresh</span><span class="o-desc">A new look for an existing site</span></li>
+          <li><span class="o-name">Website care plan</span><span class="when">Monthly</span><span class="o-desc">Monthly updates, edits and backups</span></li>
+        </ul>
+        <a class="btn card-btn" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Web%20Design&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Ask for a quote ]</a>
+      </article>
+      <article class="card" aria-labelledby="c-social">
+        <h3 id="c-social">Social Media</h3>
+        <p class="card-line">A steady, on-brand presence, designed and written for you.</p>
+        <ul class="offer">
+          <li><span class="o-name">Social media content</span><span class="o-desc">Instagram posts, reels and templates in your look</span></li>
+          <li><span class="o-name">Substack launch</span><span class="when">1–2 weeks</span><span class="o-desc">Publication design, welcome email and your first post</span></li>
+          <li><span class="o-name">Substack Lite</span><span class="when">Monthly</span><span class="o-desc">Two posts a month, written for you</span></li>
+          <li><span class="o-name">Substack Growth</span><span class="when">Monthly</span><span class="o-desc">Weekly posts, engagement and a monthly report</span></li>
+        </ul>
+        <a class="btn card-btn" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Social%20Media&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Ask for a quote ]</a>
+      </article>
+      <article class="card" aria-labelledby="c-brand">
+        <h3 id="c-brand">Brand</h3>
+        <p class="card-line">A look that fits where your brand is going, on screen and on the shelf.</p>
+        <ul class="offer">
+          <li><span class="o-name">Logo refresh</span><span class="when">2–3 weeks</span><span class="o-desc">Three concepts, final files for print and web</span></li>
+          <li><span class="o-name">Brand refresh package</span><span class="when">4–5 weeks</span><span class="o-desc">Logo, colours, type and a mini brand guide</span></li>
+          <li><span class="o-name">Packaging design</span><span class="when">1–3 weeks</span><span class="o-desc">Per product, print-ready to your printer’s specs</span></li>
+          <li><span class="o-name">Merch design</span><span class="when">1–3 weeks</span><span class="o-desc">T-shirts, totes, caps and stickers</span></li>
+        </ul>
+        <a class="btn card-btn" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Brand&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Ask for a quote ]</a>
+      </article>
     </div>
-
-    <div class="group">
-      <h3>Substack for Founders</h3>
-      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Quote</span></div>
-      <div class="row">
-        <div><p class="name">Substack launch</p><p class="scope">Publication design (logo, header, colours), About page, welcome email, sections, first post written for you</p></div>
-        <p class="problem">You want a newsletter but don't know where to start.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20launch&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Substack Lite</p><p class="scope">2 posts/month written for you, scheduling, basic engagement</p></div>
-        <p class="problem">You need a steady presence without a big commitment.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20Lite&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Substack Growth</p><p class="scope">4 weekly posts written for you, content curation, comments and Notes engagement, cross-promotion, monthly report</p></div>
-        <p class="problem">Your venture needs consistent exposure but you have no time to write.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Substack%20Growth&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-    </div>
-
-    <div class="group">
-      <h3>Brand Refresh</h3>
-      <div class="head caps" aria-hidden="true"><span>Service</span><span>Problem solved</span><span>Quote</span></div>
-      <div class="row">
-        <div><p class="name">Logo refresh</p><p class="scope">3 concepts, 2 revision rounds, final files for print and web</p></div>
-        <p class="problem">Your logo looks dated or doesn't fit where the brand is going.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Logo%20refresh&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Brand refresh package</p><p class="scope">Logo, colour palette, typography, mini brand guide</p></div>
-        <p class="problem">Your brand looks inconsistent across channels.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Brand%20refresh%20package&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Packaging design</p><p class="scope">Per SKU, dieline layout, print-ready files</p></div>
-        <p class="problem">Your product doesn't stand out on the shelf or online.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Packaging%20design&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-      <div class="row">
-        <div><p class="name">Merch design</p><p class="scope">Per item (t-shirt, tote, cap, stickers), print-ready files</p></div>
-        <p class="problem">You want merch that feels like the brand, not a template.</p>
-        <div class="price"><a class="enquire" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Merch%20design&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">Ask for a quote</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="timelines" class="tl" aria-labelledby="h-tl">
-    <h2 id="h-tl">Timelines &amp; Deliverables</h2>
     <p class="note">Work starts once the deposit is paid and all content (text, photos, logins) has been sent. Timelines assume feedback within 3 business days.</p>
-    <div class="head caps" aria-hidden="true"><span>Service</span><span>Typical timeline</span><span>What you receive</span></div>
-    <div class="row"><span>Landing or sign-up page</span><span>1–2 weeks</span><span>Live page, form connected, 1 walkthrough call</span></div>
-    <div class="row"><span>Starter website</span><span>3–4 weeks</span><span>Live site, blog set up, CMS training video</span></div>
-    <div class="row"><span>Business / portfolio website</span><span>5–7 weeks</span><span>Live site, basic search setup, CMS training</span></div>
-    <div class="row"><span>Shopify store</span><span>4–6 weeks</span><span>Live store, products loaded, payments and shipping tested</span></div>
-    <div class="row"><span>Custom e-commerce</span><span>8–12 weeks</span><span>Custom store design, launch support for 2 weeks</span></div>
-    <div class="row"><span>Substack launch</span><span>1–2 weeks</span><span>Designed publication, welcome email, first post live</span></div>
-    <div class="row"><span>Substack monthly plans</span><span>Ongoing, monthly</span><span>Posts on schedule, monthly engagement report</span></div>
-    <div class="row"><span>Logo refresh</span><span>2–3 weeks</span><span>Logo files (SVG, PNG, PDF), colour and mono versions</span></div>
-    <div class="row"><span>Brand refresh package</span><span>4–5 weeks</span><span>Logo suite, palette, fonts, brand guide PDF</span></div>
-    <div class="row"><span>Packaging / merch</span><span>1–3 weeks per item</span><span>Print-ready files to the printer's specs</span></div>
   </section>
 
   <section id="process" aria-labelledby="h-process">
