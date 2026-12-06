@@ -23,7 +23,8 @@
     --faint: rgba(255, 255, 255, 0.3);
     --rule: rgba(255, 255, 255, 0.16);
     --font: "Jost", Helvetica, Arial, sans-serif;
-    --hl: linear-gradient(90deg, hsl(150 85% 55% / 0.2), hsl(220 85% 55% / 0.2));
+    --hl: #f2eee4;   /* paper white: the highlight behind bracketed titles */
+    --ink: #111;
     --pad: 18px;
   }
   * { box-sizing: border-box; }
@@ -50,7 +51,7 @@
   /* Opening. */
   .intro { padding: 72px 0 40px; }
   h1 { margin: 0 0 20px; font-size: clamp(20px, 4vw, 34px); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
-  h1 span { background: var(--hl); padding: 2px 10px; }
+  h1 span { background: var(--hl); color: var(--ink); padding: 2px 10px; }
   .intro .sub { margin: 0 0 28px; color: var(--dim); }
   .intro .lead { margin: 0; max-width: 40em; font-size: 16px; line-height: 1.5; }
   .facts { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--dim); }
@@ -97,15 +98,15 @@
   /* The way in. */
   .cta { margin-top: 80px; padding: 40px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: center; }
   .cta p { margin: 0 0 18px; color: var(--dim); }
-  .cta a { display: inline-block; font-size: clamp(15px, 2.4vw, 20px); letter-spacing: 0.08em; text-transform: uppercase; background: var(--hl); padding: 6px 14px; transition: background 200ms ease; }
-  .cta a:hover { background: linear-gradient(90deg, hsl(150 85% 55% / 0.34), hsl(220 85% 55% / 0.34)); }
+  .cta a { display: inline-block; font-size: clamp(15px, 2.4vw, 20px); letter-spacing: 0.08em; text-transform: uppercase; background: var(--hl); color: var(--ink); padding: 6px 14px; transition: background 200ms ease; }
+  .cta a:hover { background: #fff; }
   .cta .fine { margin: 22px 0 0; color: var(--faint); }
 
 
   /* Ways in: the main button, a quieter link, and per-service enquiries. */
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin: 32px 0 0; }
-  .btn { display: inline-block; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--hl); padding: 8px 14px; transition: background 200ms ease; }
-  .btn:hover { background: linear-gradient(90deg, hsl(150 85% 55% / 0.34), hsl(220 85% 55% / 0.34)); }
+  .btn { display: inline-block; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--hl); color: var(--ink); padding: 8px 14px; transition: background 200ms ease; }
+  .btn:hover { background: #fff; }
   .enquire { display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--faint); transition: color 150ms ease, border-color 150ms ease; }
   .enquire:hover { color: var(--fg); border-bottom-color: var(--fg); }
   .copy { margin-left: 10px; color: var(--dim); font: inherit; letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; background: none; border: 0; border-bottom: 1px solid var(--faint); padding: 0; cursor: pointer; }

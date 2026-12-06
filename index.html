@@ -111,7 +111,7 @@
   .settled .body.on { opacity: var(--o, 1); }
   /* The two main destinations: highlighted, the text staying white. */
   /* Its colour drifts slowly round the spectrum, deep enough for white text. */
-  .body.mark .label { background: var(--hl, rgba(15, 138, 60, 0.2)); padding: 2px 6px; }
+  .body.mark .label { background: #f2eee4; color: #111; padding: 2px 6px; }
   /* [ PORTFOLIO ]: the main door, set larger. */
   .body.big .label { font-size: 1.45em; }
   .body .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--fg); flex: none; transition: transform 200ms ease; }
@@ -389,8 +389,6 @@
       }
       path.setAttribute('d', d + 'Z');
     });
-    // The highlight's colour: a slow, subtle drift round the spectrum.
-    const hue = (140 + clock * 2.4) % 360;   // one round of colours in about 2½ minutes
     BODIES.forEach((b, i) => {
       const r = RINGS[b.ring];
       const ang = phone ? (b.at * Math.PI) / 180 : b.phase + (r.dir * ringT[b.ring] * Math.PI * 2) / r.lap;
@@ -425,10 +423,6 @@
       const depth = Math.max(-1, Math.min(1, q.z / radii[2]));
       el.style.setProperty('--o', Math.min(1, (phone ? 0.92 : 0.82) + depth * 0.4).toFixed(3));
       el.style.zIndex = q.z < 0 ? 2 : 8;
-      if (b.mark) {
-        const h1 = (hue + i * 22) % 360, h2 = (h1 + 70) % 360;
-        el.style.setProperty('--hl', `linear-gradient(90deg, hsl(${h1} 85% 55% / 0.2), hsl(${h2} 85% 55% / 0.2))`);
-      }
     });
   }
   const paths = [...document.querySelectorAll('svg.rings path')];
