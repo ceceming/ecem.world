@@ -234,6 +234,82 @@
       ]
     },
     {
+      "id": "8ly8v8",
+      "type": "project",
+      "status": "published",
+      "slug": "low-fps-full-on-texture-logo-cards",
+      "title": "Low FPS, Full on Texture, Logo Cards",
+      "year": "2026",
+      "client": "",
+      "role": "",
+      "tags": [],
+      "summary": "",
+      "body": "# Where could my logo live?\n\nThis series of videos imagines where my logo could live, and how my brand world could take shape.\n\n## ASCII meets 3D\n\nThe chrome \"e\" of my logo spins in front of everyday scenes: a road, a campfire at dusk, a car window at sunset, a bar, a hand, a park. The scenes carry a coarse, full-on texture; the logo stays a smooth 3D volume.\n\n## The influences\n\nLate-90s aesthetics and organic, flowy volumes, the core of my personal identity.\n\n## Logo cards\n\nSix short vertical videos, each one a card that places the logo somewhere new.",
+      "credits": "",
+      "media": [
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-8901-textured-logo-spin-ovvz.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-8901-textured-logo-spin-ovvz-poster.webp",
+          "size": "m",
+          "feed": true
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-6112-textured-logo-spin-nv7a.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-6112-textured-logo-spin-nv7a-poster.webp",
+          "size": "m",
+          "feed": true
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-4832-textured-logo-spin-buu4.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-4832-textured-logo-spin-buu4-poster.webp",
+          "size": "m",
+          "feed": true
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-3149-textured-logo-spin-mlmn.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-3149-textured-logo-spin-mlmn-poster.webp",
+          "size": "m",
+          "feed": true
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-3246-textured-logo-spin-xtnh.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-3246-textured-logo-spin-xtnh-poster.webp",
+          "size": "m",
+          "feed": true
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-7273-textured-logo-spin-ptj0.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-7273-textured-logo-spin-ptj0-poster.webp",
+          "size": "m",
+          "feed": true
+        }
+      ]
+    },
+    {
       "id": "5k7rva",
       "type": "writing",
       "status": "published",

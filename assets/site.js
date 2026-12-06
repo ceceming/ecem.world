@@ -742,8 +742,9 @@
     const link = $('#newsletter-link');
     if (!dialog || typeof dialog.showModal !== 'function') return;
 
-    const dismissed = () => { try { return localStorage.getItem(KEY) === '1'; } catch (err) { return false; } };
-    const remember = () => { try { localStorage.setItem(KEY, '1'); } catch (err) { /* nothing to do */ } };
+    // Once per visit: closing it keeps it closed until the next visit.
+    const dismissed = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (err) { return false; } };
+    const remember = () => { try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* nothing to do */ } };
     const open = () => { if (!dialog.open && !sheet.open) dialog.showModal(); };
 
     dialog.addEventListener('close', remember);
