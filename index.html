@@ -179,6 +179,8 @@
     .top .loc { right: 12px; top: calc(100% + 9px); font-size: 9.5px; letter-spacing: 0.08em; gap: 5px; }
     .top .loc svg { width: 11px; height: 11px; }
     .top a.icon { width: 17px; height: 17px; }
+  }
+  @media (max-width: 380px) {
     .top .long { display: none; }
     .top .short { display: inline; }
   }
@@ -205,7 +207,7 @@
 
 <nav class="top" aria-label="Main">
   <a href="/portfolio/">Portfolio</a>
-  <a href="/freelance/"><span class="long">Freelance Services</span><span class="short">Freelance</span></a>
+  <a href="/freelance/"><span class="long">What I Offer</span><span class="short">Offer</span></a>
   <a href="/cv/">CV</a>
   <a href="mailto:hello@ecem.world">Contact</a>
   <span class="icons">
@@ -233,7 +235,7 @@
   const BODIES = [
     { ring: 0, label: '[ PORTFOLIO ]', href: '/portfolio/', mark: true, big: true, at: -24 },
     { ring: 0, label: '[ I WILL DESIGN & SUPPLY YOUR MERCH ]', href: '/merch/', mark: true, at: 45 },
-    { ring: 1, label: '[ FREELANCE SERVICES ]', href: '/freelance/', mark: true, at: -42 },
+    { ring: 1, label: '[ WHAT I OFFER ]', href: '/freelance/', mark: true, at: -42 },
     { ring: 2, label: '[ EMAIL ME ]', href: 'mailto:hello@ecem.world', at: 62 },
     { ring: 2, label: '[ CV ]', href: '/cv/', at: 40 },
     { ring: 2, label: '[ ME ]', href: '/portfolio/#/about', at: -40 },
