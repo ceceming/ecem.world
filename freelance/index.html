@@ -124,16 +124,22 @@
   /* What I offer: three cards, side by side on desktop, stacked on phones. */
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-  .card { border: 1px solid rgba(255, 255, 255, 0.35); padding: 26px 24px 24px; display: flex; flex-direction: column;; transition: box-shadow 300ms ease, border-color 300ms ease; }
-  .card:hover { border-color: #fff; box-shadow: 0 0 22px rgba(255, 255, 255, 0.28), 0 0 2px rgba(255, 255, 255, 0.6); }
-  .card h3 { margin: 0 0 8px; font-size: 26px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
-  .card-line { margin: 0 0 18px; color: var(--dim); }
-  .offer { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--rule); }
-  .offer li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  /* The cards: Ecem's design, drawn in code so it stays sharp at any size.
+     A notch at the top with a black four-point star; a light gradient that
+     slowly flows into its own reverse and back (see the script at the end).
+     The shape, its outline and the hover glow are an SVG behind the text. */
+  .card { position: relative; isolation: isolate; padding: 84px 24px 24px; display: flex; flex-direction: column; color: #111; }
+  .card-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; transition: filter 300ms ease; }
+  .card:hover .card-bg { filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.75)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.35)); }
+  .card h3 { margin: 0 0 8px; font-size: 26px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: #111; }
+  .card-line { margin: 0 0 18px; color: rgba(0, 0, 0, 0.62); }
+  .offer { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid rgba(0, 0, 0, 0.16); }
+  .offer li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.16); }
   .o-name { font-size: 14px; }
-  .when { color: var(--faint); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; align-self: center; }
-  .o-desc { grid-column: 1 / -1; color: var(--dim); font-size: 12px; }
-  .card-btn { margin-top: auto; align-self: flex-start; }
+  .when { color: rgba(0, 0, 0, 0.5); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; align-self: center; }
+  .o-desc { grid-column: 1 / -1; color: rgba(0, 0, 0, 0.62); font-size: 12px; }
+  .card .card-btn { margin-top: auto; align-self: flex-start; background: none; color: #111; border: 1px solid #111; transition: background 200ms ease, color 200ms ease; }
+  .card .card-btn:hover { background: #111; color: #fff; }
   #services .note, #good-to-know .note { margin-top: 16px; }
   @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } .card h3 { font-size: 22px; } }
 
@@ -189,7 +195,7 @@
   <section id="services" aria-labelledby="h-services">
     <h2 id="h-services" class="sr-only">What I offer</h2>
     <div class="cards">
-      <article class="card" aria-labelledby="c-brand">
+      <article class="card" data-tone="pink" aria-labelledby="c-brand">
         <h3 id="c-brand">Branding</h3>
         <p class="card-line">A look that fits where your brand is going, on screen and on the shelf.</p>
         <ul class="offer">
@@ -200,7 +206,7 @@
         </ul>
         <a class="btn card-btn" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Branding&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Ask for a quote ]</a>
       </article>
-      <article class="card" aria-labelledby="c-web">
+      <article class="card" data-tone="aqua" aria-labelledby="c-web">
         <h3 id="c-web">Web Design</h3>
         <p class="card-line">Sites and stores that say what you do, and sell it.</p>
         <ul class="offer">
@@ -215,7 +221,7 @@
         </ul>
         <a class="btn card-btn" href="mailto:hello@ecem.world?subject=Enquiry%3A%20Web%20Design&amp;body=Hi%20Ecem%2C%0A%0AName%3A%0ABusiness%20/%20brand%3A%0AService%28s%29%20I%27m%20interested%20in%3A%0ABudget%20range%3A%0AIdeal%20timeline%3A%0ALinks%20%28current%20site%2C%20socials%29%3A%0A%0AA%20bit%20about%20the%20project%3A%0A%0A">[ Ask for a quote ]</a>
       </article>
-      <article class="card" aria-labelledby="c-social">
+      <article class="card" data-tone="green" aria-labelledby="c-social">
         <h3 id="c-social">Social Media</h3>
         <p class="card-line">A steady, on-brand presence, designed and written for you.</p>
         <ul class="offer">
@@ -274,5 +280,40 @@
   }));
 </script>
 
+<script>
+  // Draw each card's shape behind it, at its exact size: Ecem's notch and
+  // star, her gradient, and a slow flow into the reversed gradient and back.
+  (function () {
+    const TONES = { pink: ['#ffe1fb', '#e296e1'], aqua: ['#e1ffff', '#96dce3'], green: ['#ffffe1', '#bfe299'] };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NS = 'http://www.w3.org/2000/svg';
+    document.querySelectorAll('.card[data-tone]').forEach((card, i) => {
+      const [light, dark] = TONES[card.dataset.tone];
+      const id = 'tone' + i;
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'card-bg'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect">
+          <stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/>
+          ${still ? '' : `<animateTransform attributeName="gradientTransform" type="translate" values="0 0;1 1;0 0" dur="${11 + i * 2}s" begin="-${i * 2.5}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>`}
+        </linearGradient></defs>
+        <path class="shape" fill="url(#${id})" stroke="#4a4a4a" stroke-width="1"/>
+        <path class="star" fill="#000"/>`;
+      card.prepend(svg);
+      const draw = () => {
+        const W = card.clientWidth, H = card.clientHeight;
+        if (!W || !H) return;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        const r = Math.min(36, W * 0.108), cx = W / 2, h = 0.5;
+        svg.querySelector('.shape').setAttribute('d',
+          `M${h},${h} H${cx - r} A${r},${r} 0 0 1 ${cx},${r} A${r},${r} 0 0 1 ${cx + r},${h} H${W - h} V${H - h} H${h} Z`);
+        const a = r * 0.43, b = a * 0.16, cy = r + a;
+        svg.querySelector('.star').setAttribute('d',
+          `M${cx},${cy - a} Q${cx + b},${cy - b} ${cx + a},${cy} Q${cx + b},${cy + b} ${cx},${cy + a} Q${cx - b},${cy + b} ${cx - a},${cy} Q${cx - b},${cy - b} ${cx},${cy - a} Z`);
+      };
+      draw();
+      if ('ResizeObserver' in window) new ResizeObserver(draw).observe(card); else addEventListener('resize', draw);
+    });
+  })();
+</script>
 </body>
 </html>
