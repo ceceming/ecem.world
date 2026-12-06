@@ -20,7 +20,7 @@
         "Interactive Archive"
       ],
       "summary": "Indestructible memory bits, step inside my visual world.",
-      "body": "A 3D virtual archive of my grandmother's house in Istanbul.\n\nIn a quiet neighbourhood in Istanbul, I spent my childhood in my grandmother's house. I later 3D scanned it, in an attempt to simulate my memories virtually.\n\nEnter my virtual archive: walk through the rooms, spin the objects, and turn the pages of a catalogue of things I remember.\nI also designed a pop-up card version to test physicality in digital.",
+      "body": "# Can a memory be kept as a place you can walk through?\n\nI spent my childhood in my grandmother's house, in a quiet neighbourhood in Istanbul. Photographs keep how it looked; I wanted to keep how it felt to move through it.\n\n## The problem\n\nA photo flattens a home into single frames. The rooms, the objects and the order of things, the parts memory is made of, get lost.\n\n## The approach\n\nI 3D scanned the house and built a virtual archive around it. You can walk through the rooms, spin the objects and turn the pages of a catalogue of things I remember. The objects were modelled with Meshy from my own catalogue artwork and graphic design.\n\n## Back to paper\n\nI also designed a pop-up card version, to test how much of that physicality can live in the digital, and come back out of it.\n\n## The result\n\nIndestructible memory bits: a visual world you can step inside.",
       "credits": "3D scan of my grandmother's house · objects modelled with Meshy from my own catalogue artwork & graphic design · paper texture: ambientCG Paper001 (CC0) · Three.js ",
       "live": "virtual-nostalgia/",
       "embed": "virtual-nostalgia/",
@@ -178,7 +178,7 @@
         "Packaging"
       ],
       "summary": "Social media content to build the brand world of Rosalissa.",
-      "body": "Rosalissa is a transparent, farm to customer cosmetics brand based in China.\nAdobe Illustrator for graphic design work, Blender MCP & Claude Code for animation and rendering.",
+      "body": "# How do you make transparency visible on a feed?\n\nRosalissa is a transparent, farm-to-customer cosmetics brand based in China. Its social content had to show that idea, not only say it.\n\n## The work\n\nI have designed Rosalissa's packaging and content since the brand started in 2021. The social content builds its brand world, post by post: products, materials and small playful formats, like a matching-card game.\n\n## The tools\n\nGraphic design in Adobe Illustrator; animation and rendering with Blender MCP and Claude Code.\n\n## The result\n\nOne consistent brand world, kept over five years of content.",
       "credits": "",
       "media": [
         {
@@ -254,7 +254,7 @@
         "Branding"
       ],
       "summary": "",
-      "body": "A light design project I did as part of my studies at NABA Milano in 2020, has resurged as a brand design case study. \nI have designed the visual language and brand world design for Osseous, a fictional light design brand. \nThe animation for the short form videos help construct the playful world of Osseous. ",
+      "body": "# Can a student light design grow into a brand?\n\nOsseous began as a light design project during my studies at NABA Milano in 2020. It has resurfaced as a brand design case study.\n\n## The work\n\nI designed the visual language and brand world for Osseous, a fictional light design brand.\n\n## Motion\n\nThe animations for the short-form videos help build the playful world of Osseous.\n\n## Status\n\nWork in progress.",
       "credits": "",
       "media": [
         {
@@ -414,7 +414,7 @@
         "3D Modelling"
       ],
       "summary": "",
-      "body": "Designed using my personal logo, the light aims to use its negative space as decoration. The object has a double use: on the wall and on a table. The logo, imagined as a glyph, has a fluid and feminine language. Round and resembling an “E”, it has a mannerism that evokes an illustration of a botanical being.",
+      "body": "# What if a logo became the light itself?\n\nThe light is designed from my personal logo, and uses its negative space as decoration.\n\n## The glyph\n\nThe logo, imagined as a glyph, has a fluid and feminine language. Round and resembling an \"E\", it has a mannerism that evokes an illustration of a botanical being.\n\n## The object\n\nA semi-opaque shell, with a metal frame that holds the light source. It has a double use: on the wall and on a table.\n\n## Status\n\nWork in progress.",
       "credits": "",
       "media": [
         {
@@ -574,7 +574,7 @@
       "live": "tools/textures/",
       "repo": "",
       "embed": "tools/textures/?embed=1",
-      "body": "Drop in an image and stack textures on it — halftone, riso, newsprint, letterpress, cyanotype, grain, glyphs — tuning every parameter live, then export a full-resolution PNG. It runs entirely in the browser: nothing is uploaded, the pixels never leave the page.\n\nIt began as a way to give digital images the texture of the printed matter I love, without a round trip through a print shop or a heavy desktop app.",
+      "body": "# Can a digital image feel printed?\n\nI love printed matter, and wanted digital images to carry its texture without a trip through a print shop or a heavy desktop app.\n\n## The tool\n\nDrop in an image and stack textures on it: halftone, riso, newsprint, letterpress, cyanotype, grain, glyphs. Every parameter is tuned live, then a full-resolution PNG is exported.\n\n## Private by design\n\nIt runs entirely in the browser. Nothing is uploaded; the pixels never leave the page.",
       "process": "I built it with Claude Code. I defined the textures by reference to real print processes, set the look of the interface, and tested each filter against how the real thing looks on paper, sending it back until it did. Claude Code wrote the code; the taste and the decisions are mine.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
       "media": [
@@ -623,7 +623,7 @@
       "live": "https://ceceming.github.io/Obj_renderer_environment/",
       "repo": "https://github.com/ceceming/Obj_renderer_environment",
       "embed": "",
-      "body": "The hard part of getting a usable image out of a 3D file is not the geometry — it is the light. The studio is built around that: 25 lighting rigs drawn from real photographic setups, every source movable, resizable and re-colourable, so the highlight on a glossy surface is the actual shape of the softbox you placed.\n\nDrop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches.",
+      "body": "# What makes a 3D render look photographed?\n\nThe hard part of getting a usable image out of a 3D file is not the geometry. It is the light.\n\n## The tool\n\nThe studio is built around light: 25 lighting rigs drawn from real photographic setups, every source movable, resizable and re-colourable, so the highlight on a glossy surface is the actual shape of the softbox you placed.\n\n## From model to image\n\nDrop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches.",
       "process": "I built it with Claude Code. I set the brief and the standards — photographic lighting rigs, physically based materials, outputs a designer actually uses — and judged every build by eye against renders I would accept in client work. Claude Code wrote the code; I directed what it should do, what it should look like, and what was not good enough yet.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
       "media": [
@@ -672,7 +672,7 @@
       "live": "https://ecem.world",
       "repo": "https://github.com/ceceming/ecem.world",
       "embed": "",
-      "body": "Two halves. The public site: black, one typeface, a pinned panel with the bio and an index, and a feed of work in which every piece keeps its own proportions and a project unfolds in place.\n\nThe studio, which only I can use: a library where I drag projects into the order the site shows them, mark them draft, live or archived, upload images and video (resized in the browser before they are saved), preview the real site with unpublished changes, and publish everything in one step. My Substack posts arrive on their own every hour, and I decide which appear and whether they open here or on Substack.\n\nThere is no server and no database: the site is a handful of files, the content is three of them, and publishing is a single commit to GitHub.",
+      "body": "# Can a portfolio be built by directing, not coding?\n\n## Two halves\n\nThe public site: black, one typeface, a pinned panel with the bio and an index, and a feed of work in which every piece keeps its own proportions and a project unfolds in place.\n\nThe studio, which only I can use: a library where I drag projects into the order the site shows them, mark them draft, live or archived, upload images and video (resized in the browser before they are saved), preview the real site with unpublished changes, and publish everything in one step. My Substack posts arrive on their own every hour, and I decide which appear and whether they open here or on Substack.\n\nThere is no server and no database: the site is a handful of files, the content is three of them, and publishing is a single commit to GitHub.",
       "process": "I built it with Claude Code, in conversation. I started from four portfolios I admire, had them studied for layout, measurements and how each introduces its work, and decided from that what mine should do. From there I directed every step and judged each one in the browser: the pinned panel, the opening animation of the chrome \"e\", the About portrait that turns to colour on hover, hiding client names from the public site, replacing the project pop-up with projects that unfold in place. Claude Code wrote the code and tested it; I decided what it should be, and sent back what was not right.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
       "media": [
