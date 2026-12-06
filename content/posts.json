@@ -234,6 +234,82 @@
       ]
     },
     {
+      "id": "8ly8v8",
+      "type": "project",
+      "status": "published",
+      "slug": "low-fps-full-on-texture-logo-cards",
+      "title": "Low FPS, Full on Texture, Logo Cards",
+      "year": "2026",
+      "client": "",
+      "role": "",
+      "tags": [],
+      "summary": "",
+      "body": "ASCII meets 3D Logo design\nthese series of videos imagines where my logo could live. how my brand world could be shaped inspired from late 90s aesthetics and organic inspired flowy volumes, which is my personal identity core. ",
+      "credits": "",
+      "media": [
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-8901-textured-logo-spin-8qi7.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-8901-textured-logo-spin-8qi7-poster.webp",
+          "feed": true,
+          "size": "m"
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-6112-textured-logo-spin-0p0t.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-6112-textured-logo-spin-0p0t-poster.webp",
+          "feed": true,
+          "size": "m"
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-4832-textured-logo-spin-ik8n.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-4832-textured-logo-spin-ik8n-poster.webp",
+          "feed": true,
+          "size": "m"
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-3149-textured-logo-spin-a5dm.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-3149-textured-logo-spin-a5dm-poster.webp",
+          "feed": true,
+          "size": "m"
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-3246-textured-logo-spin-4tl6.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-3246-textured-logo-spin-4tl6-poster.webp",
+          "feed": true,
+          "size": "m"
+        },
+        {
+          "type": "video",
+          "src": "media/8ly8v8/img-7273-textured-logo-spin-sert.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/8ly8v8/img-7273-textured-logo-spin-sert-poster.webp",
+          "feed": true,
+          "size": "m"
+        }
+      ]
+    },
+    {
       "id": "5k7rva",
       "type": "writing",
       "status": "published",
