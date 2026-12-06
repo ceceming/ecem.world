@@ -688,3 +688,21 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .prose .case-h { margin: 24px 0 6px; font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
 .prose .case-q + p { margin-top: 0; }
 @media (max-width: 860px) { .prose .case-q { font-size: 21px; } }
+
+/* The "multidisciplinary generalist" sticker: stuck under the menu, crossing
+   the panel's edge onto the feed, which scrolls beneath it. A die-cut white
+   edge (in the image), a slight tilt and a soft shadow make it a sticker. */
+.panel { z-index: 3; }
+.sticker {
+  display: block; width: 172px; height: auto; margin: 30px 0 0 auto;
+  margin-right: calc(-1 * var(--pad) - 62px);
+  transform: rotate(-7deg); transform-origin: 40% 50%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+  user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+/* Phones: the panel sits above the feed, so the sticker is stuck on its top
+   right corner, beside the name, a little smaller. */
+@media (max-width: 860px) {
+  .panel { position: relative; }
+  .sticker { position: absolute; top: 18px; right: 10px; width: 118px; margin: 0; transform: rotate(8deg); }
+}
