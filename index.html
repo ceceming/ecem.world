@@ -538,14 +538,14 @@
 </script>
 <script>
   // Newsletter pop-up: the Substack icon opens it; it also opens on its own
-  // after a while, once per visitor (shared with the portfolio's pop-up).
+  // after a while, once per visit (shared with the portfolio's pop-up).
   (function () {
     const dialog = document.getElementById('newsletter');
     const link = document.getElementById('newsletter-link');
     if (!dialog || typeof dialog.showModal !== 'function') return;
     const KEY = 'ecem.world:newsletter-dismissed';
-    const dismissed = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
-    const remember = () => { try { localStorage.setItem(KEY, '1'); } catch (e) { /* nothing to do */ } };
+    const dismissed = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+    const remember = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* nothing to do */ } };
     const frame = dialog.querySelector('iframe');
     const open = () => {
       if (dialog.open || document.documentElement.classList.contains('leaving')) return;
