@@ -46,9 +46,15 @@
   const slugFromUrl = (url) => (url.match(/\/p\/([^/?#]+)/) || [, url])[1];
 
   // Plain text with blank lines between paragraphs; bare links become links.
+  // A paragraph starting "# " is a big question-style title, "## " a small
+  // section heading (for case-study texts); everything else a paragraph.
   const prose = (text) => String(text || '').trim().split(/\n\s*\n/).filter(Boolean)
-    .map((p) => `<p>${esc(p).replace(/\n/g, '<br>')
-      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</p>`).join('');
+    .map((p) => {
+      if (/^# /.test(p)) return `<h2 class="case-q">${esc(p.slice(2).trim())}</h2>`;
+      if (/^## /.test(p)) return `<h3 class="case-h">${esc(p.slice(3).trim())}</h3>`;
+      return `<p>${esc(p).replace(/\n/g, '<br>')
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</p>`;
+    }).join('');
 
   // Short texts set in the studio (the bio, the About page): every Enter
   // starts a new paragraph.

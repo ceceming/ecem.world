@@ -115,7 +115,7 @@
         "Vibe Coding"
       ],
       "summary": "I vibe-coded a playful desktop stickies app that gets me through the day with fun animations. ",
-      "body": "Vibe coded using Claude Code. \nThe logo and the animations carry the sticky notes app concept further. ",
+      "body": "# Can vibe-coded apps be artistic?\n\nThat was the question I started with. Vibe coding lets anyone ship an app in days, but most of what comes out looks the same: default buttons, safe colours, interfaces nobody would call designed. I wanted to see if an app built this way could still carry an art direction.\n\n## The problem\n\nAI can write the features. It doesn't give an app a point of view, a character, or a reason to smile at it every morning.\n\n## Art direction first, code second\n\nSticky Bloom is a desktop stickies app for playful creatives. Before building anything with Claude Code, I designed the world it lives in: a mechanical flower made of gears, drawn first as lines, then brought to life in 3D.\n\n## A flower that keeps time\n\nThe flower changes with the day, from Asleep to Heating up to Grinding, so the app follows the rhythm of a working day instead of sitting still as an icon. Two clocks keep Toronto and Istanbul side by side.\n\n## So, can they?\n\nYes, when the design decisions come first. The code can be generated; the point of view can't. Claude Code built the app, and the logo and animations carry the sticky-notes concept further.",
       "credits": "",
       "media": [
         {
