@@ -249,63 +249,63 @@
       "media": [
         {
           "type": "video",
-          "src": "media/8ly8v8/img-8901-textured-logo-spin-8qi7.mp4",
+          "src": "media/8ly8v8/img-8901-textured-logo-spin-ovvz.mp4",
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-8901-textured-logo-spin-8qi7-poster.webp",
-          "feed": true,
-          "size": "m"
+          "poster": "media/8ly8v8/img-8901-textured-logo-spin-ovvz-poster.webp",
+          "size": "m",
+          "feed": true
         },
         {
           "type": "video",
-          "src": "media/8ly8v8/img-6112-textured-logo-spin-0p0t.mp4",
+          "src": "media/8ly8v8/img-6112-textured-logo-spin-nv7a.mp4",
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-6112-textured-logo-spin-0p0t-poster.webp",
-          "feed": true,
-          "size": "m"
+          "poster": "media/8ly8v8/img-6112-textured-logo-spin-nv7a-poster.webp",
+          "size": "m",
+          "feed": true
         },
         {
           "type": "video",
-          "src": "media/8ly8v8/img-4832-textured-logo-spin-ik8n.mp4",
+          "src": "media/8ly8v8/img-4832-textured-logo-spin-buu4.mp4",
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-4832-textured-logo-spin-ik8n-poster.webp",
-          "feed": true,
-          "size": "m"
+          "poster": "media/8ly8v8/img-4832-textured-logo-spin-buu4-poster.webp",
+          "size": "m",
+          "feed": true
         },
         {
           "type": "video",
-          "src": "media/8ly8v8/img-3149-textured-logo-spin-a5dm.mp4",
+          "src": "media/8ly8v8/img-3149-textured-logo-spin-mlmn.mp4",
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-3149-textured-logo-spin-a5dm-poster.webp",
-          "feed": true,
-          "size": "m"
+          "poster": "media/8ly8v8/img-3149-textured-logo-spin-mlmn-poster.webp",
+          "size": "m",
+          "feed": true
         },
         {
           "type": "video",
-          "src": "media/8ly8v8/img-3246-textured-logo-spin-4tl6.mp4",
+          "src": "media/8ly8v8/img-3246-textured-logo-spin-xtnh.mp4",
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-3246-textured-logo-spin-4tl6-poster.webp",
-          "feed": true,
-          "size": "m"
+          "poster": "media/8ly8v8/img-3246-textured-logo-spin-xtnh-poster.webp",
+          "size": "m",
+          "feed": true
         },
         {
           "type": "video",
-          "src": "media/8ly8v8/img-7273-textured-logo-spin-sert.mp4",
+          "src": "media/8ly8v8/img-7273-textured-logo-spin-ptj0.mp4",
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-7273-textured-logo-spin-sert-poster.webp",
-          "feed": true,
-          "size": "m"
+          "poster": "media/8ly8v8/img-7273-textured-logo-spin-ptj0-poster.webp",
+          "size": "m",
+          "feed": true
         }
       ]
     },
