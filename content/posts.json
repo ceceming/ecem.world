@@ -307,7 +307,8 @@
           "size": "m",
           "feed": true
         }
-      ]
+      ],
+      "feedLayout": "phone-gallery"
     },
     {
       "id": "5k7rva",

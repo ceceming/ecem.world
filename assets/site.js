@@ -274,11 +274,11 @@
       const small = p.type === 'image' && p.size !== 'large' ? ' is-small' : '';
       // The pieces not chosen for the feed wait inside the project and only
       // load once it is opened (see detailsHtml).
-      // Set per post in the studio: stacked (one under another) or one sliding
-      // gallery, and whether that gallery moves on its own, every N seconds.
+      // Set per post in the studio: stacked (one under another), one sliding
+      // gallery, or stacked on desktop but sliding on phones ('phone-gallery'), and whether that gallery moves on its own, every N seconds.
       const layout = p.feedLayout || (p.type === 'image' ? 'gallery' : 'stack');
       const auto = Number(p.autoplay) > 0 ? Math.min(30, Math.max(1, Number(p.autoplay))) : 0;
-      const frames = layout === 'gallery' && media.length > 1
+      const frames = (layout === 'gallery' || (layout === 'phone-gallery' && PHONE)) && media.length > 1
         ? carousel(media, eager, auto)
         : `<div class="frames">${media.map((m) => frame(m, eager)).join('')}</div>`;
 
@@ -288,7 +288,7 @@
         // under the caption.
         const note = (p.body || '').trim();
         return `<article class="item ${p.type} has-gallery" id="p-${esc(p.slug)}">
-          ${layout === 'gallery' ? carousel(p.media, eager, auto) : `<div class="frames">${p.media.map((m) => frame(m, eager)).join('')}</div>`}
+          ${(layout === 'gallery' || (layout === 'phone-gallery' && PHONE)) ? carousel(p.media, eager, auto) : `<div class="frames">${p.media.map((m) => frame(m, eager)).join('')}</div>`}
           <div class="caption">
             <span>${esc(p.title)}${badge(p)}</span>
             <span class="c-end">${esc(p.year)}${mid ? ` <span class="more">· ${esc(mid)}</span>` : ''}</span>

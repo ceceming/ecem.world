@@ -625,6 +625,7 @@
         <select name="feedLayout">
           <option value="stack" ${layout === 'stack' ? 'selected' : ''}>Stacked, one under another</option>
           <option value="gallery" ${layout === 'gallery' ? 'selected' : ''}>Sliding gallery, side by side</option>
+          <option value="phone-gallery" ${layout === 'phone-gallery' ? 'selected' : ''}>Stacked on desktop, sliding gallery on phones</option>
         </select></label>
       <label>Gallery moves on its own <span class="muted">— seconds per image; empty: only by hand</span>
         <input name="autoplay" type="number" min="1" max="30" step="0.5" class="short" placeholder="off" value="${esc(p.autoplay ?? '')}"></label>
