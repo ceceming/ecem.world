@@ -682,3 +682,9 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
   .frames:not(.more-frames) { flex-wrap: wrap; }
   .frames:not(.more-frames) > .frame { flex: var(--r) 1 calc(var(--r) * 300px * var(--sz, 1)); width: auto; max-width: min(100%, calc(var(--max-h) * var(--sz, 1) * var(--r))); }
 }
+
+/* Case-study texts: the question as a title, short section headings. */
+.prose .case-q { margin: 0 0 16px; font-size: 26px; font-weight: 400; line-height: 1.2; letter-spacing: -0.005em; }
+.prose .case-h { margin: 24px 0 6px; font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+.prose .case-q + p { margin-top: 0; }
+@media (max-width: 860px) { .prose .case-q { font-size: 21px; } }
