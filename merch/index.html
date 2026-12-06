@@ -20,13 +20,32 @@
   p { margin: 0 0 32px; color: rgba(255,255,255,0.6); letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; }
   a { color: #fff; letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 2px; }
   a:hover { border-bottom-color: #fff; }
+  /* The work-in-progress design: under a dark veil that lifts on hover
+     (or a tap on phones) to show it in full. */
+  .wip { position: relative; width: min(720px, 90vw); margin: 0 auto 36px; border-radius: 1.6% / 2.3%; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .wip img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+  .wip .veil { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.72);
+    color: #fff; font-size: clamp(14px, 2.6vw, 22px); letter-spacing: 0.3em; text-indent: 0.3em; text-transform: uppercase;
+    transition: opacity 450ms ease; }
+  .wip:hover .veil, .wip.shown .veil { opacity: 0; }
 </style>
 </head>
 <body>
 <main>
   <h1><span>[ Let me design (&amp; supply) your merch! ]</span></h1>
   <p>Coming soon</p>
+  <figure class="wip" tabindex="0" aria-label="Work in progress: I will design &amp; supply merch for your business. Hover or tap to see it.">
+    <img src="/merch/merch-wip.webp" width="1894" height="1322" alt="Sticker sheet design: I will design &amp; supply merch for your business." draggable="false">
+    <span class="veil" aria-hidden="true">Work in progress</span>
+  </figure>
   <a href="/">← Ecem's World</a>
 </main>
+<script>
+  // Phones have no hover: a tap shows the design, another tap veils it again.
+  const wip = document.querySelector('.wip');
+  wip.addEventListener('click', () => wip.classList.toggle('shown'));
+  wip.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wip.classList.toggle('shown'); } });
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest('.wip')) e.preventDefault(); });
+</script>
 </body>
 </html>
