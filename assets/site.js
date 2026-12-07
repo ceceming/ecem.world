@@ -316,6 +316,22 @@
         </article>`;
       }
 
+      // Phones: the project's pictures as one sideways swipe, ending on a
+      // paper "story" card (its question and first lines) that opens the
+      // whole project as a page. No "Read more" bar.
+      if (PHONE) {
+        const st = storyHtml(p, media[0]);
+        const slides = media.length + (st ? 1 : 0);
+        return `<article class="item ${p.type} phone-story" id="p-${esc(p.slug)}">
+          <div class="pstrip${st && media.length ? ' has-hint' : ''}">${media.map((m) => frame(m, eager)).join('')}${st}</div>
+          ${slides > 1 ? `<div class="pdots" aria-hidden="true">${Array.from({ length: slides }, (_, i) => `<span class="${i ? '' : 'on'}${st && i === slides - 1 ? ' txt' : ''}"></span>`).join('')}</div>` : ''}
+          <div class="caption">
+            <span>${esc(p.title)}${badge(p)}${p.live || p.repo ? tryLinks(p, 'try-line', 'span') : ''}</span>
+            <span class="c-end">${esc(p.year)}</span>
+          </div>
+        </article>`;
+      }
+
       // Images are for looking at (a tap shows one full size); the project
       // opens only from its "Read more" bar, so the two can't be confused.
       return `<article class="item ${p.type}" id="p-${esc(p.slug)}">
@@ -329,6 +345,67 @@
       </article>`;
     }).join('');
     slot('feed').querySelectorAll('.carousel').forEach(initCarousel);
+    slot('feed').querySelectorAll('.pstrip').forEach(initStrip);
+  }
+
+  // The story card at the end of a phone strip: the case study's question
+  // (a "# " line in the project text), or the title; then its first lines.
+  function storyHtml(p, first) {
+    const paras = String(p.body || '').trim().split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
+    const q = paras.find((t) => /^# /.test(t));
+    const lead = paras.find((t) => !/^#/.test(t)) || '';
+    const more = paras.length || p.summary || p.process || p.media.length > feedMedia(p).length;
+    if (!more) return '';
+    let text = (q ? lead : (p.summary || lead)).replace(/\s+/g, ' ');
+    if (text.length > 150) text = text.slice(0, 150).replace(/\s+\S*$/, '') + '…';
+    const r = first && first.w && first.h ? (first.w / first.h).toFixed(4) : '0.75';
+    return `<a class="story${Number(r) > 1 ? ' compact' : ''}" href="#/${esc(p.slug)}" style="--r:${r}">
+      <small>${q ? 'Case study' : (p.type === 'tool' ? 'Tool' : 'Project')}</small>
+      <strong>${esc(q ? q.slice(2).trim() : p.title)}</strong>
+      ${text ? `<span class="st-text">${esc(text)}</span>` : ''}
+      <em>Read the story <span aria-hidden="true">→</span></em>
+    </a>`;
+  }
+
+  // A phone strip: dots follow the swipe; the hint goes after the first one.
+  function initStrip(strip) {
+    const dots = strip.parentElement.querySelectorAll('.pdots span');
+    strip.addEventListener('scroll', () => {
+      strip.classList.add('swiped');
+      const kids = [...strip.children];
+      const x = strip.scrollLeft;
+      let at = 0;
+      kids.forEach((k, i) => { if (k.offsetLeft - kids[0].offsetLeft <= x + strip.clientWidth / 2) at = i; });
+      if (x >= strip.scrollWidth - strip.clientWidth - 4) at = kids.length - 1;
+      dots.forEach((d, i) => d.classList.toggle('on', i === at));
+    }, { passive: true });
+  }
+
+  // Phones: a project opened from its story card, as a page over the feed.
+  function openProject(p) {
+    sheet.classList.remove('is-writing');
+    sheet.classList.add('is-project');
+    document.querySelector('.about-link').removeAttribute('aria-current');
+    const isTool = p.type === 'tool';
+    const [first, ...rest] = p.media;
+    slot('sheet-title').innerHTML = `<b>${esc(p.title)}</b>${p.year ? ` · ${esc(p.year)}` : ''}`;
+    slot('sheet-body').innerHTML = `<div class="proj-page">
+      ${first ? frame(first, true) : ''}
+      <div class="sheet-text"><div>
+        <h2 class="pp-title">${esc(p.title)}</h2>
+        ${p.tags.length ? `<p class="pp-meta">${esc(p.tags.join(', '))}</p>` : ''}
+        ${p.live || p.repo ? tryLinks(p, 'try-line') : ''}
+        ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ''}
+        <div class="prose">${prose(p.body)}</div>
+        ${isTool && p.process ? `<h2 class="sub">How it was made</h2><div class="prose">${prose(p.process)}</div>` : ''}
+        ${p.role ? `<dl><dt>Role</dt><dd>${esc(p.role)}</dd></dl>` : ''}
+        ${credits(p.credits)}
+      </div></div>
+      ${rest.length ? `<div class="pp-more">${rest.map((m) => frame(m, false)).join('')}</div>` : ''}
+    </div>`;
+    document.title = `${p.title} — Ecem Öztürk`;
+    if (!sheet.open) sheet.showModal();
+    sheet.scrollTop = 0;
   }
 
   // The pieces shown before a project is opened. Chosen per image in the
@@ -586,6 +663,7 @@
   }
 
   function openSheet(p) {
+    sheet.classList.remove('is-project');
     sheet.classList.toggle('is-writing', p.type === 'writing');
     document.querySelector('.about-link').removeAttribute('aria-current');
     let title, body;
@@ -683,6 +761,7 @@
     }
     const p = posts.find((q) => q.slug === h);
     if (!p) return closeSheet();
+    if (PHONE && (p.type === 'project' || p.type === 'tool')) return openProject(p);
     if (p.type === 'project' || p.type === 'tool' || (p.type === 'image' && p.media.length > 1 && (p.body || '').trim())) { closeSheet(); return setOpen(p.slug, true, { scroll: true }); }
     // A standalone image has nothing more to open: bring it into view.
     closeSheet();
