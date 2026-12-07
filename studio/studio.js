@@ -620,7 +620,16 @@
   // How a post's images sit in the feed, and whether a gallery moves on its own.
   const feedOptions = (p) => {
     const layout = p.feedLayout || (p.type === 'image' ? 'gallery' : 'stack');
+    const sec = p.section || (p.type === 'project' ? 'selected' : 'lab');
     return `<div class="row">
+      <label>Section <span class="muted">— where it sits on the site</span>
+        <select name="section">
+          <option value="selected" ${sec === 'selected' ? 'selected' : ''}>Selected work (the strongest, first)</option>
+          <option value="lab" ${sec === 'lab' ? 'selected' : ''}>Lab / Tools</option>
+          <option value="archive" ${sec === 'archive' ? 'selected' : ''}>Archive</option>
+        </select></label>
+    </div>
+    <div class="row">
       <label>Images in the feed <span class="muted">— with more than one</span>
         <select name="feedLayout">
           <option value="stack" ${layout === 'stack' ? 'selected' : ''}>Stacked, one under another</option>
@@ -909,6 +918,7 @@
     if (t.name === 'size') { p.size = t.value; changed(); }
     if (t.name === 'noteBeside') { p.noteBeside = t.checked; changed(); }
     if (t.name === 'feedLayout') { p.feedLayout = t.value; changed(); }
+    if (t.name === 'section') { p.section = t.value; changed(); }
     if (t.dataset.m === 'ratio') {
       const m = p.media[+t.closest('.tile').dataset.i];
       [m.w, m.h] = t.value.split(':').map(Number);
