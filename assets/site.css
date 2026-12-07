@@ -156,7 +156,7 @@ html.intro .panel { border-right-color: transparent; }
 /* The coming-soon page's footer menu, carried over as it was. */
 .menu {
   padding-top: 14px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.03em;
   line-height: 2;
 }
 
@@ -168,7 +168,7 @@ html.intro .panel { border-right-color: transparent; }
 }
 
 .menu a:hover, .menu a:focus-visible { border-bottom-color: var(--fg); }
-.menu .sep { padding: 0 0.5em; opacity: 0.4; }
+.menu .sep { padding: 0 0.4em; opacity: 0.4; }
 
 /* ── The feed ────────────────────────────────────────────────────────── */
 
@@ -739,3 +739,8 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
   .proj-page .pp-meta { color: var(--dim); margin: 0 0 18px; font-size: var(--t-small); }
   .proj-page .pp-more { margin-top: 24px; }
 }
+
+/* "What I offer", under the bio: the paper-white highlight used for titles. */
+.offer-link { align-self: flex-start; display: inline-block; margin: 2px 0 16px; padding: 3px 9px; background: #f2eee4; color: #111;
+  font-size: var(--t-small); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 200ms ease; }
+.offer-link:hover { background: #fff; }

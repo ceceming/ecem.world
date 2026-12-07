@@ -729,7 +729,7 @@
     const about = document.querySelector('.about-link');
     if (about) about.removeAttribute('aria-current');
     if (sheet.open) sheet.close();
-    document.title = 'Portfolio — Ecem Öztürk';
+    document.title = 'Ecem Öztürk — designer and art director, Toronto';
   }
 
   // Closing About (or a piece of writing) takes its address back out: if it
@@ -815,7 +815,6 @@
   /* ── The newsletter popup, as on the coming-soon page ─────────────── */
 
   (function () {
-    const OPENS_AFTER = 6000;
     const KEY = 'ecem.world:newsletter-dismissed';
     const dialog = $('#newsletter');
     const link = $('#newsletter-link');
@@ -834,6 +833,7 @@
           event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     });
     if (link) link.addEventListener('click', (event) => { event.preventDefault(); open(); });
-    if (!dismissed() && !PREVIEW) window.setTimeout(open, OPENS_AFTER);
+    // It no longer opens on its own: the work comes first (a recruiter's
+    // first screen); "newsletter" in the menu opens it.
   })();
 })();
