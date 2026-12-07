@@ -25,6 +25,7 @@
   let writingIndex = []; // every visible Substack post, newest first
   let mediaBase = '';    // preview only: where not-yet-deployed media lives
   let filter = 'all';
+  const SECTIONS = [['selected', 'Selected work'], ['lab', 'Lab / Tools'], ['writing', 'Writing'], ['archive', 'Archive']];
 
   /* ── Helpers ──────────────────────────────────────────────────────── */
 
@@ -216,6 +217,12 @@
     if (site.instagram) slot('instagram').href = igUrl(site.instagram);
 
     const count = (t) => (t === 'writing' ? writingIndex.length : posts.filter((p) => p.type === t).length);
+    const inPart = (k) => (k === 'writing' ? writingIndex.length
+      : posts.filter((p) => p.type !== 'writing' && (p.section || (p.type === 'project' ? 'selected' : 'lab')) === k).length);
+    document.querySelectorAll('[data-jump]').forEach((b) => {
+      b.innerHTML = `${esc(b.textContent.replace(/\d+$/, ''))}<sup>${inPart(b.dataset.jump)}</sup>`;
+      b.hidden = !inPart(b.dataset.jump);
+    });
     document.querySelectorAll('[data-filter]').forEach((b) => {
       const t = b.dataset.filter;
       b.innerHTML = `${esc(b.textContent.replace(/\d+$/, ''))}${t === 'all' ? '' : `<sup>${count(t)}</sup>`}`;
@@ -253,7 +260,7 @@
       return;
     }
 
-    slot('feed').innerHTML = shown.map((p, i) => {
+    const itemHtml = (p, i) => {
       const eager = i < 2;
       if (p.type === 'writing') {
         return `<article class="item writing" id="w-${esc(p.slug)}">
@@ -343,7 +350,26 @@
         ${moreBar('', `d-${esc(p.slug)}`, esc(p.slug))}
         <div class="details" id="d-${esc(p.slug)}"><div class="details-inner"></div></div>
       </article>`;
-    }).join('');
+    };
+
+    // "All" is the site's one page, in four parts: the strongest work first,
+    // then the lab (tools and experiments), writing, and the archive (the
+    // interior architecture). A project's part is set in the studio
+    // ("Section"); unset, a project is selected work and a tool lab.
+    if (filter === 'all') {
+      const sectionOf = (p) => p.section || (p.type === 'project' ? 'selected' : 'lab');
+      const parts = SECTIONS.map(([key, label]) => {
+        const list = key === 'writing' ? writingIndex : posts.filter((p) => p.type !== 'writing' && sectionOf(p) === key);
+        return [key, label, list];
+      }).filter(([, , list]) => list.length);
+      let n = 0;
+      slot('feed').innerHTML = parts.map(([key, label, list]) => `<section class="fsec" id="s-${key}" aria-labelledby="h-${key}">
+        <h2 class="fsec-h" id="h-${key}">${esc(label)}</h2>
+        ${list.map((p) => itemHtml(p, n++)).join('')}
+      </section>`).join('');
+    } else {
+      slot('feed').innerHTML = shown.map(itemHtml).join('');
+    }
     slot('feed').querySelectorAll('.carousel').forEach(initCarousel);
     slot('feed').querySelectorAll('.pstrip').forEach(initStrip);
   }
@@ -774,6 +800,11 @@
 
   window.addEventListener('hashchange', () => route(true));
 
+  // The menu jumps to a part of the page (everything is on the one page).
+  document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
+    const el = document.getElementById(`s-${b.dataset.jump}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
     filter = b.dataset.filter;
     render();

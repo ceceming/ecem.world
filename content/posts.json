@@ -98,7 +98,8 @@
           "size": "m",
           "feed": false
         }
-      ]
+      ],
+      "section": "selected"
     },
     {
       "id": "yr8k0v",
@@ -161,7 +162,8 @@
         }
       ],
       "feedLayout": "gallery",
-      "autoplay": 2.5
+      "autoplay": 2.5,
+      "section": "selected"
     },
     {
       "id": "mvoneg",
@@ -231,7 +233,8 @@
           "alt": "",
           "feed": false
         }
-      ]
+      ],
+      "section": "selected"
     },
     {
       "id": "8ly8v8",
@@ -308,7 +311,8 @@
           "feed": true
         }
       ],
-      "feedLayout": "phone-gallery"
+      "feedLayout": "phone-gallery",
+      "section": "selected"
     },
     {
       "id": "5k7rva",
@@ -371,7 +375,8 @@
           "feed": true
         }
       ],
-      "feedLayout": "gallery"
+      "feedLayout": "gallery",
+      "section": "selected"
     },
     {
       "id": "dq2oqb",
@@ -474,7 +479,8 @@
         }
       ],
       "feedLayout": "gallery",
-      "autoplay": ""
+      "autoplay": "",
+      "section": "lab"
     },
     {
       "id": "18quen",
@@ -521,7 +527,8 @@
           "alt": "",
           "size": "m"
         }
-      ]
+      ],
+      "section": "selected"
     },
     {
       "id": "0dd3tm",
@@ -634,7 +641,8 @@
           "size": "m"
         }
       ],
-      "slugTouched": true
+      "slugTouched": true,
+      "section": "lab"
     },
     {
       "id": "t2txtr",
@@ -682,7 +690,8 @@
           "feed": true,
           "size": "m"
         }
-      ]
+      ],
+      "section": "lab"
     },
     {
       "id": "t1rndr",
@@ -731,7 +740,8 @@
           "feed": true,
           "size": "m"
         }
-      ]
+      ],
+      "section": "lab"
     },
     {
       "id": "t3site",
@@ -780,7 +790,8 @@
           "feed": false,
           "size": "m"
         }
-      ]
+      ],
+      "section": "lab"
     },
     {
       "id": "97d7iz",
@@ -814,7 +825,8 @@
           "h": 1386,
           "alt": ""
         }
-      ]
+      ],
+      "section": "archive"
     },
     {
       "id": "xxtr4k",
@@ -850,7 +862,8 @@
           "alt": "",
           "size": "m"
         }
-      ]
+      ],
+      "section": "archive"
     },
     {
       "id": "cz76jq",
@@ -886,7 +899,8 @@
           "alt": "",
           "size": "m"
         }
-      ]
+      ],
+      "section": "archive"
     },
     {
       "id": "ac60z4",
@@ -942,7 +956,8 @@
           "feed": false,
           "size": "m"
         }
-      ]
+      ],
+      "section": "archive"
     }
   ]
 }
