@@ -752,3 +752,13 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .fsec-h { margin: 0 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: 11px; font-weight: 400;
   letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); }
 @media (max-width: 860px) { .fsec { scroll-margin-top: 10px; grid-template-columns: minmax(0, 1fr); gap: 48px; } .fsec-h { margin-bottom: -28px !important; } .fsec + .fsec { margin-top: 16px; } }
+
+/* The case template: label | text rows on hairlines, then the copy, large. */
+.case-grid { margin: 22px 0 0; border-top: 1px solid var(--rule); max-width: 38em; }
+.cg-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.cg-k { color: var(--dim); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding-top: 3px; }
+.cg-v p { margin: 0 0 0.5em; } .cg-v p:last-child { margin-bottom: 0; }
+.case-copy { margin: 26px 0 0; max-width: 38em; }
+.case-copy .cg-k { display: block; margin-bottom: 10px; }
+.cc-line { margin: 0 0 10px; font-size: 22px; line-height: 1.25; }
+@media (max-width: 860px) { .cg-row { grid-template-columns: minmax(0, 1fr); } .cc-line { font-size: 19px; } }

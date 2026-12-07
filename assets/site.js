@@ -379,8 +379,8 @@
   function storyHtml(p, first) {
     const paras = String(p.body || '').trim().split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
     const q = paras.find((t) => /^# /.test(t));
-    const lead = paras.find((t) => !/^#/.test(t)) || '';
-    const more = paras.length || p.summary || p.process || p.media.length > feedMedia(p).length;
+    const lead = paras.find((t) => !/^#/.test(t)) || p.problem || p.idea || '';
+    const more = paras.length || p.summary || p.process || p.problem || p.idea || p.media.length > feedMedia(p).length;
     if (!more) return '';
     let text = (q ? lead : (p.summary || lead)).replace(/\s+/g, ' ');
     if (text.length > 150) text = text.slice(0, 150).replace(/\s+\S*$/, '') + '…';
@@ -423,8 +423,8 @@
         ${p.live || p.repo ? tryLinks(p, 'try-line') : ''}
         ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ''}
         <div class="prose">${prose(p.body)}</div>
+        ${caseBlock(p)}
         ${isTool && p.process ? `<h2 class="sub">How it was made</h2><div class="prose">${prose(p.process)}</div>` : ''}
-        ${p.role ? `<dl><dt>Role</dt><dd>${esc(p.role)}</dd></dl>` : ''}
         ${credits(p.credits)}
       </div></div>
       ${rest.length ? `<div class="pp-more">${rest.map((m) => frame(m, false)).join('')}</div>` : ''}
@@ -480,6 +480,19 @@
     }, secs * 1000);
   }
 
+  // Every case in the same order: Role, Client, Problem, Idea, Execution,
+  // Result; then the headlines and taglines written for it. Set in the
+  // studio; empty ones are left out. The client shows only when ticked.
+  const CASE_ROWS = [['role', 'Role'], ['client', 'Client'], ['problem', 'Problem'], ['idea', 'Idea'], ['execution', 'Execution'], ['result', 'Result']];
+  function caseBlock(p) {
+    const val = (k) => String((k === 'client' ? (p.showClient ? p.client : '') : p[k]) || '').trim();
+    const rows = CASE_ROWS.filter(([k]) => val(k));
+    const copy = String(p.copy || '').split('\n').map((t) => t.trim()).filter(Boolean);
+    if (!rows.length && !copy.length) return '';
+    return `${rows.length ? `<div class="case-grid">${rows.map(([k, label]) => `<div class="cg-row"><span class="cg-k">${label}</span><div class="cg-v">${paras(val(k))}</div></div>`).join('')}</div>` : ''}
+      ${copy.length ? `<div class="case-copy"><span class="cg-k">Headlines &amp; taglines</span>${copy.map((c) => `<p class="cc-line">${esc(c)}</p>`).join('')}</div>` : ''}`;
+  }
+
   function detailsHtml(p) {
     // A Works post's note, folded under its caption.
     if (p.type === 'image') return `<div class="note prose">${paras(p.body)}</div>`;
@@ -492,10 +505,10 @@
         <div>
           ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ''}
           <div class="prose">${prose(p.body)}</div>
+          ${caseBlock(p)}
           ${isTool && p.process ? `<h2 class="sub">How it was made</h2><div class="prose">${prose(p.process)}</div>` : ''}
         </div>
         <div>
-          ${p.role ? `<dl><dt>Role</dt><dd>${esc(p.role)}</dd></dl>` : ''}
           ${p.tags.length ? `<dl><dt>${isTool ? 'What it does' : 'Disciplines'}</dt><dd>${esc(p.tags.join(', '))}</dd></dl>` : ''}
           ${credits(p.credits)}
         </div>
