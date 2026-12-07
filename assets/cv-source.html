@@ -322,7 +322,21 @@
     }
   }
   .entry-lead { margin: 4px 0 4px; }
+  /* Shown inside the website's CV page (?embed): no desk, the dark page is. */
+  @media screen {
+    html.embed body { background: transparent; padding: 0; }
+    html.embed .sheet { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8); margin: 0 auto 28px; }
+    html.embed .sheet:last-child { margin-bottom: 0; }
+  }
+  /* On a phone the website shows the CV at the phone's own width: one
+     readable column instead of a shrunken sheet. */
+  @media screen and (max-width: 700px) {
+    html.embed .sheet { width: auto; min-height: 0; padding: 26px 18px; margin: 0 0 18px; }
+    html.embed .skills { grid-template-columns: 1fr; }
+    html.embed .runhead { display: none; }
+  }
 </style>
+<script>if (/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
 </head>
 <body>
 
