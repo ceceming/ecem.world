@@ -727,10 +727,18 @@
       if (p.type === 'project') {
         body = `<div class="fields">
           ${common}
-          <div class="row">${field('client', 'Client', p.client, '', 'for your records — not shown on the site')}${field('year', 'Year', p.year, 'inputmode="numeric" class="short"')}</div>
+          <div class="row">${field('client', 'Client', p.client, '', 'shown on the site only if ticked below')}${field('year', 'Year', p.year, 'inputmode="numeric" class="short"')}</div>
+          <label class="check"><input type="checkbox" name="showClient" ${p.showClient ? 'checked' : ''}> Show the client's name on the site</label>
           <div class="row">${field('role', 'Role', p.role, '', 'e.g. Art direction, 3D')}${field('tags', 'Disciplines', (p.tags || []).join(', '), '', 'comma between')}</div>
           ${field('summary', 'One line', p.summary, '', 'shown first when the project opens')}
           ${area('body', 'Description', p.body, 7, 'a blank line starts a new paragraph')}
+          <fieldset class="case-fields"><legend>Case study <span class="muted">— shown on the site in this order, after the description; empty ones are left out</span></legend>
+            ${area('problem', 'Problem', p.problem, 2)}
+            ${area('idea', 'Idea', p.idea, 2)}
+            ${area('execution', 'Execution', p.execution, 3)}
+            ${area('result', 'Result', p.result, 2, 'what came of it: numbers, reactions, where it went')}
+            ${area('copy', 'Headlines & taglines', p.copy, 3, 'one per line: copy you wrote for this project')}
+          </fieldset>
           <div class="row">${field('live', 'Try-it link', p.live, 'placeholder="https://… or virtual-nostalgia/"', 'optional — for a project people can open and use')}</div>
           ${area('credits', 'Credits', p.credits, 3, 'one per line, e.g. Photography: Name')}
           ${feedOptions(p)}
@@ -743,6 +751,13 @@
           ${field('summary', 'One line', p.summary, '', 'what it is, for someone skimming')}
           <div class="row">${field('live', 'Try-it link', p.live, 'type="url" placeholder="https://…"', 'where the working tool lives')}${field('repo', 'Source link', p.repo, 'type="url" placeholder="https://github.com/…"', 'optional')}</div>
           ${area('body', 'What it is', p.body, 6, 'a blank line starts a new paragraph')}
+          <fieldset class="case-fields"><legend>Case study <span class="muted">— shown on the site in this order, after the description; empty ones are left out</span></legend>
+            ${area('problem', 'Problem', p.problem, 2)}
+            ${area('idea', 'Idea', p.idea, 2)}
+            ${area('execution', 'Execution', p.execution, 3)}
+            ${area('result', 'Result', p.result, 2, 'what came of it: numbers, reactions, where it went')}
+            ${area('copy', 'Headlines & taglines', p.copy, 3, 'one per line: copy you wrote for this project')}
+          </fieldset>
           ${area('process', 'How it was made', p.process, 6, 'the problem, what you directed, what the AI wrote, what you judged')}
           ${area('credits', 'Credits', p.credits, 3, 'one per line, e.g. Built with: Claude Code')}
           ${feedOptions(p)}
@@ -919,6 +934,7 @@
     if (t.name === 'noteBeside') { p.noteBeside = t.checked; changed(); }
     if (t.name === 'feedLayout') { p.feedLayout = t.value; changed(); }
     if (t.name === 'section') { p.section = t.value; changed(); }
+    if (t.name === 'showClient') { p.showClient = t.checked; changed(); }
     if (t.dataset.m === 'ratio') {
       const m = p.media[+t.closest('.tile').dataset.i];
       [m.w, m.h] = t.value.split(':').map(Number);

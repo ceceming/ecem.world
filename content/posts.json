@@ -20,7 +20,7 @@
         "Interactive Archive"
       ],
       "summary": "Indestructible memory bits, step inside my visual world.",
-      "body": "# Can a memory be kept as a place you can walk through?\n\nI spent my childhood in my grandmother's house, in a quiet neighbourhood in Istanbul. Photographs keep how it looked; I wanted to keep how it felt to move through it.\n\n## The problem\n\nA photo flattens a home into single frames. The rooms, the objects and the order of things, the parts memory is made of, get lost.\n\n## The approach\n\nI 3D scanned the house and built a virtual archive around it. You can walk through the rooms, spin the objects and turn the pages of a catalogue of things I remember. The objects were modelled with Meshy from my own catalogue artwork and graphic design.\n\n## Back to paper\n\nI also designed a pop-up card version, to test how much of that physicality can live in the digital, and come back out of it.\n\n## The result\n\nIndestructible memory bits: a visual world you can step inside.",
+      "body": "# Can a memory be kept as a place you can walk through?\n\nI spent my childhood in my grandmother's house, in a quiet neighbourhood in Istanbul. Photographs keep how it looked; I wanted to keep how it felt to move through it.",
       "credits": "3D scan of my grandmother's house · objects modelled with Meshy from my own catalogue artwork & graphic design · paper texture: ambientCG Paper001 (CC0) · Three.js ",
       "live": "virtual-nostalgia/",
       "embed": "virtual-nostalgia/",
@@ -99,7 +99,12 @@
           "feed": false
         }
       ],
-      "section": "selected"
+      "section": "selected",
+      "problem": "A photo flattens a home into single frames. The rooms, the objects and the order of things, the parts memory is made of, get lost.",
+      "idea": "I 3D scanned the house and built a virtual archive around it.",
+      "execution": "You can walk through the rooms, spin the objects and turn the pages of a catalogue of things I remember. The objects were modelled with Meshy from my own catalogue artwork and graphic design. I also designed a pop-up card version, to test how much of that physicality can live in the digital, and come back out of it.",
+      "result": "Indestructible memory bits: a visual world you can step inside.",
+      "showClient": true
     },
     {
       "id": "yr8k0v",
@@ -116,7 +121,7 @@
         "Vibe Coding"
       ],
       "summary": "I vibe-coded a playful desktop stickies app that gets me through the day with fun animations. ",
-      "body": "# Can vibe-coded apps be artistic?\n\nThat was the question I started with. Vibe coding lets anyone ship an app in days, but most of what comes out looks the same: default buttons, safe colours, interfaces nobody would call designed. I wanted to see if an app built this way could still carry an art direction.\n\n## The problem\n\nAI can write the features. It doesn't give an app a point of view, a character, or a reason to smile at it every morning.\n\n## Art direction first, code second\n\nSticky Bloom is a desktop stickies app for playful creatives. Before building anything with Claude Code, I designed the world it lives in: a mechanical flower made of gears, drawn first as lines, then brought to life in 3D.\n\n## A flower that keeps time\n\nThe flower changes with the day, from Asleep to Heating up to Grinding, so the app follows the rhythm of a working day instead of sitting still as an icon. Two clocks keep Toronto and Istanbul side by side.\n\n## So, can they?\n\nYes, when the design decisions come first. The code can be generated; the point of view can't. Claude Code built the app, and the logo and animations carry the sticky-notes concept further.",
+      "body": "# Can vibe-coded apps be artistic?\n\nThat was the question I started with. Vibe coding lets anyone ship an app in days, but most of what comes out looks the same: default buttons, safe colours, interfaces nobody would call designed. I wanted to see if an app built this way could still carry an art direction.",
       "credits": "",
       "media": [
         {
@@ -163,7 +168,11 @@
       ],
       "feedLayout": "gallery",
       "autoplay": 2.5,
-      "section": "selected"
+      "section": "selected",
+      "problem": "AI can write the features. It doesn't give an app a point of view, a character, or a reason to smile at it every morning.",
+      "idea": "Sticky Bloom is a desktop stickies app for playful creatives. Before building anything with Claude Code, I designed the world it lives in: a mechanical flower made of gears, drawn first as lines, then brought to life in 3D.",
+      "execution": "The flower changes with the day, from Asleep to Heating up to Grinding, so the app follows the rhythm of a working day instead of sitting still as an icon. Two clocks keep Toronto and Istanbul side by side.",
+      "result": "Yes, when the design decisions come first. The code can be generated; the point of view can't. Claude Code built the app, and the logo and animations carry the sticky-notes concept further."
     },
     {
       "id": "mvoneg",
@@ -172,7 +181,7 @@
       "slug": "branding-social-contents",
       "title": "Branding & Social Contents",
       "year": "2021-2026",
-      "client": "",
+      "client": "Rosalissa",
       "role": "",
       "tags": [
         "Content",
@@ -180,7 +189,7 @@
         "Packaging"
       ],
       "summary": "Social media content to build the brand world of Rosalissa.",
-      "body": "# How do you make transparency visible on a feed?\n\nRosalissa is a transparent, farm-to-customer cosmetics brand based in China. Its social content had to show that idea, not only say it.\n\n## The work\n\nI have designed Rosalissa's packaging and content since the brand started in 2021. The social content builds its brand world, post by post: products, materials and small playful formats, like a matching-card game.\n\n## The tools\n\nGraphic design in Adobe Illustrator; animation and rendering with Blender MCP and Claude Code.",
+      "body": "# How do you make transparency visible on a feed?",
       "credits": "",
       "media": [
         {
@@ -234,7 +243,11 @@
           "feed": false
         }
       ],
-      "section": "selected"
+      "section": "selected",
+      "problem": "Rosalissa is a transparent, farm-to-customer cosmetics brand based in China. Its social content had to show that idea, not only say it.",
+      "idea": "I have designed Rosalissa's packaging and content since the brand started in 2021. The social content builds its brand world, post by post: products, materials and small playful formats, like a matching-card game.",
+      "execution": "Graphic design in Adobe Illustrator; animation and rendering with Blender MCP and Claude Code.",
+      "showClient": true
     },
     {
       "id": "8ly8v8",
@@ -247,7 +260,7 @@
       "role": "",
       "tags": [],
       "summary": "",
-      "body": "# Where could my logo live?\n\nThis series of videos imagines where my logo could live, and how my brand world could take shape.\n\n## ASCII meets 3D\n\nThe chrome \"e\" of my logo spins in front of everyday scenes: a road, a campfire at dusk, a car window at sunset, a bar, a hand, a park. The scenes carry a coarse, full-on texture; the logo stays a smooth 3D volume.\n\n## The influences\n\nLate-90s aesthetics and organic, flowy volumes, the core of my personal identity.\n\n## Logo cards\n\nSix short vertical videos, each one a card that places the logo somewhere new.",
+      "body": "# Where could my logo live?\n\nThis series of videos imagines where my logo could live, and how my brand world could take shape.",
       "credits": "",
       "media": [
         {
@@ -312,7 +325,9 @@
         }
       ],
       "feedLayout": "phone-gallery",
-      "section": "selected"
+      "section": "selected",
+      "idea": "Late-90s aesthetics and organic, flowy volumes, the core of my personal identity.",
+      "execution": "The chrome \"e\" of my logo spins in front of everyday scenes: a road, a campfire at dusk, a car window at sunset, a bar, a hand, a park. The scenes carry a coarse, full-on texture; the logo stays a smooth 3D volume. Six short vertical videos, each one a card that places the logo somewhere new."
     },
     {
       "id": "5k7rva",
@@ -335,7 +350,7 @@
         "Branding"
       ],
       "summary": "",
-      "body": "# Can a student light design grow into a brand?\n\nOsseous began as a light design project during my studies at NABA Milano in 2020. It has resurfaced as a brand design case study.\n\n## The work\n\nI designed the visual language and brand world for Osseous, a fictional light design brand.\n\n## Motion\n\nThe animations for the short-form videos help build the playful world of Osseous.",
+      "body": "# Can a student light design grow into a brand?\n\nOsseous began as a light design project during my studies at NABA Milano in 2020. It has resurfaced as a brand design case study.",
       "credits": "",
       "media": [
         {
@@ -376,7 +391,9 @@
         }
       ],
       "feedLayout": "gallery",
-      "section": "selected"
+      "section": "selected",
+      "idea": "I designed the visual language and brand world for Osseous, a fictional light design brand.",
+      "execution": "The animations for the short-form videos help build the playful world of Osseous."
     },
     {
       "id": "dq2oqb",
@@ -497,7 +514,7 @@
         "3D Modelling"
       ],
       "summary": "",
-      "body": "# What if a logo became the light itself?\n\nThe light is designed from my personal logo, and uses its negative space as decoration.\n\n## The glyph\n\nThe logo, imagined as a glyph, has a fluid and feminine language. Round and resembling an \"E\", it has a mannerism that evokes an illustration of a botanical being.\n\n## The object\n\nA semi-opaque shell, with a metal frame that holds the light source. It has a double use: on the wall and on a table.",
+      "body": "# What if a logo became the light itself?",
       "credits": "",
       "media": [
         {
@@ -528,7 +545,9 @@
           "size": "m"
         }
       ],
-      "section": "selected"
+      "section": "selected",
+      "idea": "The light is designed from my personal logo, and uses its negative space as decoration.",
+      "execution": "The logo, imagined as a glyph, has a fluid and feminine language. Round and resembling an \"E\", it has a mannerism that evokes an illustration of a botanical being. A semi-opaque shell, with a metal frame that holds the light source. It has a double use: on the wall and on a table."
     },
     {
       "id": "0dd3tm",
@@ -659,7 +678,7 @@
       "live": "tools/textures/",
       "repo": "",
       "embed": "tools/textures/?embed=1",
-      "body": "# Can a digital image feel printed?\n\nI love printed matter, and wanted digital images to carry its texture without a trip through a print shop or a heavy desktop app.\n\n## The tool\n\nDrop in an image and stack textures on it: halftone, riso, newsprint, letterpress, cyanotype, grain, glyphs. Every parameter is tuned live, then a full-resolution PNG is exported.\n\n## Private by design\n\nIt runs entirely in the browser. Nothing is uploaded; the pixels never leave the page.",
+      "body": "# Can a digital image feel printed?",
       "process": "I built it with Claude Code. I defined the textures by reference to real print processes, set the look of the interface, and tested each filter against how the real thing looks on paper, sending it back until it did. Claude Code wrote the code; the taste and the decisions are mine.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
       "media": [
@@ -691,7 +710,10 @@
           "size": "m"
         }
       ],
-      "section": "lab"
+      "section": "lab",
+      "problem": "I love printed matter, and wanted digital images to carry its texture without a trip through a print shop or a heavy desktop app.",
+      "idea": "Drop in an image and stack textures on it: halftone, riso, newsprint, letterpress, cyanotype, grain, glyphs. Every parameter is tuned live, then a full-resolution PNG is exported.",
+      "execution": "It runs entirely in the browser. Nothing is uploaded; the pixels never leave the page."
     },
     {
       "id": "t1rndr",
@@ -709,7 +731,7 @@
       "live": "https://ceceming.github.io/Obj_renderer_environment/",
       "repo": "https://github.com/ceceming/Obj_renderer_environment",
       "embed": "",
-      "body": "# What makes a 3D render look photographed?\n\nThe hard part of getting a usable image out of a 3D file is not the geometry. It is the light.\n\n## The tool\n\nThe studio is built around light: 25 lighting rigs drawn from real photographic setups, every source movable, resizable and re-colourable, so the highlight on a glossy surface is the actual shape of the softbox you placed.\n\n## From model to image\n\nDrop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches.",
+      "body": "# What makes a 3D render look photographed?",
       "process": "I built it with Claude Code. I set the brief and the standards — photographic lighting rigs, physically based materials, outputs a designer actually uses — and judged every build by eye against renders I would accept in client work. Claude Code wrote the code; I directed what it should do, what it should look like, and what was not good enough yet.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
       "media": [
@@ -741,7 +763,10 @@
           "size": "m"
         }
       ],
-      "section": "lab"
+      "section": "lab",
+      "problem": "The hard part of getting a usable image out of a 3D file is not the geometry. It is the light.",
+      "idea": "The studio is built around light: 25 lighting rigs drawn from real photographic setups, every source movable, resizable and re-colourable, so the highlight on a glossy surface is the actual shape of the softbox you placed.",
+      "execution": "Drop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches."
     },
     {
       "id": "t3site",
