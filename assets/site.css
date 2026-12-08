@@ -764,37 +764,27 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 @media (max-width: 860px) { .cg-row { grid-template-columns: minmax(0, 1fr); } .cc-line { font-size: 19px; } }
 
 /* ── The typed line ──────────────────────────────────────────────────────
-   On desktop, words are typed letter by letter onto the panel's right-hand
-   line, held, then deleted, with a caret, as if someone were typing. The
-   text runs down the line (turned 90°); each word, fully typed, is sized to
-   fill two thirds of the line from the top down to "About", centred between "About" and the footer (site.js sets
-   the size and position). Each word has its own face. Hidden on phones. */
+   On desktop, three words in Ecem's own lettering (assets/typeline/) are
+   typed letter by letter onto the panel's right-hand line, held, then
+   deleted, with a caret, as if someone were typing. Each word is an image
+   revealed up to the edge of a letter (site.js has where each letter ends).
+   The words read upward and sit on the line, as their baseline; each is
+   two thirds the length of the line from the top down to "About", centred
+   between "About" and the footer. Hidden on phones. */
 .typeline { display: none; }
 @media (min-width: 861px) {
   .typeline { display: block; position: absolute; left: 100%; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
-  /* The words sit on the line: the line is their baseline (site.js sets
-     --base, the baseline's depth in the box, for each face). Letters stand
-     to the left of it, in the panel; only descenders cross it. */
   .tl-text {
     position: absolute;
     left: 0.5px;
     top: 0;
     transform-origin: 0 0;
     transform: rotate(-90deg) translateY(calc(-1 * var(--base, 0px)));
-    display: block;
-    white-space: nowrap;
-    line-height: 1;
-    color: var(--fg);
   }
-  .tl-text.f-dot { font-family: 'Doto', monospace; font-weight: 200; }
-  .tl-text.f-script { font-family: 'Pinyon Script', cursive; }
-  .tl-text.f-serif { font-family: 'Instrument Serif', serif; }
+  .tl-img { display: block; width: 100%; height: 100%; user-select: none; }
   .tl-caret {
-    display: inline-block;
-    vertical-align: baseline;
+    position: absolute;
     width: 2px;
-    height: 0.72em;
-    margin-left: 0.06em;
     background: var(--fg);
     animation: tl-blink 1s steps(1) infinite;
   }
