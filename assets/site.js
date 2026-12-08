@@ -900,6 +900,7 @@
   const desktop = matchMedia('(min-width: 861px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const sizes = [];
+  const bases = [];   // the baseline's depth in the line box, per em
   let span = 0;
 
   // Measure each word at 100px, then scale it to two thirds of the line.
@@ -907,13 +908,15 @@
     if (!desktop.matches) return;
     const line = about.getBoundingClientRect().top;
     span = line * 2 / 3;
-    const probe = document.createElement('span');
-    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1';
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1';
     box.appendChild(probe);
     WORDS.forEach(([w, face], i) => {
-      probe.className = 'tl-word ' + face;
-      probe.textContent = w;
-      sizes[i] = 100 * span / probe.getBoundingClientRect().width;
+      probe.className = 'tl-text ' + face;
+      probe.innerHTML = '<span></span><i style="display:inline-block;width:0;height:0"></i>';
+      probe.firstChild.textContent = w;
+      sizes[i] = 100 * span / probe.firstChild.offsetWidth;
+      bases[i] = probe.lastChild.offsetTop / 100;
     });
     probe.remove();
     // Sits just below "About" and reads upward, its last letter 16px under it.
@@ -922,8 +925,9 @@
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   function show(i, s) {
-    word.className = 'tl-word ' + WORDS[i][1];
+    text.className = 'tl-text ' + WORDS[i][1];
     text.style.fontSize = sizes[i] + 'px';
+    text.style.setProperty('--base', bases[i] * sizes[i] + 'px');
     word.textContent = s;
   }
 
