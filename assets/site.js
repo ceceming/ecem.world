@@ -942,20 +942,22 @@
 
   const desktop = matchMedia('(min-width: 861px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let span = 0;
   let cur = 0;
   let shown = 0;
 
-  // Each word, fully typed, is as long as the line from the top down to
-  // "About" (1.5 × the first size, two thirds of it), centred between
-  // "About" and the footer menu, and never longer than that room.
+  // One dot size for all three words: "articulate" as long as the line from
+  // the top down to "About" (1.5 × the first size), unless the longest word
+  // would then not fit between "About" and the footer menu. Every word
+  // starts at the same point, so the longest one is centred in that room.
+  const LONGEST = Math.max(...WORDS.map((d) => d.len));
+  let step = 0;      // one grid step, in pixels
   function measure() {
     if (!desktop.matches) return;
     const below = about.getBoundingClientRect().bottom;
     const menu = document.querySelector('.panel .menu');
     const floor = menu ? menu.getBoundingClientRect().top : innerHeight;
-    span = Math.min(about.getBoundingClientRect().top, floor - below - 32);
-    text.style.top = (below + floor + span) / 2 + 'px';
+    step = Math.min(about.getBoundingClientRect().top / WORDS[0].len, (floor - below - 32) / LONGEST);
+    text.style.top = (below + floor + LONGEST * step) / 2 + 'px';
     show(cur, shown);
   }
 
@@ -963,8 +965,8 @@
   function show(i, n) {
     const d = WORDS[i];
     cur = i; shown = n;
-    const k = span / d.len;   // one grid step, in pixels
-    text.style.width = span + 'px';
+    const k = step;
+    text.style.width = d.len * k + 'px';
     text.style.height = ROWS * k + 'px';
     text.style.setProperty('--base', BASE * k + 'px');
     svg.setAttribute('viewBox', `0 0 ${d.len} ${ROWS}`);
