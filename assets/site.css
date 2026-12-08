@@ -767,7 +767,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
    On desktop, words are typed letter by letter onto the panel's right-hand
    line, held, then deleted, with a caret, as if someone were typing. The
    text runs down the line (turned 90°); each word, fully typed, is sized to
-   fill two thirds of the line from the top down to "About", starting just above "About" (site.js sets
+   fill two thirds of the line from the top down to "About", sitting just below "About" (site.js sets
    the size and position). Each word has its own face. Hidden on phones. */
 .typeline { display: none; }
 @media (min-width: 861px) {
