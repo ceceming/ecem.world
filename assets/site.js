@@ -881,3 +881,73 @@
     // first screen); "newsletter" in the menu opens it.
   })();
 })();
+
+// ── The typed line ─────────────────────────────────────────────────────
+// Desktop only: words typed letter by letter down the panel's right-hand
+// line, held a few seconds to be read, then deleted (see site.css). Each
+// word, fully typed, fills two thirds of the line from the top to "About".
+(() => {
+  const box = document.querySelector('.typeline');
+  const about = document.querySelector('.panel .about-link');
+  if (!box || !about) return;
+  const text = box.querySelector('.tl-text');
+  const word = box.querySelector('.tl-word');
+  const WORDS = [
+    ['articulate', 'f-dot'],
+    ['emerging', 'f-script'],
+    ['multi-disciplinary', 'f-serif'],
+  ];
+  const desktop = matchMedia('(min-width: 861px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const sizes = [];
+  let span = 0;
+
+  // Measure each word at 100px, then scale it to two thirds of the line.
+  function measure() {
+    if (!desktop.matches) return;
+    const line = about.getBoundingClientRect().top;
+    span = line * 2 / 3;
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1';
+    box.appendChild(probe);
+    WORDS.forEach(([w, face], i) => {
+      probe.className = 'tl-word ' + face;
+      probe.textContent = w;
+      sizes[i] = 100 * span / probe.getBoundingClientRect().width;
+    });
+    probe.remove();
+    text.style.top = (line - span) / 2 + 'px';   // centred on that stretch
+  }
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  function show(i, s) {
+    word.className = 'tl-word ' + WORDS[i][1];
+    text.style.fontSize = sizes[i] + 'px';
+    word.textContent = s;
+  }
+
+  async function run() {
+    const fonts = WORDS.map(([w, face]) => {
+      const fam = { 'f-dot': "200 40px 'Doto'", 'f-script': "40px 'Pinyon Script'", 'f-serif': "40px 'Instrument Serif'" }[face];
+      return document.fonts.load(fam, w).catch(() => {});
+    });
+    await Promise.all(fonts);
+    await document.fonts.ready;
+    measure();
+    addEventListener('resize', measure);
+    for (let i = 0; ; i = (i + 1) % WORDS.length) {
+      if (!desktop.matches) { await wait(1000); continue; }
+      const w = WORDS[i][0];
+      if (still.matches) { show(i, w); await wait(3500); continue; }
+      box.classList.add('typing');
+      for (let n = 1; n <= w.length; n++) { show(i, w.slice(0, n)); await wait(70 + Math.random() * 110); }
+      box.classList.remove('typing');
+      await wait(2800);                            // held, to be read
+      box.classList.add('typing');
+      for (let n = w.length - 1; n >= 0; n--) { show(i, w.slice(0, n)); await wait(35 + Math.random() * 25); }
+      box.classList.remove('typing');
+      await wait(700);
+    }
+  }
+  run();
+})();
