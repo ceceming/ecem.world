@@ -762,3 +762,46 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 .case-copy .cg-k { display: block; margin-bottom: 10px; }
 .cc-line { margin: 0 0 10px; font-size: 22px; line-height: 1.25; }
 @media (max-width: 860px) { .cg-row { grid-template-columns: minmax(0, 1fr); } .cc-line { font-size: 19px; } }
+
+/* ── The typed line ──────────────────────────────────────────────────────
+   On desktop, words are typed letter by letter onto the panel's right-hand
+   line, held, then deleted, with a caret, as if someone were typing. The
+   text runs down the line (turned 90°); each word, fully typed, is sized to
+   fill two thirds of the line from the top down to "About" (site.js sets
+   the size and position). Each word has its own face. Hidden on phones. */
+.typeline { display: none; }
+@media (min-width: 861px) {
+  .typeline { display: block; position: absolute; left: 100%; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
+  .tl-text {
+    position: absolute;
+    left: 0.5px;
+    top: 0;
+    transform-origin: 0 0;
+    transform: rotate(90deg) translateY(-50%);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    line-height: 1;
+    color: var(--fg);
+  }
+  /* A thin strip of black along the word, just wide enough to hide the
+     line: the line stops where the word is and starts again after it. */
+  .tl-word {
+    padding: 0 0.04em;
+    background: linear-gradient(transparent calc(50% - 4px), var(--bg) calc(50% - 4px), var(--bg) calc(50% + 4px), transparent calc(50% + 4px));
+  }
+  .tl-word:empty { padding: 0; }
+  .tl-word.f-dot { font-family: 'Doto', monospace; font-weight: 200; }
+  .tl-word.f-script { font-family: 'Pinyon Script', cursive; }
+  .tl-word.f-serif { font-family: 'Instrument Serif', serif; }
+  .tl-caret {
+    width: 2px;
+    height: 0.9em;
+    margin-left: 0.06em;
+    background: var(--fg);
+    box-shadow: 0 0 0 3px var(--bg);
+    animation: tl-blink 1s steps(1) infinite;
+  }
+  .typeline.typing .tl-caret { animation: none; }
+}
+@keyframes tl-blink { 50% { opacity: 0; } }

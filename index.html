@@ -15,6 +15,8 @@
 <link rel="modulepreload" href="/assets/scene.js?v=20261124a">
 <link rel="modulepreload" href="/vendor/three/loaders/GLTFLoader.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,300..700&display=swap">
+<!-- The three faces of the words typed on the panel's line (see "The typed line" in site.css). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@200&family=Instrument+Serif&family=Pinyon+Script&display=swap">
 <title>Ecem Öztürk — designer and art director, Toronto</title>
 <meta name="description" content="Ecem Öztürk is a designer and art director in Toronto, working across brand, packaging, digital and 3D.">
 <link rel="canonical" href="https://ecem.world/">
@@ -28,7 +30,7 @@
 <meta property="og:description" content="Designer and art director in Toronto, working across brand, packaging, digital and 3D.">
 <meta property="og:url" content="https://ecem.world/">
 
-<link rel="stylesheet" href="/assets/site.css?v=20261213a">
+<link rel="stylesheet" href="/assets/site.css?v=20261208t">
 
 <!-- The opening (see "The opening" in site.css): once per browser tab, and
      not when arriving on a project's link or in the studio's preview. If the
@@ -52,6 +54,8 @@
 <!-- Everything inside data-slot is filled from content/*.json by
      assets/site.js. The text here is only what shows if that fails. -->
 <aside class="panel">
+  <!-- Words typed, held and deleted on the panel's right-hand line (desktop). -->
+  <div class="typeline" aria-hidden="true"><span class="tl-text"><span class="tl-word"></span><span class="tl-caret"></span></span></div>
   <a class="mark" href="/" aria-label="ecem.world — back to the start">
     <div id="stage" aria-hidden="true"></div>
   </a>
@@ -152,6 +156,6 @@
   root.classList.add('small');
 </script>
 
-<script src="/assets/site.js?v=20261213a"></script>
+<script src="/assets/site.js?v=20261208t"></script>
 </body>
 </html>
