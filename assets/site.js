@@ -916,7 +916,7 @@
       sizes[i] = 100 * span / probe.getBoundingClientRect().width;
     });
     probe.remove();
-    text.style.top = (line + span) / 2 + 'px';   // centred on that stretch; reads bottom to top
+    text.style.top = line - 12 + 'px';   // starts just above "About" and reads upward
   }
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
