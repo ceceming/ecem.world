@@ -886,8 +886,7 @@
 // Desktop only: three words in Ecem's lettering, typed letter by letter up
 // the panel's right-hand line, held a few seconds to be read, then deleted
 // (see site.css). Each word is an image; "cuts" are where each letter ends,
-// in the image's pixels, at the baseline ("base"). The script word leans,
-// so its cuts lean with it ("slant": sideways pixels per pixel of height).
+// in the image's pixels; "base" is the baseline.
 (() => {
   const box = document.querySelector('.typeline');
   const about = document.querySelector('.panel .about-link');
@@ -896,11 +895,25 @@
   const img = box.querySelector('.tl-img');
   const caret = box.querySelector('.tl-caret');
   const WORDS = [
-    { src: 'articulate.webp', w: 940, h: 207, base: 204, slant: 0, cuts: [104, 201.5, 293.5, 342.5, 461.5, 580.5, 629, 743.5, 841] },
-    { src: 'emerging.webp', w: 837, h: 368, base: 230, slant: 0.65, cuts: [52, 240, 325, 392, 485, 532, 660] },
-    { src: 'multi.webp', w: 1501, h: 302, base: 240, slant: 0, cuts: [165, 275.5, 328.5, 386, 442, 506, 616.5, 672, 751, 841, 894.5, 1000, 1056.5, 1110.5, 1225, 1311, 1385.5] },
+    { src: 'articulate.webp', w: 940, h: 207, base: 204, cuts: [104, 201.5, 293.5, 342.5, 461.5, 580.5, 629, 743.5, 841] },
+    // The script word comes as Ecem's own frames, one per letter typed
+    // (e, em, eme …), since its letters join; "ends" is where each frame's
+    // last letter ends, for the caret.
+    { frames: 8, src: 'emerging', w: 837, h: 368, base: 230, ends: [88, 273, 347, 411, 517, 567, 691, 797] },
+    { src: 'multi.webp', w: 1501, h: 302, base: 240, cuts: [165, 275.5, 328.5, 386, 442, 506, 616.5, 672, 751, 841, 894.5, 1000, 1056.5, 1110.5, 1225, 1311, 1385.5] },
   ];
-  WORDS.forEach((d) => { d.url = '/assets/typeline/' + d.src; d.edges = [0, ...d.cuts, d.w]; new Image().src = d.url; });
+  WORDS.forEach((d) => {
+    if (d.frames) {
+      d.urls = Array.from({ length: d.frames }, (_, n) => `/assets/typeline/${d.src}-${n + 1}.webp`);
+      d.cuts = d.ends.slice(0, -1);                 // so the letter count works out
+      d.edges = [0, ...d.ends];
+      d.urls.forEach((u) => { new Image().src = u; });
+    } else {
+      d.url = '/assets/typeline/' + d.src;
+      d.edges = [0, ...d.cuts, d.w];
+      new Image().src = d.url;
+    }
+  });
   const desktop = matchMedia('(min-width: 861px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let span = 0;
@@ -924,16 +937,17 @@
     const d = WORDS[i];
     cur = i; shown = n;
     const k = span / d.w;
-    if (img.getAttribute('src') !== d.url) img.src = d.url;
+    const url = d.frames ? d.urls[Math.max(n, 1) - 1] : d.url;
+    if (img.getAttribute('src') !== url) img.src = url;
     text.style.width = span + 'px';
     text.style.height = d.h * k + 'px';
     text.style.setProperty('--base', d.base * k + 'px');
     const x = d.edges[n];
-    if (n >= d.cuts.length + 1) img.style.clipPath = 'none';
+    if (n >= d.cuts.length + 1 || (d.frames && n > 0)) img.style.clipPath = 'none';
     else if (n === 0) img.style.clipPath = 'inset(0 100% 0 0)';
     else {
-      const top = (x + d.base * d.slant) * k;
-      const bottom = (x - (d.h - d.base) * d.slant) * k;
+      const top = x * k;
+      const bottom = x * k;
       img.style.clipPath = `polygon(-100% 0, ${top}px 0, ${bottom}px 100%, -100% 100%)`;
     }
     // The caret stands on the baseline, just after the last letter shown.
