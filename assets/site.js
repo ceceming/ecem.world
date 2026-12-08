@@ -916,7 +916,8 @@
       sizes[i] = 100 * span / probe.getBoundingClientRect().width;
     });
     probe.remove();
-    text.style.top = line - 12 + 'px';   // starts just above "About" and reads upward
+    // Sits just below "About" and reads upward, its last letter 16px under it.
+    text.style.top = about.getBoundingClientRect().bottom + 16 + span + 'px';
   }
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
