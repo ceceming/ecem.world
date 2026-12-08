@@ -919,8 +919,12 @@
       bases[i] = probe.lastChild.offsetTop / 100;
     });
     probe.remove();
-    // Sits just below "About" and reads upward, its last letter 16px under it.
-    text.style.top = about.getBoundingClientRect().bottom + 16 + span + 'px';
+    // Reads upward, centred on the stretch of line between "About" and the
+    // footer menu.
+    const below = about.getBoundingClientRect().bottom;
+    const menu = document.querySelector('.panel .menu');
+    const floor = menu ? menu.getBoundingClientRect().top : innerHeight;
+    text.style.top = (below + floor + span) / 2 + 'px';
   }
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
