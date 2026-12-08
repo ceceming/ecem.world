@@ -777,7 +777,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
     left: 0.5px;
     top: 0;
     transform-origin: 0 0;
-    transform: rotate(90deg) translateY(-50%);
+    transform: rotate(-90deg) translateY(-50%);
     display: flex;
     align-items: center;
     white-space: nowrap;
