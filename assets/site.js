@@ -883,51 +883,78 @@
 })();
 
 // ── The typed line ─────────────────────────────────────────────────────
-// Desktop only: three words in Ecem's lettering, typed letter by letter up
-// the panel's right-hand line, held a few seconds to be read, then deleted
-// (see site.css). Each word is an image; "cuts" are where each letter ends,
-// in the image's pixels; "base" is the baseline.
+// Desktop only: three words typed letter by letter up the panel's
+// right-hand line, held a few seconds to be read, then deleted (see
+// site.css). All three are set in the dotted face of Ecem's "articulate"
+// lettering, drawn here dot by dot on its grid: square dots, 12 rows from
+// the top of an "l" to the baseline (x-height 8), 4 more below for tails.
+// a r t i c u l e are copied from her lettering; the others (m g n d s p y
+// and the hyphen) are drawn to match.
 (() => {
   const box = document.querySelector('.typeline');
   const about = document.querySelector('.panel .about-link');
   if (!box || !about) return;
   const text = box.querySelector('.tl-text');
-  const img = box.querySelector('.tl-img');
   const caret = box.querySelector('.tl-caret');
-  const WORDS = [
-    { src: 'articulate.webp', w: 940, h: 207, base: 204, cuts: [104, 201.5, 293.5, 342.5, 461.5, 580.5, 629, 743.5, 841] },
-    // The script word comes as Ecem's own frames, one per letter typed
-    // (e, em, eme …), since its letters join; "ends" is where each frame's
-    // last letter ends, for the caret.
-    { frames: 8, src: 'emerging', w: 837, h: 368, base: 230, ends: [88, 273, 347, 411, 517, 567, 691, 797] },
-    { src: 'multi.webp', w: 1501, h: 302, base: 240, cuts: [165, 275.5, 328.5, 386, 442, 506, 616.5, 672, 751, 841, 894.5, 1000, 1056.5, 1110.5, 1225, 1311, 1385.5] },
-  ];
-  WORDS.forEach((d) => {
-    if (d.frames) {
-      d.urls = Array.from({ length: d.frames }, (_, n) => `/assets/typeline/${d.src}-${n + 1}.webp`);
-      d.cuts = d.ends.slice(0, -1);                 // so the letter count works out
-      d.edges = [0, ...d.ends];
-      d.urls.forEach((u) => { new Image().src = u; });
-    } else {
-      d.url = '/assets/typeline/' + d.src;
-      d.edges = [0, ...d.cuts, d.w];
-      new Image().src = d.url;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.classList.add('tl-svg');
+  text.insertBefore(svg, caret);
+
+  // Each glyph: its first row, then its rows of dots (# = dot).
+  const X = (rows) => [4, rows];
+  const G = {
+    a: X(['.###.', '#...#', '....#', '....#', '.####', '#...#', '#..##', '.##.#']),
+    r: X(['.##.', '#..#', '#..#', '#...', '#...', '#...', '#...', '#...']),
+    t: [2, ['.#..', '.#..', '####', '.#..', '.#..', '.#..', '.#..', '.#..', '.#..', '..##']],
+    i: [1, ['#', '#', '.', '#', '#', '#', '#', '#', '#', '#', '#']],
+    c: X(['.###.', '#...#', '#....', '#....', '#....', '#....', '#...#', '.###.']),
+    u: X(['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '#..##', '.##.#']),
+    l: [0, ['#', '#', '#', '#', '#', '#', '#', '#', '#', '#', '#', '#']],
+    e: X(['.###.', '#...#', '#...#', '#####', '#....', '#....', '#...#', '.###.']),
+    m: X(['##.#.', '#.#.#', '#.#.#', '#.#.#', '#.#.#', '#.#.#', '#.#.#', '#.#.#']),
+    n: X(['#.##.', '##..#', '#...#', '#...#', '#...#', '#...#', '#...#', '#...#']),
+    g: X(['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '#..##', '.##.#', '....#', '....#', '#...#', '.###.']),
+    d: [0, ['....#', '....#', '....#', '....#', '.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '#..##', '.##.#']],
+    s: X(['.###.', '#...#', '#....', '.###.', '....#', '....#', '#...#', '.###.']),
+    p: X(['#.##.', '##..#', '#...#', '#...#', '#...#', '#...#', '##..#', '#.##.', '#....', '#....', '#....', '#....']),
+    y: X(['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '#..##', '.##.#', '....#', '....#', '#...#', '.###.']),
+    '-': [8, ['###']],
+  };
+  const GAP = 2.6;      // from one letter's last column to the next one's first
+  const DOT = 0.54;     // a dot's side, in grid steps
+  const ROWS = 16;
+  const BASE = 11 + DOT; // the baseline: the bottom of row 11's dots
+
+  // Lay a word out on the grid: each letter's dots and where it ends.
+  function layout(word) {
+    const dots = []; const ends = []; let x = 0;
+    for (const ch of word) {
+      const [top, rows] = G[ch];
+      const w = rows[0].length;
+      rows.forEach((row, r) => [...row].forEach((c, k) => { if (c === '#') dots.push([x + k, top + r, ends.length]); }));
+      ends.push(x + w - 1 + DOT);
+      x += w - 1 + GAP;
     }
-  });
+    return { word, dots, ends, len: ends[ends.length - 1] };
+  }
+  const WORDS = ['articulate', 'emerging', 'multi-disciplinary'].map(layout);
+
   const desktop = matchMedia('(min-width: 861px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let span = 0;
   let cur = 0;
   let shown = 0;
 
-  // Each word, fully typed, is two thirds of the line from the top to
-  // "About"; centred between "About" and the footer menu.
+  // Each word, fully typed, is as long as the line from the top down to
+  // "About" (1.5 × the first size, two thirds of it), centred between
+  // "About" and the footer menu, and never longer than that room.
   function measure() {
     if (!desktop.matches) return;
-    span = about.getBoundingClientRect().top * 2 / 3;
     const below = about.getBoundingClientRect().bottom;
     const menu = document.querySelector('.panel .menu');
     const floor = menu ? menu.getBoundingClientRect().top : innerHeight;
+    span = Math.min(about.getBoundingClientRect().top, floor - below - 32);
     text.style.top = (below + floor + span) / 2 + 'px';
     show(cur, shown);
   }
@@ -936,25 +963,19 @@
   function show(i, n) {
     const d = WORDS[i];
     cur = i; shown = n;
-    const k = span / d.w;
-    const url = d.frames ? d.urls[Math.max(n, 1) - 1] : d.url;
-    if (img.getAttribute('src') !== url) img.src = url;
+    const k = span / d.len;   // one grid step, in pixels
     text.style.width = span + 'px';
-    text.style.height = d.h * k + 'px';
-    text.style.setProperty('--base', d.base * k + 'px');
-    const x = d.edges[n];
-    if (n >= d.cuts.length + 1 || (d.frames && n > 0)) img.style.clipPath = 'none';
-    else if (n === 0) img.style.clipPath = 'inset(0 100% 0 0)';
-    else {
-      const top = x * k;
-      const bottom = x * k;
-      img.style.clipPath = `polygon(-100% 0, ${top}px 0, ${bottom}px 100%, -100% 100%)`;
-    }
-    // The caret stands on the baseline, just after the last letter shown.
-    const tall = d.base * k * 0.62;
-    caret.style.height = tall + 'px';
-    caret.style.top = d.base * k - tall + 'px';
-    caret.style.left = x * k + (n ? 4 : 0) + 'px';
+    text.style.height = ROWS * k + 'px';
+    text.style.setProperty('--base', BASE * k + 'px');
+    svg.setAttribute('viewBox', `0 0 ${d.len} ${ROWS}`);
+    svg.innerHTML = d.dots.filter((p) => p[2] < n)
+      .map(([x, y]) => `<rect x="${x}" y="${y}" width="${DOT}" height="${DOT}"/>`).join('');
+    // The caret: a column of the grid's height of x, just after the last letter.
+    const x = n ? d.ends[n - 1] - DOT + GAP : 0;
+    caret.style.width = DOT * k + 'px';
+    caret.style.height = (7 + DOT) * k + 'px';
+    caret.style.top = 4 * k + 'px';
+    caret.style.left = x * k + 'px';
   }
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -964,7 +985,7 @@
     for (let i = 0; ; i = (i + 1) % WORDS.length) {
       if (!desktop.matches) { await wait(1000); continue; }
       measure();                                   // the bio may have loaded since
-      const len = WORDS[i].cuts.length + 1;
+      const len = WORDS[i].ends.length;
       if (still.matches) { show(i, len); await wait(3500); continue; }
       box.classList.add('typing');
       for (let n = 1; n <= len; n++) { show(i, n); await wait(70 + Math.random() * 110); }
