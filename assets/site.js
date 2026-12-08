@@ -883,77 +883,81 @@
 })();
 
 // ── The typed line ─────────────────────────────────────────────────────
-// Desktop only: words typed letter by letter down the panel's right-hand
-// line, held a few seconds to be read, then deleted (see site.css). Each
-// word, fully typed, fills two thirds of the line from the top to "About".
+// Desktop only: three words in Ecem's lettering, typed letter by letter up
+// the panel's right-hand line, held a few seconds to be read, then deleted
+// (see site.css). Each word is an image; "cuts" are where each letter ends,
+// in the image's pixels, at the baseline ("base"). The script word leans,
+// so its cuts lean with it ("slant": sideways pixels per pixel of height).
 (() => {
   const box = document.querySelector('.typeline');
   const about = document.querySelector('.panel .about-link');
   if (!box || !about) return;
   const text = box.querySelector('.tl-text');
-  const word = box.querySelector('.tl-word');
+  const img = box.querySelector('.tl-img');
+  const caret = box.querySelector('.tl-caret');
   const WORDS = [
-    ['articulate', 'f-dot'],
-    ['emerging', 'f-script'],
-    ['multi-disciplinary', 'f-serif'],
+    { src: 'articulate.webp', w: 940, h: 207, base: 204, slant: 0, cuts: [104, 201.5, 293.5, 342.5, 461.5, 580.5, 629, 743.5, 841] },
+    { src: 'emerging.webp', w: 837, h: 368, base: 230, slant: 0.65, cuts: [52, 240, 325, 392, 485, 532, 660] },
+    { src: 'multi.webp', w: 1501, h: 302, base: 240, slant: 0, cuts: [165, 275.5, 328.5, 386, 442, 506, 616.5, 672, 751, 841, 894.5, 1000, 1056.5, 1110.5, 1225, 1311, 1385.5] },
   ];
+  WORDS.forEach((d) => { d.url = '/assets/typeline/' + d.src; d.edges = [0, ...d.cuts, d.w]; new Image().src = d.url; });
   const desktop = matchMedia('(min-width: 861px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const sizes = [];
-  const bases = [];   // the baseline's depth in the line box, per em
   let span = 0;
+  let cur = 0;
+  let shown = 0;
 
-  // Measure each word at 100px, then scale it to two thirds of the line.
+  // Each word, fully typed, is two thirds of the line from the top to
+  // "About"; centred between "About" and the footer menu.
   function measure() {
     if (!desktop.matches) return;
-    const line = about.getBoundingClientRect().top;
-    span = line * 2 / 3;
-    const probe = document.createElement('div');
-    probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1';
-    box.appendChild(probe);
-    WORDS.forEach(([w, face], i) => {
-      probe.className = 'tl-text ' + face;
-      probe.innerHTML = '<span></span><i style="display:inline-block;width:0;height:0"></i>';
-      probe.firstChild.textContent = w;
-      sizes[i] = 100 * span / probe.firstChild.offsetWidth;
-      bases[i] = probe.lastChild.offsetTop / 100;
-    });
-    probe.remove();
-    // Reads upward, centred on the stretch of line between "About" and the
-    // footer menu.
+    span = about.getBoundingClientRect().top * 2 / 3;
     const below = about.getBoundingClientRect().bottom;
     const menu = document.querySelector('.panel .menu');
     const floor = menu ? menu.getBoundingClientRect().top : innerHeight;
     text.style.top = (below + floor + span) / 2 + 'px';
+    show(cur, shown);
+  }
+
+  // Show the first n letters of word i.
+  function show(i, n) {
+    const d = WORDS[i];
+    cur = i; shown = n;
+    const k = span / d.w;
+    if (img.getAttribute('src') !== d.url) img.src = d.url;
+    text.style.width = span + 'px';
+    text.style.height = d.h * k + 'px';
+    text.style.setProperty('--base', d.base * k + 'px');
+    const x = d.edges[n];
+    if (n >= d.cuts.length + 1) img.style.clipPath = 'none';
+    else if (n === 0) img.style.clipPath = 'inset(0 100% 0 0)';
+    else {
+      const top = (x + d.base * d.slant) * k;
+      const bottom = (x - (d.h - d.base) * d.slant) * k;
+      img.style.clipPath = `polygon(-100% 0, ${top}px 0, ${bottom}px 100%, -100% 100%)`;
+    }
+    // The caret stands on the baseline, just after the last letter shown.
+    const tall = d.base * k * 0.62;
+    caret.style.height = tall + 'px';
+    caret.style.top = d.base * k - tall + 'px';
+    caret.style.left = x * k + (n ? 4 : 0) + 'px';
   }
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  function show(i, s) {
-    text.className = 'tl-text ' + WORDS[i][1];
-    text.style.fontSize = sizes[i] + 'px';
-    text.style.setProperty('--base', bases[i] * sizes[i] + 'px');
-    word.textContent = s;
-  }
-
   async function run() {
-    const fonts = WORDS.map(([w, face]) => {
-      const fam = { 'f-dot': "200 40px 'Doto'", 'f-script': "40px 'Pinyon Script'", 'f-serif': "40px 'Instrument Serif'" }[face];
-      return document.fonts.load(fam, w).catch(() => {});
-    });
-    await Promise.all(fonts);
     await document.fonts.ready;
-    measure();
     addEventListener('resize', measure);
     for (let i = 0; ; i = (i + 1) % WORDS.length) {
       if (!desktop.matches) { await wait(1000); continue; }
-      const w = WORDS[i][0];
-      if (still.matches) { show(i, w); await wait(3500); continue; }
+      measure();                                   // the bio may have loaded since
+      const len = WORDS[i].cuts.length + 1;
+      if (still.matches) { show(i, len); await wait(3500); continue; }
       box.classList.add('typing');
-      for (let n = 1; n <= w.length; n++) { show(i, w.slice(0, n)); await wait(70 + Math.random() * 110); }
+      for (let n = 1; n <= len; n++) { show(i, n); await wait(70 + Math.random() * 110); }
       box.classList.remove('typing');
       await wait(2800);                            // held, to be read
       box.classList.add('typing');
-      for (let n = w.length - 1; n >= 0; n--) { show(i, w.slice(0, n)); await wait(35 + Math.random() * 25); }
+      for (let n = len - 1; n >= 0; n--) { show(i, n); await wait(35 + Math.random() * 25); }
       box.classList.remove('typing');
       await wait(700);
     }
