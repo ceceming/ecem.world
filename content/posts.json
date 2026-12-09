@@ -1,6 +1,128 @@
 {
   "posts": [
     {
+      "id": "m90yvj",
+      "type": "project",
+      "status": "published",
+      "slug": "scanner-series",
+      "title": "Scanner Series",
+      "year": "2026",
+      "client": "",
+      "role": "",
+      "tags": [],
+      "summary": "Space is liquid, and my belongings are trapped in it.",
+      "body": "A series of self portraits and knitted swatches were scanned for recording purposes. The practice includes a meticulous eye to collage objects and play with placement of things, to play with the eye travelling on the surface. Color, movement and rhythm become experimental processes. A curation and image making practice. ",
+      "credits": "",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0030-1-l3uq.webp",
+          "w": 2336,
+          "h": 1702,
+          "alt": "",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0027-1-1xb7.webp",
+          "w": 2336,
+          "h": 1702,
+          "alt": "",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261208-0002-ry5v.webp",
+          "w": 1317,
+          "h": 2400,
+          "alt": "",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261208-0003-1-n48j.webp",
+          "w": 1702,
+          "h": 2336,
+          "alt": "",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0001-1-m77t.webp",
+          "w": 1547,
+          "h": 2336,
+          "alt": "",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0028-1-qjbb.webp",
+          "w": 2336,
+          "h": 1702,
+          "alt": "",
+          "feed": false
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0029-1-guwh.webp",
+          "w": 2336,
+          "h": 1702,
+          "alt": "",
+          "feed": false
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0011-1-xjbc.webp",
+          "w": 1702,
+          "h": 2336,
+          "alt": "",
+          "feed": false
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0003-1-b5cy.webp",
+          "w": 1702,
+          "h": 2336,
+          "alt": "",
+          "feed": false
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0013-1-hy33.webp",
+          "w": 1702,
+          "h": 2336,
+          "alt": "",
+          "feed": false
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0024-1-6ovx.webp",
+          "w": 2336,
+          "h": 1702,
+          "alt": "",
+          "feed": false
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0017-1-f0qe.webp",
+          "w": 1702,
+          "h": 2336,
+          "alt": "",
+          "feed": false
+        },
+        {
+          "type": "image",
+          "src": "media/m90yvj/img-20261209-0015-1-3jsz.webp",
+          "w": 1702,
+          "h": 2336,
+          "alt": "",
+          "feed": false
+        }
+      ],
+      "feedLayout": "gallery",
+      "autoplay": 0
+    },
+    {
       "id": "g70qei",
       "type": "writing",
       "status": "published",
