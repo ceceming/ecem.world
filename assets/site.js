@@ -945,19 +945,22 @@
   let cur = 0;
   let shown = 0;
 
-  // One dot size for all three words: "articulate" as long as the line from
-  // the top down to "About" (1.5 × the first size), unless the longest word
-  // would then not fit between "About" and the footer menu. Every word
-  // starts at the same point, so the longest one is centred in that room.
+  // Every word starts at the same point on the line (where "emerging"
+  // started when each word was centred on its own: halfway between "About"
+  // and the footer menu, plus half the line's length from the top to
+  // "About") and types upward. One dot size for all three: "articulate" as
+  // long as the line from the top to "About" (1.5 × the first size), unless
+  // the longest word would then run up past "About".
   const LONGEST = Math.max(...WORDS.map((d) => d.len));
   let step = 0;      // one grid step, in pixels
   function measure() {
     if (!desktop.matches) return;
-    const below = about.getBoundingClientRect().bottom;
+    const r = about.getBoundingClientRect();
     const menu = document.querySelector('.panel .menu');
     const floor = menu ? menu.getBoundingClientRect().top : innerHeight;
-    step = Math.min(about.getBoundingClientRect().top / WORDS[0].len, (floor - below - 32) / LONGEST);
-    text.style.top = (below + floor + LONGEST * step) / 2 + 'px';
+    const start = Math.min((r.bottom + floor + r.top) / 2, floor - 16);
+    step = Math.min(r.top / WORDS[0].len, (start - r.bottom - 16) / LONGEST);
+    text.style.top = start + 'px';
     show(cur, shown);
   }
 

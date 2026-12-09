@@ -181,7 +181,7 @@
       "slug": "branding-social-contents",
       "title": "Branding & Social Contents",
       "year": "2021-2026",
-      "client": "Rosalissa",
+      "client": "",
       "role": "",
       "tags": [
         "Content",
@@ -189,9 +189,25 @@
         "Packaging"
       ],
       "summary": "Social media content to build the brand world of Rosalissa.",
-      "body": "# How do you make transparency visible on a feed?",
+      "body": "# How do you make transparency visible on a feed?\n\nRosalissa is a transparent, farm-to-customer cosmetics brand based in China. Its social content had to show that idea, not only say it.\n\n## The work\n\nI have designed Rosalissa's packaging and content since the brand started in 2021. The social content builds its brand world, post by post: products, materials and small playful formats, like a matching-card game.\n\n## The tools\n\nGraphic design in Adobe Illustrator; animation and rendering with Blender MCP and Claude Code.\n\n## The result\n\nOne consistent brand world, kept over five years of content.",
       "credits": "",
       "media": [
+        {
+          "type": "image",
+          "src": "media/mvoneg/artboard-1-copy-4-2x-lcsd.webp",
+          "w": 1714,
+          "h": 2400,
+          "alt": "",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/mvoneg/artboard-1-copy-5-2x-f299.webp",
+          "w": 1714,
+          "h": 2400,
+          "alt": "",
+          "feed": true
+        },
         {
           "type": "video",
           "src": "media/mvoneg/rosalissa-matchcards-draft-v5-fwli.mp4",
@@ -242,12 +258,7 @@
           "alt": "",
           "feed": false
         }
-      ],
-      "section": "selected",
-      "problem": "Rosalissa is a transparent, farm-to-customer cosmetics brand based in China. Its social content had to show that idea, not only say it.",
-      "idea": "I have designed Rosalissa's packaging and content since the brand started in 2021. The social content builds its brand world, post by post: products, materials and small playful formats, like a matching-card game.",
-      "execution": "Graphic design in Adobe Illustrator; animation and rendering with Blender MCP and Claude Code.",
-      "showClient": true
+      ]
     },
     {
       "id": "8ly8v8",

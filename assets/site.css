@@ -769,7 +769,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
    typing. They are set in the dotted face of Ecem's "articulate" lettering,
    drawn dot by dot by site.js. The words read upward and sit on the line,
    as their baseline, all with the same dot size, starting from the same
-   point between "About" and the footer. Hidden on phones. */
+   point below "About". Hidden on phones. */
 .typeline { display: none; }
 @media (min-width: 861px) {
   .typeline { display: block; position: absolute; left: 100%; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
