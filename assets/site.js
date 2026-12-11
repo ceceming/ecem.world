@@ -801,6 +801,8 @@
     const p = posts.find((q) => q.slug === h);
     if (!p) return closeSheet();
     if (PHONE && (p.type === 'project' || p.type === 'tool')) return openProject(p);
+    // In the carousel, any piece opens as a page over it.
+    if (view === 'carousel') return openProject(p);
     if (p.type === 'project' || p.type === 'tool' || (p.type === 'image' && p.media.length > 1 && (p.body || '').trim())) { closeSheet(); return setOpen(p.slug, true, { scroll: true }); }
     // A standalone image has nothing more to open: bring it into view.
     closeSheet();
@@ -815,6 +817,7 @@
 
   // The menu jumps to a part of the page (everything is on the one page).
   document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
+    if (view === 'carousel') { const i = cv.sections[b.dataset.jump]; if (i != null) goTo(i); return; }
     const el = document.getElementById(`s-${b.dataset.jump}`);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
@@ -824,9 +827,243 @@
     window.scrollTo({ top: 0 });
   }));
 
+  /* ── The carousel ─────────────────────────────────────────────────────
+     The other view of the work: one row of cards to drag, scroll or arrow
+     through. What the visitor moves runs at the full frame rate (the cards
+     follow the hand); what reacts to it runs in steps, drawn by hand:
+       · each card's torn edge redraws at 12 fps, only while the row moves,
+         and holds still once it stops;
+       · the frame around the middle card redraws at 8 fps, always;
+       · the label under it changes at 8 fps, cut in, never faded.
+     A click on the middle card opens it; on another card, brings it in. */
+  const VIEW_KEY = 'ecem.world:view';
+  let view = 'feed';
+  try { if (localStorage.getItem(VIEW_KEY) === 'carousel') view = 'carousel'; } catch (e) {}
+  const STILL = matchMedia('(prefers-reduced-motion: reduce)');
+  const cv = { cards: [], items: [], pos: 0, target: 0, vel: 0, dragging: false, moved: 0, at: -1, sections: {} };
+
+  function carouselItems() {
+    const sectionOf = (p) => p.section || (p.type === 'project' ? 'selected' : 'lab');
+    const out = [];
+    SECTIONS.forEach(([key]) => {
+      const list = key === 'writing' ? writingIndex : posts.filter((p) => p.type !== 'writing' && sectionOf(p) === key);
+      if (list.length) cv.sections[key] = out.length;
+      list.forEach((p) => out.push(p));
+    });
+    return out;
+  }
+
+  // A card's face: the first piece shown in the feed, or a writing cover.
+  function cardFace(p, i) {
+    if (p.type === 'writing') {
+      return p.image
+        ? { r: 4 / 3, html: `<img src="${esc(coverSrc(p.image))}" alt="" draggable="false" loading="${i < 4 ? 'eager' : 'lazy'}">` }
+        : { r: 3 / 4, html: `<div class="cv-paper"><small>Writing</small><strong>${esc(p.title)}</strong></div>` };
+    }
+    const m = (p.type === 'project' || p.type === 'tool' ? feedMedia(p) : p.media)[0];
+    if (!m) return { r: 3 / 4, html: `<div class="cv-paper"><strong>${esc(p.title)}</strong></div>` };
+    const r = m.w && m.h ? m.w / m.h : 1;
+    if (m.type === 'video') {
+      return { r, video: true, html: `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>` };
+    }
+    if (m.type !== 'image' && m.poster) return { r, html: `<img src="${esc(src(m.poster))}" alt="" draggable="false">` };
+    if (m.type === 'html' || m.type === 'embed') return { r: 3 / 4, html: `<div class="cv-paper"><small>${p.type === 'tool' ? 'Tool' : 'Project'}</small><strong>${esc(p.title)}</strong></div>` };
+    return { r, html: `<img src="${esc(src(m.src))}" alt="" draggable="false" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">` };
+  }
+
+  function renderCarousel() {
+    const root = slot('cview');
+    const track = root.querySelector('.cv-track');
+    cv.sections = {};
+    cv.items = carouselItems();
+    track.innerHTML = cv.items.map((p, i) => {
+      const f = cardFace(p, i);
+      return `<a class="cv-card" ${linkFor(p)} data-i="${i}" style="--r:${Math.min(1.8, Math.max(0.56, f.r)).toFixed(4)}" aria-label="${esc(p.title)}" draggable="false">${f.html}</a>`;
+    }).join('');
+    cv.cards = [...track.children];
+    cv.cards.forEach((c) => { c.dataset.seed = Math.random().toFixed(4); tear(c, true); });
+    layoutCarousel();
+    cv.at = -1;
+  }
+
+  // Where each card sits along the row (its centre), from its height.
+  function layoutCarousel() {
+    const root = slot('cview');
+    if (root.hidden) return;
+    const h = root.querySelector('.cv-track').clientHeight;
+    const maxW = root.clientWidth * 0.78;   // never wider than most of the screen
+    let x = 0;
+    cv.centres = cv.cards.map((c) => {
+      const r = Number(c.style.getPropertyValue('--r'));
+      const w = Math.min(h * r, maxW);
+      c.style.width = w + 'px';
+      c.style.height = w / r + 'px';
+      c.style.top = (h - w / r) / 2 + 'px';
+      const centre = x + w / 2;
+      x += w + Math.max(28, h * 0.09);
+      return centre;
+    });
+    cv.pos = cv.target = cv.centres[Math.max(0, cv.at)] || 0;
+  }
+
+  // A torn edge: the card's outline, each side broken into a few uneven
+  // steps, cut fresh at every call.
+  function tear(card, calm) {
+    const j = calm ? 0.6 : 1.6;          // how far an edge wanders, in %
+    const pts = [];
+    const side = (n, f) => { for (let k = 0; k < n; k++) pts.push(f(k / n)); };
+    const r = () => (Math.random() * j).toFixed(2);
+    side(5, (t) => `${(t * 100).toFixed(2)}% ${r()}%`);
+    side(5, (t) => `${100 - r()}% ${(t * 100).toFixed(2)}%`);
+    side(5, (t) => `${(100 - t * 100).toFixed(2)}% ${100 - r()}%`);
+    side(5, (t) => `${r()}% ${(100 - t * 100).toFixed(2)}%`);
+    card.style.clipPath = `polygon(${pts.join(',')})`;
+  }
+
+  // The hand-drawn frame: a rectangle gone round twice, a little off each time.
+  function drawFrame(box) {
+    const svg = slot('cview').querySelector('.cv-frame');
+    const pad = 14;
+    const w = box.width + pad * 2; const h = box.height + pad * 2;
+    svg.style.left = box.left - pad - 4 + 'px';
+    svg.style.top = box.top - pad - 4 + 'px';
+    svg.setAttribute('width', w + 8); svg.setAttribute('height', h + 8);
+    const n = () => (Math.random() - 0.5) * 5;
+    const corner = [[4, 4], [w + 4, 4], [w + 4, h + 4], [4, h + 4]];
+    let d = '';
+    for (let lap = 0; lap < 2; lap++) {
+      corner.forEach(([x, y], k) => { d += `${lap || k ? 'L' : 'M'}${(x + n()).toFixed(1)} ${(y + n()).toFixed(1)} `; });
+    }
+    d += `L${(4 + n()).toFixed(1)} ${(4 + n()).toFixed(1)}`;
+    svg.querySelector('path').setAttribute('d', d);
+  }
+
+  function nearest(pos) {
+    let best = 0;
+    (cv.centres || []).forEach((c, i) => { if (Math.abs(c - pos) < Math.abs(cv.centres[best] - pos)) best = i; });
+    return best;
+  }
+  function goTo(i) { cv.target = cv.centres[Math.max(0, Math.min(cv.cards.length - 1, i))]; }
+
+  let lastTear = 0; let lastStep = 0; let snapTimer = 0;
+  function tick(now) {
+    const root = slot('cview');
+    if (!root.hidden && cv.cards.length) {
+      // Full frame rate: the row itself.
+      if (!cv.dragging) cv.pos += (cv.target - cv.pos) * (STILL.matches ? 1 : 0.14);
+      const moving = cv.dragging || Math.abs(cv.target - cv.pos) > 0.5;
+      const mid = root.clientWidth / 2;
+      cv.cards.forEach((c, i) => {
+        const x = cv.centres[i] - cv.pos;
+        if (Math.abs(x) > root.clientWidth) { c.style.visibility = 'hidden'; return; }
+        c.style.visibility = '';
+        c.style.transform = `translate(${(mid + x).toFixed(1)}px, 0) translateX(-50%)`;
+      });
+      // 12 fps, only while moving: the torn edges.
+      if (moving && !STILL.matches && now - lastTear > 1000 / 12) {
+        lastTear = now;
+        cv.cards.forEach((c) => { if (c.style.visibility !== 'hidden') tear(c, false); });
+      }
+      // 8 fps, always: the frame and the label (which cuts, never fades).
+      if (now - lastStep > 1000 / 8) {
+        lastStep = now;
+        const i = nearest(cv.pos);
+        const card = cv.cards[i];
+        const box = card.getBoundingClientRect();
+        const rb = root.getBoundingClientRect();
+        if (!STILL.matches || i !== cv.at) drawFrame({ left: box.left - rb.left, top: box.top - rb.top, width: box.width, height: box.height });
+        if (i !== cv.at) {
+          if (cv.at >= 0 && cv.cards[cv.at]) cv.cards[cv.at].classList.remove('is-mid');
+          card.classList.add('is-mid');
+          cv.at = i;
+          const p = cv.items[i];
+          const label = root.querySelector('.cv-label');
+          const kind = p.type === 'writing' ? 'Writing' : (p.year || '');
+          label.innerHTML = `<span>${esc(p.title)}</span><span>→ ${String(i + 1).padStart(3, '0')}<i>/${String(cv.cards.length).padStart(3, '0')}${kind ? ` · ${esc(kind)}` : ''}</i></span>`;
+          label.style.top = box.bottom - rb.top + 26 + 'px';
+          // Only the videos near the middle play.
+          cv.cards.forEach((c, k) => {
+            const v = c.querySelector('video'); if (!v) return;
+            if (Math.abs(k - i) <= 1) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } const go = v.play(); if (go && go.catch) go.catch(() => {}); }
+            else if (!v.paused) v.pause();
+          });
+        } else if (!moving) {
+          slot('cview').querySelector('.cv-label').style.top = box.bottom - rb.top + 26 + 'px';
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function initCarouselView() {
+    const root = slot('cview');
+    const track = root.querySelector('.cv-track');
+    let startX = 0; let startPos = 0; let lastX = 0; let lastT = 0;
+    // Pointer moves are followed on the window (not captured), so a click
+    // still lands on the card under it.
+    track.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      cv.dragging = true; cv.moved = 0; cv.vel = 0;
+      startX = lastX = e.clientX; startPos = cv.pos; lastT = e.timeStamp;
+      root.classList.add('grabbing');
+    });
+    addEventListener('pointermove', (e) => {
+      if (!cv.dragging) return;
+      cv.moved = Math.max(cv.moved, Math.abs(e.clientX - startX));
+      cv.pos = startPos - (e.clientX - startX);
+      const dt = Math.max(1, e.timeStamp - lastT);
+      cv.vel = (lastX - e.clientX) / dt;
+      lastX = e.clientX; lastT = e.timeStamp;
+    });
+    const end = () => {
+      if (!cv.dragging) return;
+      cv.dragging = false;
+      root.classList.remove('grabbing');
+      cv.target = cv.centres[nearest(cv.pos + cv.vel * 220)];
+    };
+    addEventListener('pointerup', end);
+    addEventListener('pointercancel', end);
+    // A drag is not a click; a click on a side card brings it in.
+    track.addEventListener('click', (e) => {
+      const card = e.target.closest('.cv-card');
+      if (!card) return;
+      if (cv.moved > 6) { e.preventDefault(); return; }
+      const i = Number(card.dataset.i);
+      if (i !== cv.at) { e.preventDefault(); goTo(i); }
+    });
+    root.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      cv.target += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      cv.target = Math.max(cv.centres[0], Math.min(cv.centres[cv.centres.length - 1], cv.target));
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(() => goTo(nearest(cv.target)), 140);
+    }, { passive: false });
+    document.addEventListener('keydown', (e) => {
+      if (root.hidden || sheet.open || /input|textarea/i.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') { goTo(nearest(cv.target) + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { goTo(nearest(cv.target) - 1); e.preventDefault(); }
+    });
+    addEventListener('resize', () => { layoutCarousel(); cv.at = -1; });
+    document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+    requestAnimationFrame(tick);
+  }
+
+  function setView(v) {
+    view = v;
+    try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+    const on = v === 'carousel';
+    document.documentElement.classList.toggle('view-carousel', on);
+    slot('cview').hidden = !on;
+    slot('feed').hidden = on;
+    document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    if (on) { layoutCarousel(); cv.at = -1; }
+    window.scrollTo({ top: 0 });
+  }
+
   function render() {
     renderPanel();
     renderFeed();
+    renderCarousel();
   }
 
   /* ── Loading ──────────────────────────────────────────────────────── */
@@ -835,9 +1072,12 @@
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}));
 
+  let carouselReady = false;
   function start(data) {
     resolve(data);
     render();
+    if (!carouselReady) { carouselReady = true; initCarouselView(); }
+    setView(view);
     route();
   }
 
