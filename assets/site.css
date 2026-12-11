@@ -790,3 +790,95 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
   .typeline.typing .tl-caret { animation: none; }
 }
 @keyframes tl-blink { 50% { opacity: 0; } }
+
+/* ── The carousel ────────────────────────────────────────────────────────
+   The other view of the work (site.js, "The carousel"): one row of torn-
+   edged cards beside the panel; the middle one in a hand-drawn frame, its
+   title under it. The switch sits top right. */
+.viewswitch {
+  position: fixed;
+  top: calc(var(--pad) - 4px);
+  right: var(--pad);
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: var(--t-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+  background: var(--bg);
+  padding: 4px 0 4px 8px;
+}
+.viewswitch button { color: var(--dim); transition: color 150ms ease; }
+.viewswitch button:hover, .viewswitch button[aria-pressed="true"] { color: var(--fg); }
+html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
+.viewswitch { transition: opacity 900ms ease 450ms; }
+
+.cv {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: var(--panel-w);
+  right: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.cv[hidden], .feed[hidden] { display: none; }
+.cv { background: var(--bg); }
+.cv-track { position: absolute; left: 0; right: 0; top: 16vh; height: 56vh; cursor: grab; }
+.cv.grabbing .cv-track { cursor: grabbing; }
+.cv-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  background: #111;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+.cv-card img, .cv-card video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.cv-paper { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 18px; background: #f2eee4; color: #111; }
+.cv-paper small { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #6b6b6b; }
+.cv-paper strong { font-weight: 400; font-size: 22px; line-height: 1.15; }
+.cv-frame { position: absolute; pointer-events: none; overflow: visible; }
+.cv-frame path { fill: none; stroke: #f2eee4; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.cv-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--t-large);
+  line-height: 1.2;
+  text-align: center;
+  color: #f2eee4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.cv-label i { font-style: normal; color: var(--dim); font-size: var(--t-small); letter-spacing: 0.04em; margin-left: 6px; }
+.cv-hint { position: absolute; right: var(--pad); bottom: var(--pad); margin: 0; font-size: var(--t-small); color: var(--faint); }
+.cv-card:focus-visible { outline: none; }
+
+/* A piece opened from the carousel, on a wide screen: the same page as on
+   phones, the pictures as large as the screen allows. */
+@media (min-width: 861px) {
+  .proj-page .frame { width: min(100%, calc(82vh * var(--r))); max-width: none; margin: 0 auto var(--gap); }
+  .proj-page .sheet-text { margin-top: 32px; }
+  .proj-page .pp-title { font-size: var(--t-large); font-weight: 400; margin: 0 0 6px; }
+  .proj-page .pp-meta { color: var(--dim); margin: 0 0 18px; font-size: var(--t-small); }
+  .proj-page .pp-more { margin-top: 40px; }
+}
+
+@media (max-width: 860px) {
+  .cv { position: relative; left: auto; right: auto; top: auto; bottom: auto; height: 82dvh; }
+  .cv-track { top: 6%; height: 64%; }
+  .cv-label { font-size: 17px; }
+  .cv-hint { display: none; }
+  .viewswitch { top: 12px; right: 12px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 20px; }
+}
