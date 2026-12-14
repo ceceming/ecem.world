@@ -793,8 +793,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 
 /* ── The carousel ────────────────────────────────────────────────────────
    The other view of the work (site.js, "The carousel"): one row of torn-
-   edged cards beside the panel; the middle one in a hand-drawn frame, its
-   title under it. The switch sits top right. */
+   edged cards beside the panel; the middle one's title under it. The switch sits top right. */
 .viewswitch {
   position: fixed;
   top: calc(var(--pad) - 4px);
@@ -843,8 +842,6 @@ html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
 .cv-paper { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 18px; background: #f2eee4; color: #111; }
 .cv-paper small { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #6b6b6b; }
 .cv-paper strong { font-weight: 400; font-size: 22px; line-height: 1.15; }
-.cv-frame { position: absolute; pointer-events: none; overflow: visible; }
-.cv-frame path { fill: none; stroke: #f2eee4; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .cv-label {
   position: absolute;
   left: 50%;

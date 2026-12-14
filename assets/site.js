@@ -833,8 +833,7 @@
      follow the hand); what reacts to it runs in steps, drawn by hand:
        · each card's torn edge redraws at 12 fps, only while the row moves,
          and holds still once it stops;
-       · the frame around the middle card redraws at 8 fps, always;
-       · the label under it changes at 8 fps, cut in, never faded.
+       · the label under the middle card changes at 8 fps, cut in, never faded.
      A click on the middle card opens it; on another card, brings it in. */
   const VIEW_KEY = 'ecem.world:view';
   let view = 'feed';
@@ -920,24 +919,6 @@
     card.style.clipPath = `polygon(${pts.join(',')})`;
   }
 
-  // The hand-drawn frame: a rectangle gone round twice, a little off each time.
-  function drawFrame(box) {
-    const svg = slot('cview').querySelector('.cv-frame');
-    const pad = 14;
-    const w = box.width + pad * 2; const h = box.height + pad * 2;
-    svg.style.left = box.left - pad - 4 + 'px';
-    svg.style.top = box.top - pad - 4 + 'px';
-    svg.setAttribute('width', w + 8); svg.setAttribute('height', h + 8);
-    const n = () => (Math.random() - 0.5) * 5;
-    const corner = [[4, 4], [w + 4, 4], [w + 4, h + 4], [4, h + 4]];
-    let d = '';
-    for (let lap = 0; lap < 2; lap++) {
-      corner.forEach(([x, y], k) => { d += `${lap || k ? 'L' : 'M'}${(x + n()).toFixed(1)} ${(y + n()).toFixed(1)} `; });
-    }
-    d += `L${(4 + n()).toFixed(1)} ${(4 + n()).toFixed(1)}`;
-    svg.querySelector('path').setAttribute('d', d);
-  }
-
   function nearest(pos) {
     let best = 0;
     (cv.centres || []).forEach((c, i) => { if (Math.abs(c - pos) < Math.abs(cv.centres[best] - pos)) best = i; });
@@ -964,14 +945,13 @@
         lastTear = now;
         cv.cards.forEach((c) => { if (c.style.visibility !== 'hidden') tear(c, false); });
       }
-      // 8 fps, always: the frame and the label (which cuts, never fades).
+      // 8 fps: the label (which cuts, never fades).
       if (now - lastStep > 1000 / 8) {
         lastStep = now;
         const i = nearest(cv.pos);
         const card = cv.cards[i];
         const box = card.getBoundingClientRect();
         const rb = root.getBoundingClientRect();
-        if (!STILL.matches || i !== cv.at) drawFrame({ left: box.left - rb.left, top: box.top - rb.top, width: box.width, height: box.height });
         if (i !== cv.at) {
           if (cv.at >= 0 && cv.cards[cv.at]) cv.cards[cv.at].classList.remove('is-mid');
           card.classList.add('is-mid');
