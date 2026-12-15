@@ -139,9 +139,9 @@ html.intro .panel { border-right-color: transparent; }
 
 .filters button { color: var(--dim); transition: color 150ms ease; }
 .filters button[aria-pressed="true"] { color: var(--fg); }
-/* About sits on the same row, pushed to its far right. */
-.filters .about-link { margin-left: auto; color: var(--dim); transition: color 150ms ease; }
-.filters .about-link:hover, .filters .about-link[aria-current="page"] { color: var(--fg); }
+/* Work · About · CV · Contact: plain labels, the page you are on in white. */
+.filters a { color: var(--dim); text-decoration: none; transition: color 150ms ease; }
+.filters a:hover, .filters a:focus-visible, .filters a[aria-current="page"] { color: var(--fg); }
 .filters sup { font-size: 0.75em; margin-left: 2px; color: var(--faint); }
 
 /* Empty room between the filters and the footer menu, so the menu sits
@@ -153,9 +153,10 @@ html.intro .panel { border-right-color: transparent; }
   .filters button:hover { color: var(--fg); }
 }
 
-/* The coming-soon page's footer menu, carried over as it was. */
+/* Instagram, LinkedIn and the newsletter, right under the menu. */
 .menu {
-  padding-top: 14px;
+  margin: 0;
+  padding-top: 6px;
   letter-spacing: 0.03em;
   line-height: 2;
 }
@@ -633,9 +634,6 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); 
 
   .panel { position: static; width: auto; border: 0; padding-bottom: 0; }
   .spacer { display: none; }
-  .menu { order: 10; position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
-          padding: 10px var(--pad) max(10px, env(safe-area-inset-bottom));
-          background: linear-gradient(transparent, var(--bg) 45%); text-align: center; }
   .filters { margin-top: 22px; }
 
   .feed { margin: 0; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-bottom: 90px; }
