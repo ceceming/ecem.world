@@ -161,7 +161,8 @@
           "src": "media/vnost/keychain-rmvt-bcg-titlehead-ticket-a3y2.webp",
           "w": 1800,
           "h": 1300,
-          "alt": "",
+          "alt": "Virtual Nostalgia logo",
+          "index": true,
           "size": "m",
           "feed": false
         },
@@ -222,7 +223,7 @@
         }
       ],
       "section": "selected",
-      "problem": "A photo flattens a home into single frames. The rooms, the objects and the order of things, the parts memory is made of, get lost.",
+      "problem": "Create an online virtual exhibition for a personal artifact, in this case my grandmother's home, 3D scanned. The project questions how useful technology like LiDAR really is for archiving memory.",
       "idea": "I 3D scanned the house and built a virtual archive around it.",
       "execution": "You can walk through the rooms, spin the objects and turn the pages of a catalogue of things I remember. The objects were modelled with Meshy from my own catalogue artwork and graphic design. I also designed a pop-up card version, to test how much of that physicality can live in the digital, and come back out of it.",
       "result": "Indestructible memory bits: a visual world you can step inside.",
@@ -344,7 +345,8 @@
           "src": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0.mp4",
           "w": 1920,
           "h": 1080,
-          "alt": "",
+          "alt": "M2L motion system, Minds2Lead",
+          "index": true,
           "poster": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0-poster.webp",
           "feed": true
         },
