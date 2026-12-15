@@ -1092,6 +1092,18 @@
     </a>`;
   }
 
+  // A single image or video from a project, given its own tile on the index.
+  function artHtml(p, m) {
+    const face = m.type === 'video'
+      ? `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`
+      : `<img src="${esc(src(m.src))}" alt="" loading="lazy" decoding="async">`;
+    return `<a class="g-item g-art" ${linkFor(p)}>
+      <span class="g-thumb">${face}</span>
+      <span class="g-title">${esc(m.alt || p.title)}</span>
+      ${m.alt ? `<span class="g-line">${esc(p.title)}</span>` : ''}
+    </a>`;
+  }
+
   function renderIndex() {
     const sectionOf = (p) => p.section || (p.type === 'project' ? 'selected' : 'lab');
     let n = 0;
@@ -1100,7 +1112,8 @@
       if (!list.length) return '';
       return `<section class="gsec" aria-labelledby="g-${key}">
         <h2 class="fsec-h" id="g-${key}">${esc(label)}</h2>
-        <div class="g-grid">${list.map((p) => thumbHtml(p, n++)).join('')}</div>
+        <div class="g-grid">${list.map((p) => thumbHtml(p, n++)
+          + (p.media || []).filter((m) => m.index && (m.type === 'image' || m.type === 'video')).map((m) => artHtml(p, m)).join('')).join('')}</div>
       </section>`;
     }).join('');
     watchVideos(slot('gview'));

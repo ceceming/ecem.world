@@ -675,6 +675,7 @@
       <div class="sizes" role="radiogroup" aria-label="Size">${[['s', 'S', 'Small'], ['m', 'M', 'Medium'], ['l', 'L', 'Large']].map(([v, t, name]) =>
         `<button type="button" role="radio" data-m="size" data-size="${v}" title="${name}" aria-checked="${(m.size || 'l') === v}">${t}</button>`).join('')}</div>
       ${p && p.type !== 'image' ? `<label class="infeed"><input type="checkbox" data-m="feed" ${inFeed(p, i) ? 'checked' : ''}> In the feed</label>` : ''}
+      ${p && p.type !== 'image' && (m.type === 'image' || m.type === 'video') ? `<label class="infeed"><input type="checkbox" data-m="index" ${m.index ? 'checked' : ''}> Own tile on the home page</label>` : ''}
       ${m.type === 'html' ? `<label class="ratio">Shape <select data-m="ratio">${[['16:9', 'Landscape 16:9'], ['4:3', '4:3'], ['1:1', 'Square'], ['4:5', 'Portrait 4:5'], ['9:16', 'Tall 9:16']].map(([v, t]) =>
         `<option value="${v}" ${`${m.w}:${m.h}` === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
       <input class="alt" data-m="alt" value="${esc(m.alt)}" placeholder="Describe it (for screen readers)">
@@ -943,6 +944,10 @@
       changed({ editor: true });
     }
     if (t.name === 'autoplay') { p.autoplay = t.value === '' ? '' : Number(t.value); changed(); }
+    if (t.dataset.m === 'index') {
+      p.media[+t.closest('.tile').dataset.i].index = t.checked;
+      changed({ editor: true });
+    }
     if (t.dataset.m === 'feed') {
       // Turn the default (first three) into explicit choices, then apply this one.
       const i = +t.closest('.tile').dataset.i;

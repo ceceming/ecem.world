@@ -890,6 +890,8 @@ html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
 /* chosen in the studio: twice the space, shown at its own shape */
 .g-item.is-large { grid-column: span 2; }
 .g-item.is-large .g-thumb { aspect-ratio: var(--r); }
+/* single artifacts: shown whole, not cropped */
+.g-art .g-thumb img, .g-art .g-thumb video { object-fit: contain; }
 .g-item { display: flex; flex-direction: column; gap: 4px; color: var(--fg); text-decoration: none; min-width: 0; }
 .g-thumb { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #111; margin-bottom: 6px; }
 .g-thumb img, .g-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms ease; }
