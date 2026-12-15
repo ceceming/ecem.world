@@ -917,8 +917,11 @@ html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
 .pp-head .pp-meta { color: var(--dim); margin: 0 0 22px; font-size: var(--t-small); }
 .pp-facts { margin: 0 0 14px; }
 .pp-head .try-line { margin-left: 0; padding-left: 0; }
-.pp-media { display: grid; gap: var(--gap); }
-.proj-page .pp-media .frame { width: 100%; max-width: calc(82vh * var(--r)); margin: 0 auto; }
+/* Images pack into rows that fill the width: each row shares one height and
+   every image keeps its own shape, so portraits sit side by side and a wide
+   piece gets its row. Nothing is taller than the screen. */
+.pp-media { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.proj-page .pp-media .frame { flex: var(--r) 1 calc(var(--r) * 360px); width: auto; max-width: min(100%, calc(var(--r) * 78vh)); margin: 0; }
 .proj-page .sheet-text { margin-top: 40px; }
 
 @media (max-width: 860px) {
