@@ -408,30 +408,39 @@
   }
 
   // Phones: a project opened from its story card, as a page over the feed.
+  // A piece's own page (from the index, the carousel, or a phone's story
+  // card): its title, then what a studio reads first (role, client, brief),
+  // then every picture, then the rest of the story.
   function openProject(p) {
     sheet.classList.remove('is-writing');
     sheet.classList.add('is-project');
     document.querySelector('.about-link').removeAttribute('aria-current');
     const isTool = p.type === 'tool';
-    const [first, ...rest] = p.media;
+    const client = p.showClient ? String(p.client || '').trim() : '';
+    const facts = [['Role', p.role], ['Client', client], ['Brief', p.problem]]
+      .filter(([, v]) => String(v || '').trim());
+    const rest = { ...p, role: '', client: '', problem: '', showClient: false };
     slot('sheet-title').innerHTML = `<b>${esc(p.title)}</b>${p.year ? ` · ${esc(p.year)}` : ''}`;
     slot('sheet-body').innerHTML = `<div class="proj-page">
-      ${first ? frame(first, true) : ''}
-      <div class="sheet-text"><div>
+      <header class="pp-head">
         <h2 class="pp-title">${esc(p.title)}</h2>
-        ${p.tags.length ? `<p class="pp-meta">${esc(p.tags.join(', '))}</p>` : ''}
+        ${p.tags.length ? `<p class="pp-meta">${esc(p.tags.join(', '))}${p.year ? ` · ${esc(p.year)}` : ''}</p>` : ''}
+        ${facts.length ? `<div class="case-grid pp-facts">${facts.map(([k, v]) => `<div class="cg-row"><span class="cg-k">${k}</span><div class="cg-v">${paras(v)}</div></div>`).join('')}</div>` : ''}
         ${p.live || p.repo ? tryLinks(p, 'try-line') : ''}
+      </header>
+      <div class="pp-media">${p.media.map((m, i) => frame(m, i < 2)).join('')}</div>
+      <div class="sheet-text"><div>
         ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ''}
-        <div class="prose">${prose(p.body)}</div>
-        ${caseBlock(p)}
+        <div class="prose">${p.type === 'image' ? paras(p.body) : prose(p.body)}</div>
+        ${caseBlock(rest)}
         ${isTool && p.process ? `<h2 class="sub">How it was made</h2><div class="prose">${prose(p.process)}</div>` : ''}
         ${credits(p.credits)}
       </div></div>
-      ${rest.length ? `<div class="pp-more">${rest.map((m) => frame(m, false)).join('')}</div>` : ''}
     </div>`;
     document.title = `${p.title} — Ecem Öztürk`;
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
+    watchVideos(slot('sheet-body'));
   }
 
   // The pieces shown before a project is opened. Chosen per image in the
@@ -803,8 +812,8 @@
     const p = posts.find((q) => q.slug === h);
     if (!p) return closeSheet();
     if (PHONE && (p.type === 'project' || p.type === 'tool')) return openProject(p);
-    // In the carousel, any piece opens as a page over it.
-    if (view === 'carousel') return openProject(p);
+    // From the index or the carousel, any piece opens as its own page.
+    if (view !== 'feed') return openProject(p);
     if (p.type === 'project' || p.type === 'tool' || (p.type === 'image' && p.media.length > 1 && (p.body || '').trim())) { closeSheet(); return setOpen(p.slug, true, { scroll: true }); }
     // A standalone image has nothing more to open: bring it into view.
     closeSheet();
@@ -845,8 +854,9 @@
        · the label under the middle card changes at 8 fps, cut in, never faded.
      A click on the middle card opens it; on another card, brings it in. */
   const VIEW_KEY = 'ecem.world:view';
-  let view = 'feed';
-  try { if (localStorage.getItem(VIEW_KEY) === 'carousel') view = 'carousel'; } catch (e) {}
+  const CAROUSEL = false;   // switched off for now (December 2026)
+  let view = 'grid';
+  try { const v = localStorage.getItem(VIEW_KEY); if ((CAROUSEL && v === 'carousel') || v === 'feed') view = v; } catch (e) {}
   const STILL = matchMedia('(prefers-reduced-motion: reduce)');
   const cv = { cards: [], items: [], pos: 0, target: 0, vel: 0, dragging: false, moved: 0, at: -1, sections: {} };
 
@@ -1043,16 +1053,61 @@
     const on = v === 'carousel';
     document.documentElement.classList.toggle('view-carousel', on);
     slot('cview').hidden = !on;
-    slot('feed').hidden = on;
+    slot('feed').hidden = v !== 'feed';
+    slot('gview').hidden = v !== 'grid';
     document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-    if (on) { layoutCarousel(); cv.at = -1; }
+    if (on && CAROUSEL) { layoutCarousel(); cv.at = -1; }
     window.scrollTo({ top: 0 });
+  }
+
+  /* ── The index ────────────────────────────────────────────────────────
+     The first view: the four parts, each a grid of thumbnails with a title
+     and one line under it; a click opens the piece's own page. */
+  function thumbHtml(p, i) {
+    let face = '';
+    if (p.type === 'writing') {
+      face = p.image ? `<img src="${esc(coverSrc(p.image))}" alt="" loading="lazy">` : `<span class="g-paper">${esc(p.title)}</span>`;
+    } else {
+      const m = (p.type === 'project' || p.type === 'tool' ? feedMedia(p) : p.media)[0];
+      if (m && m.type === 'video') {
+        face = `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`;
+      } else if (m && m.type === 'image') {
+        face = `<img src="${esc(src(m.src))}" alt="" ${i < 6 ? '' : 'loading="lazy"'} decoding="async">`;
+      } else if (m && m.poster) {
+        face = `<img src="${esc(src(m.poster))}" alt="" loading="lazy">`;
+      } else {
+        face = `<span class="g-paper">${esc(p.title)}</span>`;
+      }
+    }
+    const line = p.type === 'writing'
+      ? [p.fromSubstack ? 'Substack' : 'Writing', p.date ? fmtDate(p.date) : ''].filter(Boolean).join(' · ')
+      : [(p.tags || []).slice(0, 2).join(', '), p.year].filter(Boolean).join(' · ');
+    return `<a class="g-item" ${linkFor(p)}>
+      <span class="g-thumb">${face}</span>
+      <span class="g-title">${esc(p.title)}${badge(p)}</span>
+      ${line ? `<span class="g-line">${esc(line)}</span>` : ''}
+    </a>`;
+  }
+
+  function renderIndex() {
+    const sectionOf = (p) => p.section || (p.type === 'project' ? 'selected' : 'lab');
+    let n = 0;
+    slot('gview').innerHTML = SECTIONS.map(([key, label]) => {
+      const list = key === 'writing' ? writingIndex : posts.filter((p) => p.type !== 'writing' && sectionOf(p) === key);
+      if (!list.length) return '';
+      return `<section class="gsec" aria-labelledby="g-${key}">
+        <h2 class="fsec-h" id="g-${key}">${esc(label)}</h2>
+        <div class="g-grid">${list.map((p) => thumbHtml(p, n++)).join('')}</div>
+      </section>`;
+    }).join('');
+    watchVideos(slot('gview'));
   }
 
   function render() {
     renderPanel();
     renderFeed();
-    renderCarousel();
+    renderIndex();
+    if (CAROUSEL) renderCarousel();
   }
 
   /* ── Loading ──────────────────────────────────────────────────────── */
@@ -1065,7 +1120,7 @@
   function start(data) {
     resolve(data);
     render();
-    if (!carouselReady) { carouselReady = true; initCarouselView(); }
+    if (!carouselReady) { carouselReady = true; if (CAROUSEL) initCarouselView(); else document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view))); }
     setView(view);
     route();
   }
