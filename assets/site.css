@@ -886,7 +886,10 @@ html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
 .gview[hidden] { display: none; }
 .gsec + .gsec { margin-top: 56px; }
 .gsec .fsec-h { margin-bottom: 18px !important; }
-.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 36px var(--gap); }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 36px var(--gap); grid-auto-flow: dense; }
+/* chosen in the studio: twice the space, shown at its own shape */
+.g-item.is-large { grid-column: span 2; }
+.g-item.is-large .g-thumb { aspect-ratio: var(--r); }
 .g-item { display: flex; flex-direction: column; gap: 4px; color: var(--fg); text-decoration: none; min-width: 0; }
 .g-thumb { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #111; margin-bottom: 6px; }
 .g-thumb img, .g-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms ease; }

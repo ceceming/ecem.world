@@ -1065,10 +1065,12 @@
      and one line under it; a click opens the piece's own page. */
   function thumbHtml(p, i) {
     let face = '';
+    let first = null;
     if (p.type === 'writing') {
       face = p.image ? `<img src="${esc(coverSrc(p.image))}" alt="" loading="lazy">` : `<span class="g-paper">${esc(p.title)}</span>`;
     } else {
       const m = (p.type === 'project' || p.type === 'tool' ? feedMedia(p) : p.media)[0];
+      first = m || null;
       if (m && m.type === 'video') {
         face = `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`;
       } else if (m && m.type === 'image') {
@@ -1082,7 +1084,8 @@
     const line = p.type === 'writing'
       ? [p.fromSubstack ? 'Substack' : 'Writing', p.date ? fmtDate(p.date) : ''].filter(Boolean).join(' · ')
       : [(p.tags || []).slice(0, 2).join(', '), p.year].filter(Boolean).join(' · ');
-    return `<a class="g-item" ${linkFor(p)}>
+    const big = p.indexLarge && first && first.w && first.h;
+    return `<a class="g-item${big ? ' is-large' : ''}" ${linkFor(p)}${big ? ` style="--r:${(first.w / first.h).toFixed(4)}"` : ''}>
       <span class="g-thumb">${face}</span>
       <span class="g-title">${esc(p.title)}${badge(p)}</span>
       ${line ? `<span class="g-line">${esc(line)}</span>` : ''}
