@@ -28,7 +28,7 @@
 <meta property="og:description" content="Designer and art director in Toronto, working across brand, packaging, digital and 3D.">
 <meta property="og:url" content="https://ecem.world/">
 
-<link rel="stylesheet" href="/assets/site.css?v=20261214a">
+<link rel="stylesheet" href="/assets/site.css?v=20261215a">
 
 <!-- The opening (see "The opening" in site.css): once per browser tab, and
      not when arriving on a project's link or in the studio's preview. If the
@@ -63,24 +63,21 @@
   <p class="currently" data-slot="currently" hidden></p>
   <a class="offer-link" href="/freelance/">[ What I offer ]</a>
 
-  <nav class="filters" aria-label="Sections">
-    <button type="button" data-jump="selected">Selected</button>
-    <button type="button" data-jump="lab">Lab</button>
-    <button type="button" data-jump="writing">Writing</button>
-    <button type="button" data-jump="archive">Archive</button>
+  <!-- The menu: plain labels, every page one click away; the links that
+       used to sit at the foot of the panel sit right under it. -->
+  <nav class="filters" aria-label="Menu">
+    <a href="#" data-work aria-current="page">Work</a>
     <a class="about-link" href="#/about">About</a>
+    <a href="/cv/">CV</a>
+    <a href="mailto:hello@ecem.world" data-slot="email" data-label="Contact">Contact</a>
   </nav>
+  <p class="menu">
+    <a href="https://www.instagram.com/ecem.zip/" target="_blank" rel="noopener" data-slot="instagram">instagram</a><span class="sep" aria-hidden="true">·</span><a
+      href="https://www.linkedin.com/in/ecem-%C3%B6zt%C3%BCrk/" target="_blank" rel="noopener">linkedin</a><span class="sep" aria-hidden="true">·</span><a
+      href="https://luckbug.substack.com" id="newsletter-link">newsletter</a>
+  </p>
 
   <div class="spacer"></div>
-
-  <!-- The coming-soon page's footer menu, kept as it was. -->
-  <footer class="menu">
-    <a href="mailto:hello@ecem.world" data-slot="email">hello@ecem.world</a><span class="sep" aria-hidden="true">·</span><a
-      href="https://luckbug.substack.com" id="newsletter-link">newsletter</a><span class="sep" aria-hidden="true">·</span><a
-      href="/cv/">cv</a><span class="sep" aria-hidden="true">·</span><a
-      href="https://www.instagram.com/ecem.zip/" target="_blank" rel="noopener" data-slot="instagram">instagram</a><span class="sep" aria-hidden="true">·</span><a
-      href="https://www.linkedin.com/in/ecem-%C3%B6zt%C3%BCrk/" target="_blank" rel="noopener">linkedin</a>
-  </footer>
 </aside>
 
 <main class="feed" data-slot="feed" aria-live="polite"></main>
@@ -165,6 +162,6 @@
   root.classList.add('small');
 </script>
 
-<script src="/assets/site.js?v=20261214a"></script>
+<script src="/assets/site.js?v=20261215a"></script>
 </body>
 </html>

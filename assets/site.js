@@ -213,7 +213,7 @@
     const cur = slot('currently');
     cur.hidden = !site.currently;
     cur.textContent = site.currently || '';
-    if (site.email) { const a = slot('email'); a.textContent = site.email; a.href = `mailto:${site.email}`; }
+    if (site.email) { const a = slot('email'); if (!a.dataset.label) a.textContent = site.email; a.href = `mailto:${site.email}`; }
     if (site.instagram) slot('instagram').href = igUrl(site.instagram);
 
     const count = (t) => (t === 'writing' ? writingIndex.length : posts.filter((p) => p.type === t).length);
@@ -760,6 +760,7 @@
     if (fig) fig.addEventListener('click', () => fig.classList.toggle('is-color'));
     document.title = `About — ${site.name || 'Ecem Öztürk'}`;
     document.querySelector('.about-link').setAttribute('aria-current', 'page');
+    document.querySelector('[data-work]').removeAttribute('aria-current');
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
   }
@@ -767,6 +768,7 @@
   function closeSheet() {
     const about = document.querySelector('.about-link');
     if (about) about.removeAttribute('aria-current');
+    document.querySelector('[data-work]').setAttribute('aria-current', 'page');
     if (sheet.open) sheet.close();
     document.title = 'Ecem Öztürk — designer and art director, Toronto';
   }
@@ -820,6 +822,13 @@
     if (view === 'carousel') { const i = cv.sections[b.dataset.jump]; if (i != null) goTo(i); return; }
     const el = document.getElementById(`s-${b.dataset.jump}`);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  // "Work" is the page itself: close whatever is open, back to the top.
+  document.querySelectorAll('[data-work]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (location.hash.length > 1) location.hash = '';
+    if (view === 'carousel') goTo(0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
   document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
     filter = b.dataset.filter;
@@ -1167,7 +1176,7 @@
 
   // Every word starts at the same point on the line (where "emerging"
   // started when each word was centred on its own: halfway between "About"
-  // and the footer menu, plus half the line's length from the top to
+  // and the foot of the panel, plus half the line's length from the top to
   // "About") and types upward. One dot size for all three: "articulate" as
   // long as the line from the top to "About" (1.5 × the first size), unless
   // the longest word would then run up past "About".
@@ -1176,10 +1185,12 @@
   function measure() {
     if (!desktop.matches) return;
     const r = about.getBoundingClientRect();
+    // The links under the menu: the word stays clear of them.
     const menu = document.querySelector('.panel .menu');
-    const floor = menu ? menu.getBoundingClientRect().top : innerHeight;
+    const below = Math.max(r.bottom, menu ? menu.getBoundingClientRect().bottom : 0);
+    const floor = innerHeight - 45;          // where the footer links used to start
     const start = Math.min((r.bottom + floor + r.top) / 2, floor - 16);
-    step = Math.min(r.top / WORDS[0].len, (start - r.bottom - 16) / LONGEST);
+    step = Math.min(r.top / WORDS[0].len, (start - below - 16) / LONGEST);
     text.style.top = start + 'px';
     show(cur, shown);
   }
