@@ -28,7 +28,7 @@
 <meta property="og:description" content="Designer and art director in Toronto, working across brand, packaging, digital and 3D.">
 <meta property="og:url" content="https://ecem.world/">
 
-<link rel="stylesheet" href="/assets/site.css?v=20261215e">
+<link rel="stylesheet" href="/assets/site.css?v=20261215f">
 
 <!-- The opening (see "The opening" in site.css): once per browser tab, and
      not when arriving on a project's link or in the studio's preview. If the
@@ -101,8 +101,10 @@
      unfold in place in the feed (see "A project, opened in place"). -->
 <dialog class="sheet" id="sheet" aria-label="Project">
   <div class="sheet-bar">
+    <button type="button" class="close" data-close aria-label="Back">
+      <svg class="arrow" width="12" height="11" viewBox="0 0 12 11" fill="none" aria-hidden="true"><path d="M11 5.5H1M5 1L1 5.5 5 10" stroke="currentColor" stroke-width="1.3"/></svg><span class="label">[&nbsp;click anywhere to go back&nbsp;]</span><span class="short">back</span>
+    </button>
     <p class="sheet-title" data-slot="sheet-title"></p>
-    <button type="button" class="close" data-close aria-label="Close">close <span aria-hidden="true">&times;</span></button>
   </div>
   <div class="sheet-body" data-slot="sheet-body" tabindex="-1" autofocus></div>
 </dialog>
@@ -166,6 +168,6 @@
   root.classList.add('small');
 </script>
 
-<script src="/assets/site.js?v=20261215e"></script>
+<script src="/assets/site.js?v=20261215f"></script>
 </body>
 </html>

@@ -747,6 +747,7 @@
   function openAbout() {
     const pic = site.portrait;
     sheet.classList.remove('is-writing');
+    sheet.classList.add('is-about');
     slot('sheet-title').innerHTML = `<b>About</b>`;
     slot('sheet-body').innerHTML = `<div class="about">
       ${pic ? `<figure class="portrait" style="aspect-ratio:${pic.w}/${pic.h}" title="">
@@ -774,7 +775,21 @@
     sheet.scrollTop = 0;
   }
 
+  // On About, as on the CV page, everything that is not a link or the
+  // portrait is a way back. Selecting text or ending a drag doesn't count.
+  let downX = 0, downY = 0;
+  sheet.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; }, { passive: true });
+  sheet.addEventListener('click', (e) => {
+    if (!sheet.classList.contains('is-about')) return;
+    if (e.target.closest('a, button, input, .portrait')) return;
+    const sel = window.getSelection();
+    if (sel && sel.toString().trim()) return;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 8) return;
+    closeSheet();
+  });
+
   function closeSheet() {
+    sheet.classList.remove('is-about');
     const about = document.querySelector('.about-link');
     if (about) about.removeAttribute('aria-current');
     document.querySelector('[data-work]').setAttribute('aria-current', 'page');
