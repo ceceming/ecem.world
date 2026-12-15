@@ -28,7 +28,7 @@
 <meta property="og:description" content="Designer and art director in Toronto, working across brand, packaging, digital and 3D.">
 <meta property="og:url" content="https://ecem.world/">
 
-<link rel="stylesheet" href="/assets/site.css?v=20261215a">
+<link rel="stylesheet" href="/assets/site.css?v=20261215b">
 
 <!-- The opening (see "The opening" in site.css): once per browser tab, and
      not when arriving on a project's link or in the studio's preview. If the
@@ -82,15 +82,19 @@
 
 <main class="feed" data-slot="feed" aria-live="polite"></main>
 
-<!-- The other way to look at the work: one row of cards to drag through
-     (see "The carousel" in site.css and site.js). Chosen with the switch. -->
+<!-- The first view: every piece as a thumbnail and a title, one click from
+     its page (see "The index" in site.css and site.js). -->
+<main class="gview" data-slot="gview" hidden></main>
+
+<!-- The carousel (see "The carousel" in site.css and site.js), switched off
+     for now: CAROUSEL in site.js turns it back on, with a switch button. -->
 <section class="cv" data-slot="cview" aria-label="Work, as a carousel" hidden>
   <div class="cv-track"></div>
   <p class="cv-label"></p>
   <p class="cv-hint">Drag, scroll or use ← →</p>
 </section>
 <div class="viewswitch" role="group" aria-label="View">
-  <button type="button" data-view="feed">Feed</button><span aria-hidden="true">/</span><button type="button" data-view="carousel">Carousel</button>
+  <button type="button" data-view="grid">Index</button><span aria-hidden="true">/</span><button type="button" data-view="feed">Feed</button>
 </div>
 
 <!-- Writing and About open over the page. Projects and tools do not: they
@@ -162,6 +166,6 @@
   root.classList.add('small');
 </script>
 
-<script src="/assets/site.js?v=20261215a"></script>
+<script src="/assets/site.js?v=20261215b"></script>
 </body>
 </html>

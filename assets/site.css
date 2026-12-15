@@ -129,10 +129,11 @@ html.intro .panel { border-right-color: transparent; }
 
 .currently { margin: 12px 0 0; color: var(--dim); }
 
+/* As far below "What I offer" as that is below the bio, so it sits midway. */
 .filters {
   display: flex;
   gap: 14px;
-  margin: 26px 0 0;
+  margin: 24px 0 0;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--rule);
 }
@@ -634,7 +635,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); 
 
   .panel { position: static; width: auto; border: 0; padding-bottom: 0; }
   .spacer { display: none; }
-  .filters { margin-top: 22px; }
+  .filters { margin-top: 24px; }
 
   .feed { margin: 0; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-bottom: 90px; }
   .item, .item.is-small, .item.writing, .item.has-note, .item.has-gallery { grid-column: auto; }
@@ -739,7 +740,7 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: no
 }
 
 /* "What I offer", under the bio: the paper-white highlight used for titles. */
-.offer-link { align-self: flex-start; display: inline-block; margin: 2px 0 16px; padding: 3px 9px; background: #f2eee4; color: #111;
+.offer-link { align-self: flex-start; display: inline-block; margin: 24px 0 0; padding: 3px 9px; background: #f2eee4; color: #111;
   font-size: var(--t-small); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 200ms ease; }
 .offer-link:hover { background: #fff; }
 
@@ -875,5 +876,39 @@ html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
   .cv-track { top: 6%; height: 64%; }
   .cv-label { font-size: 17px; }
   .cv-hint { display: none; }
-  .viewswitch { top: 12px; right: 12px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 20px; }
+  .viewswitch { position: absolute; top: 12px; right: 12px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 20px; }
+}
+
+/* ── The index ───────────────────────────────────────────────────────────
+   The first view: each part a grid of thumbnails, all cut to one shape so
+   the titles line up, a title and one quiet line under each. */
+.gview { margin-left: var(--panel-w); padding: var(--pad); padding-top: 64px; }
+.gview[hidden] { display: none; }
+.gsec + .gsec { margin-top: 56px; }
+.gsec .fsec-h { margin-bottom: 18px !important; }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 36px var(--gap); }
+.g-item { display: flex; flex-direction: column; gap: 4px; color: var(--fg); text-decoration: none; min-width: 0; }
+.g-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #111; margin-bottom: 6px; }
+.g-thumb img, .g-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms ease; }
+.g-paper { height: 100%; display: flex; align-items: flex-end; padding: 14px; background: #f2eee4; color: #111; font-size: 17px; line-height: 1.2; }
+.g-title { font-size: var(--t-large); line-height: 1.3; }
+.g-line { color: var(--dim); font-size: var(--t-small); }
+@media (hover: hover) { .g-item:hover .g-thumb img, .g-item:hover .g-thumb video { transform: scale(1.03); } }
+
+/* A piece's own page: title, then role, client and brief, then the pictures. */
+.pp-head { max-width: 46em; margin: 8px 0 32px; }
+.pp-head .pp-title { font-size: 26px; font-weight: 400; line-height: 1.2; margin: 0 0 6px; }
+.pp-head .pp-meta { color: var(--dim); margin: 0 0 22px; font-size: var(--t-small); }
+.pp-facts { margin: 0 0 14px; }
+.pp-head .try-line { margin-left: 0; padding-left: 0; }
+.pp-media { display: grid; gap: var(--gap); }
+.proj-page .pp-media .frame { width: 100%; max-width: calc(82vh * var(--r)); margin: 0 auto; }
+.proj-page .sheet-text { margin-top: 40px; }
+
+@media (max-width: 860px) {
+  .gview { margin: 0; padding-top: 8px; padding-bottom: 60px; }
+  .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; }
+  .g-title { font-size: 14px; }
+  .pp-head .pp-title { font-size: 22px; }
+  .proj-page .pp-media .frame { max-width: none; }
 }
