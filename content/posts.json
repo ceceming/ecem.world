@@ -5,6 +5,7 @@
       "type": "project",
       "status": "published",
       "slug": "scanner-series",
+      "indexLarge": true,
       "title": "Scanner Series",
       "year": "2026",
       "client": "",
