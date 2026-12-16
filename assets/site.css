@@ -132,17 +132,19 @@ html.intro .panel { border-right-color: transparent; }
 /* As far below "What I offer" as that is below the bio, so it sits midway. */
 .filters {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 24px 0 0;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
 }
 
 .filters button { color: var(--dim); transition: color 150ms ease; }
 .filters button[aria-pressed="true"] { color: var(--fg); }
 /* Work · About · CV · Contact: plain labels, the page you are on in white. */
-.filters a { color: var(--dim); text-decoration: none; transition: color 150ms ease; }
-.filters a:hover, .filters a:focus-visible, .filters a[aria-current="page"] { color: var(--fg); }
+/* Each one boxed, so it reads as a button and is an easy target. */
+.filters a { display: inline-block; padding: 6px 12px; border: 2px solid rgba(255, 255, 255, 0.3); color: var(--dim); text-decoration: none; transition: color 150ms ease, border-color 150ms ease; }
+.filters a:hover, .filters a:focus-visible, .filters a[aria-current="page"] { color: var(--fg); border-color: var(--fg); }
+.filters a:focus-visible { outline: none; }
 .filters sup { font-size: 0.75em; margin-left: 2px; color: var(--faint); }
 
 /* Empty room between the filters and the footer menu, so the menu sits
