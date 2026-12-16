@@ -133,7 +133,7 @@ html.intro .panel { border-right-color: transparent; }
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 2px;
   margin: 24px 0 0;
   padding-bottom: 12px;
 }
@@ -141,10 +141,13 @@ html.intro .panel { border-right-color: transparent; }
 .filters button { color: var(--dim); transition: color 150ms ease; }
 .filters button[aria-pressed="true"] { color: var(--fg); }
 /* Work · About · CV · Contact: plain labels, the page you are on in white. */
-/* Each one boxed, so it reads as a button and is an easy target. */
-.filters a { display: inline-block; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.3); color: var(--dim); text-decoration: none; transition: color 150ms ease, border-color 150ms ease; }
-.filters a:hover, .filters a:focus-visible, .filters a[aria-current="page"] { color: var(--fg); border-color: var(--fg); }
+/* A box shows on hover only; the padding keeps each an easy target. The first
+   one is pulled left so the words still line up with the text above. */
+.filters a { display: inline-block; padding: 6px 12px; border: 1px solid transparent; color: var(--dim); text-decoration: none; transition: color 150ms ease, border-color 150ms ease; }
+.filters a[aria-current="page"] { color: var(--fg); }
+.filters a:hover, .filters a:focus-visible { color: var(--fg); border-color: var(--fg); }
 .filters a:focus-visible { outline: none; }
+.filters a:first-child { margin-left: -12px; }
 .filters sup { font-size: 0.75em; margin-left: 2px; color: var(--faint); }
 
 /* Empty room between the filters and the footer menu, so the menu sits
