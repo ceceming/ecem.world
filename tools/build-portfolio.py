@@ -38,6 +38,9 @@ work = tempfile.mkdtemp()
 
 
 # ── Pictures ──────────────────────────────────────────────────────────────
+MAXPX = int(os.environ.get("MAXPX", 800))
+QUALITY = int(os.environ.get("QUALITY", 50))
+
 def still(m, n=[0]):
     """A JPEG of an image, or of a video's middle frame; returns (file, ratio)."""
     n[0] += 1
@@ -52,8 +55,8 @@ def still(m, n=[0]):
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(dur * 0.4), '-i', path, '-frames:v', '1', frame], check=True)
         path = frame
     im = Image.open(path).convert('RGB')
-    im.thumbnail((2000, 2000))
-    im.save(out, 'JPEG', quality=84)
+    im.thumbnail((MAXPX, MAXPX))
+    im.save(out, "JPEG", quality=QUALITY, optimize=True, progressive=True)
     return out, im.width / im.height
 
 
@@ -139,7 +142,7 @@ logo = os.path.join(ROOT, 'assets', 'logo-still.webp')
 logo_jpg = None
 if os.path.exists(logo):
     im = Image.open(logo).convert('RGBA'); bg = Image.new('RGBA', im.size, (0, 0, 0, 255)); bg.alpha_composite(im)
-    logo_jpg = os.path.join(work, 'logo.png'); bg.convert('RGB').save(logo_jpg)
+    bg.thumbnail((240, 240)); logo_jpg = os.path.join(work, 'logo.png'); bg.convert('L').save(logo_jpg, optimize=True)
 
 selected = [p for p in posts if p['type'] != 'writing' and p.get('status') == 'published'
             and (p.get('section') or ('selected' if p['type'] == 'project' else 'lab')) == 'selected']
