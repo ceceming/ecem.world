@@ -902,13 +902,22 @@ html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
 .gview[hidden] { display: none; }
 .gsec + .gsec { margin-top: 56px; }
 .gsec .fsec-h { margin-bottom: 18px !important; }
-/* Tiles keep the shape of what was uploaded, nothing cropped. Even columns,
-   and each tile stacks right under the one above it (a masonry grid: the
-   script sets how many 4px rows each tile spans, from its height). */
-.g-grid { --rgap: 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-rows: 4px; column-gap: var(--gap); grid-auto-flow: dense; }
-.g-grid > .g-item { align-self: start; }
-/* chosen in the studio: twice the space */
-.g-grid > .g-item.is-large { grid-column: span 2; }
+/* Lab, writing, archive: an even grid; pictures keep their shape, top-aligned. */
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 44px var(--gap); align-items: start; }
+
+/* Selected Work: one project per row: picture left, the idea right. */
+.g-rows { display: grid; }
+.g-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: start; padding: 32px 0; border-top: 1px solid var(--rule); color: var(--fg); text-decoration: none; }
+.g-row:first-child { border-top: 0; padding-top: 0; }
+.gr-media { display: grid; gap: 10px; }
+.g-row .g-thumb { width: min(100%, calc(64vh * var(--r))); margin: 0; }
+.gr-strip { display: flex; gap: 8px; }
+.gr-strip img { height: 80px; width: auto; aspect-ratio: var(--r); object-fit: cover; display: block; background: #111; }
+.gr-text { display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
+.g-row .g-title { font-size: 22px; line-height: 1.25; }
+.g-row .g-idea { font-size: var(--t-large); -webkit-line-clamp: 4; }
+.gr-cta { margin-top: 8px; align-self: flex-start; color: var(--dim); border-bottom: 1px solid rgba(255,255,255,0.35); padding-bottom: 2px; transition: color 150ms ease, border-color 150ms ease; }
+@media (hover: hover) { .g-row:hover .gr-cta { color: var(--fg); border-bottom-color: var(--fg); } .g-row:hover .g-thumb img, .g-row:hover .g-thumb video { transform: scale(1.02); } }
 .g-item { display: flex; flex-direction: column; gap: 4px; color: var(--fg); text-decoration: none; min-width: 0; }
 .g-thumb { display: block; aspect-ratio: var(--r, 1); overflow: hidden; background: #111; margin-bottom: 6px; }
 .g-thumb img, .g-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms ease; }
@@ -935,7 +944,10 @@ html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
 
 @media (max-width: 860px) {
   .gview { margin: 0; padding-top: 8px; padding-bottom: 60px; }
-  .g-grid { --rgap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+  .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 10px; }
+  .g-row { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
+  .g-row .g-thumb { width: 100%; }
+  .g-row .g-title { font-size: 18px; }
   .g-title { font-size: 14px; }
   .pp-head .pp-title { font-size: 22px; }
   .proj-page .pp-media .frame { max-width: none; }
