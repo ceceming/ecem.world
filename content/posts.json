@@ -368,7 +368,7 @@
           "h": 1920,
           "alt": "",
           "poster": "media/mvoneg/rosalissa-matchcards-draft-v5-fwli-poster.webp",
-          "feed": true
+          "feed": false
         },
         {
           "type": "image",
