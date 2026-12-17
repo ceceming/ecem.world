@@ -302,22 +302,22 @@
       "type": "project",
       "status": "published",
       "slug": "branding-social-contents",
-      "title": "Branding & Social Contents",
-      "year": "2021-2026",
+      "title": "Rosalissa: Farm to Bottle",
+      "year": "2026",
       "client": "",
-      "role": "",
+      "role": "Concept, art direction and design",
       "tags": [
-        "Content",
-        "Brand",
-        "Packaging"
+        "Campaign",
+        "Art Direction",
+        "Spec"
       ],
-      "summary": "Social media content to build the brand world of Rosalissa.",
-      "body": "# How do you make transparency visible on a feed?\n\nRosalissa is a transparent, farm-to-customer cosmetics brand based in China. Its social content had to show that idea, not only say it.\n\n## The work\n\nI have designed Rosalissa's packaging and content since the brand started in 2021. The social content builds its brand world, post by post: products, materials and small playful formats, like a matching-card game.\n\n## The tools\n\nGraphic design in Adobe Illustrator; animation and rendering with Blender MCP and Claude Code.\n\n## The result\n\nOne consistent brand world, kept over five years of content.",
+      "summary": "What if a land could send you a postcard?",
+      "body": "# What if a land could send you a postcard?\n\n## The insight\n\nBeauty products rarely tell you where they come from. Rosalissa can: every batch is made in complete transparency with nature itself.\n\n## The idea: Farm to Bottle\n\nA land loved by its consumers loves them back, and sends them a postcard.\n\nI built the campaign around stamps: a nostalgic postcard from somewhere you hold dear to your heart. Each stamp shows the farm and the bottle, the people who pick the roses and what they become. Nothing sits in between.\n\n## Why a stamp\n\nA stamp carries the brand's story: simplicity and nostalgia, care and honest production. It stays close to its roots, close to an analogue way of life: innocent, direct and transparent.\n\n## The execution\n\nA pair of stamps. On one, a rose picker in the field: \"Bottled right at the farm in Isparta, Türkiye.\" On the other, the bottle: \"Farm to Bottle. Isparta, Türkiye.\" Seen together, they read from farm to bottle.\n\nOne system. A perforated stamp frame, a blue sky that holds the headline, rose pink and a film grain across both. \"Isparta, Türkiye\" signs every stamp, and the logo sits in the corner like a postmark.\n\n2D mockups. The stamps are shown as postcards that arrive from elsewhere, the way you'd receive one from a loved one.",
       "credits": "",
       "media": [
         {
           "type": "image",
-          "src": "media/mvoneg/artboard-1-copy-4-2x-lcsd.webp",
+          "src": "media/mvoneg/artboard-1-copy-6-2x-bqvh.webp",
           "w": 1714,
           "h": 2400,
           "alt": "",
@@ -325,7 +325,15 @@
         },
         {
           "type": "image",
-          "src": "media/mvoneg/artboard-1-copy-5-2x-f299.webp",
+          "src": "media/mvoneg/artboard-1-copy-8-2x-dt18.webp",
+          "w": 1714,
+          "h": 2400,
+          "alt": "",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/mvoneg/artboard-1-copy-7-2x-ucih.webp",
           "w": 1714,
           "h": 2400,
           "alt": "",
@@ -346,9 +354,9 @@
           "w": 1920,
           "h": 1080,
           "alt": "M2L motion system, Minds2Lead",
-          "index": true,
           "poster": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0-poster.webp",
-          "feed": true
+          "feed": true,
+          "index": true
         },
         {
           "type": "image",
@@ -382,7 +390,8 @@
           "alt": "",
           "feed": false
         }
-      ]
+      ],
+      "problem": "Rosalissa is a rosewater brand from Isparta, Türkiye. Its roses are picked and distilled in the same place: the distillery sits right at the farm. This spec campaign imagines Rosalissa's launch in Canada."
     },
     {
       "id": "8ly8v8",
