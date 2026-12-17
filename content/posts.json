@@ -253,7 +253,8 @@
           "w": 1920,
           "h": 1080,
           "alt": "",
-          "poster": "media/yr8k0v/sticky-bloom-line-to-living-16x9-web-zir1-poster.webp"
+          "poster": "media/yr8k0v/sticky-bloom-line-to-living-16x9-web-zir1-poster.webp",
+          "cover": true
         },
         {
           "type": "video",
