@@ -1147,60 +1147,91 @@
     slot('gview').querySelectorAll('.g-grid').forEach((g) => gridFit.observe(g));
   }
 
-  // Stacking, in order: each tile goes into the shortest column(s), so a
-  // short tile tucks in under the one above it and the order still reads
-  // top to bottom. The grid runs in 4px rows; a tile spans as many as it is
-  // tall. Twelve columns on a wide screen (a tile takes four, a large landscape
-  // eight, a large portrait six with small tiles beside it), four on a
-  // narrower one, two on a phone.
+  /* The mosaic. Every size is worked out from the shapes around it:
+     - ordinary tiles go in rows of 2–4 that share one picture height, and the
+       height is chosen so the pictures fill the width exactly;
+     - a large project becomes a block: the large picture on one side, the
+       next 1–3 tiles stacked beside it, the column width solved so the stack
+       ends exactly level with the large piece, captions included. Large
+       pieces take turns on the left and the right.
+     Captions are measured at the width they will have, so the levels hold. */
   function packGrid(g) {
-    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length;
-    const gap = parseFloat(getComputedStyle(g).getPropertyValue('--rgap')) || 40;
-    const tops = new Array(cols).fill(0);
-    // A large portrait takes one half; the tiles after it stack in the other
-    // half, at half width, until they reach its height.
-    let beside = null;   // { start, until }
-    const place = (it, span, starts) => {
-      it.style.gridColumn = `1 / span ${span}`;
-      it.style.gridRow = 'auto';
-      const h = it.getBoundingClientRect().height + gap;
-      let best = starts[0], bestTop = Infinity;
-      starts.forEach((c) => {
-        const t = Math.max(...tops.slice(c, c + span));
-        if (t < bestTop - 1) { bestTop = t; best = c; }
-      });
-      const start = Math.round(bestTop / 4) + 1, rows = Math.ceil(h / 4);
-      it.style.gridColumn = `${best + 1} / span ${span}`;
-      it.style.gridRow = `${start} / span ${rows}`;
-      for (let c = best; c < best + span; c += 1) tops[c] = (start - 1 + rows) * 4;
-      return { best, bottom: (start - 1 + rows) * 4 };
-    };
-    g.querySelectorAll(':scope > .g-item').forEach((it) => {
-      const large = it.classList.contains('is-large');
-      const portrait = parseFloat(it.style.getPropertyValue('--r')) < 1;
-      if (cols < 12) {
-        const span = large ? cols : cols >= 4 ? 2 : 1;
-        place(it, span, [...Array(cols - span + 1).keys()].filter((c) => c % span === 0));
-        return;
-      }
-      // Beside a large portrait: two small columns, a quarter width each.
-      if (beside && !large) {
-        place(it, 3, [beside.start, beside.start + 3]);
-        if (Math.min(tops[beside.start], tops[beside.start + 3]) >= beside.until - 60) {
-          beside = null;
-          const level = Math.max(...tops); tops.fill(level);   // both halves end together
+    const W = g.clientWidth;
+    if (!W) return;
+    const items = [...g.querySelectorAll(':scope > .g-item')];
+    const narrow = W < 700;
+    const gx = narrow ? 10 : 20;                        // between pictures
+    const gy = narrow ? 28 : 44;                        // between rows
+    const target = narrow ? 210 : Math.min(380, Math.max(280, W / 3.2));   // a row's picture height
+    const tall = innerHeight * 0.86;                     // no picture taller than the screen
+    const ratio = (it) => parseFloat(it.style.getPropertyValue('--r')) || 1;
+    const large = (it) => it.classList.contains('is-large');
+    // The caption's height at a given width (the text wraps, so it depends on it).
+    const cap = (it, w) => { it.style.width = `${w}px`; return it.offsetHeight - w / ratio(it); };
+    const put = (it, x, y, w) => { it.style.width = `${w}px`; it.style.transform = `translate(${x}px, ${y}px)`; };
+
+    let y = 0, i = 0, side = 0;
+    while (i < items.length) {
+      const hero = items[i];
+      // A block: the large piece and a stack beside it.
+      if (!narrow && large(hero) && i + 1 < items.length) {
+        const R = ratio(hero);
+        let best = null;
+        for (let k = 1; k <= 3 && i + k < items.length; k += 1) {
+          const stack = items.slice(i + 1, i + 1 + k);
+          if (stack.some(large)) break;
+          const S = stack.reduce((a, it) => a + 1 / ratio(it), 0);
+          // Solve twice: captions depend on the widths they get.
+          let w = W * 0.35, ch = 0, cs = 0;
+          for (let pass = 0; pass < 3; pass += 1) {
+            ch = cap(hero, W - w - gx);
+            cs = stack.reduce((a, it) => a + cap(it, w), 0);
+            w = ((W - gx) / R + ch - cs - (k - 1) * gy) / (S + 1 / R);
+          }
+          const hw = W - w - gx, hh = hw / R;
+          if (w < W * 0.2 || w > W * 0.5) continue;
+          const score = Math.abs(w / W - 0.36) + (hh > tall ? (hh - tall) / tall : 0) + (k === 1 ? 0.05 : 0);
+          if (!best || score < best.score) best = { k, w, hw, stack, score };
         }
-        return;
+        if (best) {
+          const left = side % 2 === 0;
+          put(hero, left ? 0 : best.w + gx, y, best.hw);
+          let sy = y;
+          best.stack.forEach((it) => { put(it, left ? best.hw + gx : 0, sy, best.w); sy += it.offsetHeight + gy; });
+          y = Math.max(y + hero.offsetHeight + gy, sy);
+          i += 1 + best.k;
+          side += 1;
+          continue;
+        }
       }
-      if (large && portrait) {
-        const r = place(it, 6, [0, 6]);
-        beside = { start: r.best === 0 ? 6 : 0, until: r.bottom };
-        return;
+      // A row: as many tiles as make a picture height closest to the target.
+      let bestRow = null;
+      for (let m = 1; m <= (narrow ? 2 : 4) && i + m <= items.length; m += 1) {
+        const row = items.slice(i, i + m);
+        if (m > 1 && !narrow && row.slice(1).some(large)) break;   // a large one starts its own block
+        const sum = row.reduce((a, it) => a + ratio(it), 0);
+        const h = (W - (m - 1) * gx) / sum;
+        // Look ahead: never leave one tile stranded at the end.
+        const strands = !narrow && items.length - (i + m) === 1 && !large(items[items.length - 1]);
+        const score = Math.abs(Math.log(h / target)) + (h > tall ? 1 : 0) + (strands ? 0.8 : 0);
+        if (!bestRow || score < bestRow.score) bestRow = { row, h, score };
       }
-      if (large) { place(it, 8, [0, 4]); return; }
-      place(it, 4, [0, 4, 8]);
-    });
-    if (beside) { const level = Math.max(...tops); tops.fill(level); }
+      let { row, h } = bestRow;
+      // A last tile on its own doesn't stretch to fill a whole row.
+      const lastRow = i + row.length >= items.length;
+      if (lastRow && row.length === 1 && h > target * 1.15) h = target * 1.15;
+      if (h > tall) h = tall;
+      let x = 0, rowH = 0;
+      row.forEach((it) => {
+        const w = h * ratio(it);
+        put(it, x, y, w);
+        x += w + gx;
+        rowH = Math.max(rowH, it.offsetHeight);
+      });
+      y += rowH + gy;
+      i += row.length;
+    }
+    g.style.height = `${Math.max(0, y - gy)}px`;
   }
   const packed = new WeakMap();
   const gridFit = new ResizeObserver((entries) => entries.forEach(({ target: g, contentRect }) => {

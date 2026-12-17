@@ -286,8 +286,9 @@
           "src": "media/yr8k0v/sticky-bloom-logo-360-0u3e.mp4",
           "w": 1080,
           "h": 1920,
-          "alt": "",
-          "poster": "media/yr8k0v/sticky-bloom-logo-360-0u3e-poster.webp"
+          "alt": "Sticky Bloom logo",
+          "poster": "media/yr8k0v/sticky-bloom-logo-360-0u3e-poster.webp",
+          "index": true
         }
       ],
       "feedLayout": "gallery",
