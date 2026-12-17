@@ -332,7 +332,7 @@
           "h": 1920,
           "alt": "",
           "poster": "media/mvoneg/rosalissa-farm-to-bottle-1080x1920-7edd-poster.webp",
-          "feed": true,
+          "feed": false,
           "index": true
         },
         {
@@ -341,7 +341,7 @@
           "w": 1714,
           "h": 2400,
           "alt": "",
-          "feed": true
+          "feed": false
         },
         {
           "type": "image",
@@ -349,7 +349,7 @@
           "w": 1714,
           "h": 2400,
           "alt": "",
-          "feed": true
+          "feed": false
         },
         {
           "type": "image",
