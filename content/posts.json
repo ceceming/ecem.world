@@ -317,7 +317,7 @@
       "media": [
         {
           "type": "image",
-          "src": "media/mvoneg/artboard-1-copy-4-2x-lcsd.webp",
+          "src": "media/mvoneg/artboard-1-copy-6-2x-bqvh.webp",
           "w": 1714,
           "h": 2400,
           "alt": "",
@@ -325,7 +325,15 @@
         },
         {
           "type": "image",
-          "src": "media/mvoneg/artboard-1-copy-5-2x-f299.webp",
+          "src": "media/mvoneg/artboard-1-copy-8-2x-dt18.webp",
+          "w": 1714,
+          "h": 2400,
+          "alt": "",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/mvoneg/artboard-1-copy-7-2x-ucih.webp",
           "w": 1714,
           "h": 2400,
           "alt": "",
@@ -345,8 +353,7 @@
           "src": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0.mp4",
           "w": 1920,
           "h": 1080,
-          "alt": "M2L motion system, Minds2Lead",
-          "index": true,
+          "alt": "",
           "poster": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0-poster.webp",
           "feed": true
         },
