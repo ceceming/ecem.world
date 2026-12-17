@@ -150,14 +150,32 @@
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const v = e.target; nearVideo.unobserve(v);
-      v.preload = 'metadata'; v.src = v.dataset.src; v.removeAttribute('data-src');
-      const go = v.play(); if (go && go.catch) go.catch(() => {});
+      v.preload = 'metadata'; v.muted = true; v.src = v.dataset.src; v.removeAttribute('data-src');
+      if (v.dataset.vis !== '0') { const go = v.play(); if (go && go.catch) go.catch(() => {}); }
     });
   }, { rootMargin: '60% 100%' }) : null;
+  // Looping videos play only while on screen and pause when scrolled away:
+  // phones and Safari decode only a few videos at once, and the ones over the
+  // limit stay black. Muted is set as a property too; Safari wants that
+  // before it will autoplay.
+  const onScreen = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const v = e.target;
+      v.dataset.vis = e.isIntersecting ? '1' : '0';
+      if (e.isIntersecting) { v.muted = true; if (v.getAttribute('src') || v.currentSrc) { const go = v.play(); if (go && go.catch) go.catch(() => {}); } }
+      else if (!v.paused) v.pause();
+    });
+  }, { rootMargin: '10% 0px' }) : null;
   function watchVideos(root) {
     (root || document).querySelectorAll('video[data-src]').forEach((v) => {
       if (nearVideo) nearVideo.observe(v);
       else { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+    });
+    if (onScreen) (root || document).querySelectorAll('video[autoplay][loop]:not([data-watched])').forEach((v) => {
+      v.dataset.watched = '1';
+      v.muted = true;
+      v.addEventListener('play', () => { if (v.dataset.vis === '0') v.pause(); });
+      onScreen.observe(v);
     });
   }
   new MutationObserver(() => watchVideos()).observe(document.documentElement, { childList: true, subtree: true });
@@ -1078,6 +1096,14 @@
   /* ── The index ────────────────────────────────────────────────────────
      The first view: the four parts, each a grid of thumbnails with a title
      and one line under it; a click opens the piece's own page. */
+  // A looping video for an index tile; phones get the lighter copy.
+  function tileVideo(m) {
+    const full = src(m.src);
+    const light = PHONE && /\.(mp4|m4v|mov)$/i.test(m.src) && !/^https?:/.test(m.src) ? full.replace(/\.(mp4|m4v|mov)$/i, '-phone.mp4') : full;
+    return `<video data-src="${esc(light)}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"
+      ${light !== full ? `onerror="if(this.getAttribute('src')&&!this.dataset.full){this.dataset.full=1;this.src='${esc(full)}'}"` : ''}></video>`;
+  }
+
   // The picture that stands for a project: the one marked as cover, else the
   // first one in the feed.
   const coverOf = (p) => (p.media || []).find((x) => x.cover) || (p.type === 'project' || p.type === 'tool' ? feedMedia(p) : p.media || [])[0];
@@ -1091,7 +1117,7 @@
       const m = coverOf(p);
       first = m || null;
       if (m && m.type === 'video') {
-        face = `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`;
+        face = tileVideo(m);
       } else if (m && m.type === 'image') {
         face = `<img src="${esc(src(m.src))}" alt="" ${i < 6 ? '' : 'loading="lazy"'} decoding="async">`;
       } else if (m && m.poster) {
@@ -1121,7 +1147,7 @@
   // A single image or video from a project, given its own tile on the index.
   function artHtml(p, m) {
     const face = m.type === 'video'
-      ? `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`
+      ? tileVideo(m)
       : `<img src="${esc(src(m.src))}" alt="" loading="lazy" decoding="async">`;
     const r = m.w && m.h ? m.w / m.h : 1;
     return `<a class="g-item g-art" ${linkFor(p)} style="--r:${r.toFixed(4)}">
