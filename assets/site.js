@@ -1099,12 +1099,17 @@
     const line = p.type === 'writing'
       ? [p.fromSubstack ? 'Substack' : 'Writing', p.date ? fmtDate(p.date) : ''].filter(Boolean).join(' · ')
       : [(p.tags || []).slice(0, 2).join(', '), p.year].filter(Boolean).join(' · ');
+    // The idea, right under the picture: the one-line summary, or else the
+    // first sentence of the case study's Idea.
+    const firstSentence = (t) => (String(t || '').trim().split('\n')[0].match(/^.*?[.!?](?=\s|$)/) || [String(t || '').trim().split('\n')[0]])[0];
+    const idea = p.type === 'writing' ? '' : String(p.summary || '').trim() || firstSentence(p.idea);
     // Every tile takes the shape of what was uploaded, so nothing is cropped.
     const r = first && first.w && first.h ? first.w / first.h : 1;
     const big = p.indexLarge && first && first.w && first.h;
     return `<a class="g-item${big ? ' is-large' : ''}" ${linkFor(p)} style="--r:${r.toFixed(4)}">
       <span class="g-thumb">${face}</span>
       <span class="g-title">${esc(p.title)}${badge(p)}</span>
+      ${idea ? `<span class="g-idea"><mark>${esc(idea)}</mark></span>` : ''}
       ${line ? `<span class="g-line">${esc(line)}</span>` : ''}
     </a>`;
   }
