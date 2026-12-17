@@ -141,7 +141,7 @@
       "tags": [
         "Interactive Archive"
       ],
-      "summary": "Indestructible memory bits, step inside my visual world.",
+      "summary": "A virtual immersive exhibition experience",
       "body": "# Can a memory be kept as a place you can walk through?\n\nI spent my childhood in my grandmother's house, in a quiet neighbourhood in Istanbul. Photographs keep how it looked; I wanted to keep how it felt to move through it.",
       "credits": "3D scan of my grandmother's house · objects modelled with Meshy from my own catalogue artwork & graphic design · paper texture: ambientCG Paper001 (CC0) · Three.js ",
       "live": "virtual-nostalgia/",
@@ -414,7 +414,8 @@
       "idea": "Beauty products rarely tell you where they come from. Rosalissa can: every batch is made in complete transparency with nature itself.\nFarm to Bottle: a land loved by its consumers loves them back, and sends them a postcard.\nI built the campaign around stamps: a nostalgic postcard from somewhere you hold dear to your heart. Each stamp shows the farm and the bottle, the people who pick the roses and what they become. Nothing sits in between.\nWhy a stamp: it carries the brand's story: simplicity and nostalgia, care and honest production. It stays close to its roots, close to an analogue way of life: innocent, direct and transparent.",
       "execution": "A pair of stamps. On one, a rose picker in the field: \"Bottled right at the farm in Isparta, Türkiye.\" On the other, the bottle: \"Farm to Bottle. Isparta, Türkiye.\" Seen together, they read from farm to bottle.\nOne system. A perforated stamp frame, a blue sky that holds the headline, rose pink and a film grain across both. \"Isparta, Türkiye\" signs every stamp, and the logo sits in the corner like a postmark.\n2D mockups. The stamps are shown as postcards that arrive from elsewhere, the way you'd receive one from a loved one.",
       "copy": "What if a land could send you a postcard?\nFarm to Bottle. Isparta, Türkiye.\nBottled right at the farm in Isparta, Türkiye.",
-      "result": ""
+      "result": "",
+      "indexLarge": true
     },
     {
       "id": "m2l",
@@ -442,6 +443,113 @@
           "cover": true
         }
       ]
+    },
+    {
+      "id": "5k7rva",
+      "type": "writing",
+      "status": "published",
+      "slug": "i-bought-a-keychain-from-torontos",
+      "substack": "https://luckbug.substack.com/p/i-bought-a-keychain-from-torontos"
+    },
+    {
+      "id": "52yppi",
+      "type": "project",
+      "status": "published",
+      "slug": "fasulye-branding",
+      "title": "Fasulye Branding",
+      "year": "2026",
+      "client": "",
+      "role": "Art Direction, Graphic Design",
+      "tags": [
+        "Art Direction"
+      ],
+      "summary": "",
+      "body": "",
+      "credits": "",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/52yppi/fasulye-napkin-embroidered-poat.webp",
+          "w": 1200,
+          "h": 896,
+          "alt": "",
+          "index": true
+        },
+        {
+          "type": "video",
+          "src": "media/52yppi/fasulye-white-vid-p1rp.mp4",
+          "w": 2736,
+          "h": 2050,
+          "alt": "",
+          "poster": "media/52yppi/fasulye-white-vid-p1rp-poster.webp"
+        },
+        {
+          "type": "image",
+          "src": "media/52yppi/asset-2-2x-88jp.webp",
+          "w": 1081,
+          "h": 1462,
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "id": "l0u7js",
+      "type": "project",
+      "status": "published",
+      "slug": "osseous-branding-work-in-progress",
+      "title": "Osseous Branding",
+      "year": "2026",
+      "client": "",
+      "role": "Designer, Art Director",
+      "tags": [
+        "Art Direction",
+        "Branding"
+      ],
+      "summary": "",
+      "body": "# Can a student light design grow into a brand?\n\nOsseous began as a light design project during my studies at NABA Milano in 2020. It has resurfaced as a brand design case study.",
+      "credits": "",
+      "media": [
+        {
+          "type": "video",
+          "src": "media/l0u7js/osseous-reel-v13-hlf6.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/l0u7js/osseous-reel-v13-hlf6-poster.webp",
+          "feed": true
+        },
+        {
+          "type": "video",
+          "src": "media/l0u7js/cqms6fmto-l57180c8v-g-vfe5.mp4",
+          "w": 540,
+          "h": 960,
+          "alt": "",
+          "poster": "media/l0u7js/cqms6fmto-l57180c8v-g-vfe5-poster.webp",
+          "feed": true
+        },
+        {
+          "type": "video",
+          "src": "media/l0u7js/osseous-reel-3d-v4-dho7.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/l0u7js/osseous-reel-3d-v4-dho7-poster.webp",
+          "feed": true
+        },
+        {
+          "type": "video",
+          "src": "media/l0u7js/osegxn-tdvenqp2-diqvyq-mkg9.mp4",
+          "w": 540,
+          "h": 960,
+          "alt": "",
+          "poster": "media/l0u7js/osegxn-tdvenqp2-diqvyq-mkg9-poster.webp",
+          "feed": true
+        }
+      ],
+      "feedLayout": "gallery",
+      "section": "selected",
+      "idea": "I designed the visual language and brand world for Osseous, a fictional light design brand.",
+      "execution": "The animations for the short-form videos help build the playful world of Osseous."
     },
     {
       "id": "8ly8v8",
@@ -522,105 +630,6 @@
       "section": "selected",
       "idea": "Late-90s aesthetics and organic, flowy volumes, the core of my personal identity.",
       "execution": "The chrome \"e\" of my logo spins in front of everyday scenes: a road, a campfire at dusk, a car window at sunset, a bar, a hand, a park. The scenes carry a coarse, full-on texture; the logo stays a smooth 3D volume. Six short vertical videos, each one a card that places the logo somewhere new."
-    },
-    {
-      "id": "5k7rva",
-      "type": "writing",
-      "status": "published",
-      "slug": "i-bought-a-keychain-from-torontos",
-      "substack": "https://luckbug.substack.com/p/i-bought-a-keychain-from-torontos"
-    },
-    {
-      "id": "52yppi",
-      "type": "project",
-      "status": "published",
-      "slug": "fasulye-branding",
-      "title": "Fasulye Branding",
-      "year": "2026",
-      "client": "",
-      "role": "Art Direction, Graphic Design",
-      "tags": [
-        "Art Direction"
-      ],
-      "summary": "",
-      "body": "",
-      "credits": "",
-      "media": [
-        {
-          "type": "image",
-          "src": "media/52yppi/asset-2-2x-88jp.webp",
-          "w": 1081,
-          "h": 1462,
-          "alt": ""
-        },
-        {
-          "type": "video",
-          "src": "media/52yppi/fasulye-white-vid-p1rp.mp4",
-          "w": 2736,
-          "h": 2050,
-          "alt": "",
-          "poster": "media/52yppi/fasulye-white-vid-p1rp-poster.webp"
-        }
-      ]
-    },
-    {
-      "id": "l0u7js",
-      "type": "project",
-      "status": "published",
-      "slug": "osseous-branding-work-in-progress",
-      "title": "Osseous Branding",
-      "year": "2026",
-      "client": "",
-      "role": "Designer, Art Director",
-      "tags": [
-        "Art Direction",
-        "Branding"
-      ],
-      "summary": "",
-      "body": "# Can a student light design grow into a brand?\n\nOsseous began as a light design project during my studies at NABA Milano in 2020. It has resurfaced as a brand design case study.",
-      "credits": "",
-      "media": [
-        {
-          "type": "video",
-          "src": "media/l0u7js/osseous-reel-v13-hlf6.mp4",
-          "w": 1080,
-          "h": 1920,
-          "alt": "",
-          "poster": "media/l0u7js/osseous-reel-v13-hlf6-poster.webp",
-          "feed": true
-        },
-        {
-          "type": "video",
-          "src": "media/l0u7js/cqms6fmto-l57180c8v-g-vfe5.mp4",
-          "w": 540,
-          "h": 960,
-          "alt": "",
-          "poster": "media/l0u7js/cqms6fmto-l57180c8v-g-vfe5-poster.webp",
-          "feed": true
-        },
-        {
-          "type": "video",
-          "src": "media/l0u7js/osseous-reel-3d-v4-dho7.mp4",
-          "w": 1080,
-          "h": 1920,
-          "alt": "",
-          "poster": "media/l0u7js/osseous-reel-3d-v4-dho7-poster.webp",
-          "feed": true
-        },
-        {
-          "type": "video",
-          "src": "media/l0u7js/osegxn-tdvenqp2-diqvyq-mkg9.mp4",
-          "w": 540,
-          "h": 960,
-          "alt": "",
-          "poster": "media/l0u7js/osegxn-tdvenqp2-diqvyq-mkg9-poster.webp",
-          "feed": true
-        }
-      ],
-      "feedLayout": "gallery",
-      "section": "selected",
-      "idea": "I designed the visual language and brand world for Osseous, a fictional light design brand.",
-      "execution": "The animations for the short-form videos help build the playful world of Osseous."
     },
     {
       "id": "dq2oqb",
