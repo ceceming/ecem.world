@@ -243,7 +243,7 @@
         "Product",
         "Vibe Coding"
       ],
-      "summary": "I vibe-coded a playful desktop stickies app that gets me through the day with fun animations. ",
+      "summary": "Can vibe-coded apps be artistic?",
       "body": "# Can vibe-coded apps be artistic?\n\nThat was the question I started with. Vibe coding lets anyone ship an app in days, but most of what comes out looks the same: default buttons, safe colours, interfaces nobody would call designed. I wanted to see if an app built this way could still carry an art direction.",
       "credits": "",
       "media": [
@@ -253,7 +253,8 @@
           "w": 1920,
           "h": 1080,
           "alt": "",
-          "poster": "media/yr8k0v/sticky-bloom-line-to-living-16x9-web-zir1-poster.webp"
+          "poster": "media/yr8k0v/sticky-bloom-line-to-living-16x9-web-zir1-poster.webp",
+          "cover": true
         },
         {
           "type": "video",
@@ -321,7 +322,19 @@
           "w": 1714,
           "h": 2400,
           "alt": "",
-          "feed": true
+          "feed": false,
+          "index": false,
+          "cover": false
+        },
+        {
+          "type": "video",
+          "src": "media/mvoneg/rosalissa-farm-to-bottle-1080x1920-7edd.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/mvoneg/rosalissa-farm-to-bottle-1080x1920-7edd-poster.webp",
+          "feed": false,
+          "index": true
         },
         {
           "type": "image",
@@ -329,7 +342,7 @@
           "w": 1714,
           "h": 2400,
           "alt": "",
-          "feed": true
+          "feed": false
         },
         {
           "type": "image",
@@ -337,14 +350,16 @@
           "w": 1714,
           "h": 2400,
           "alt": "",
-          "feed": true
+          "feed": false,
+          "index": true
         },
         {
           "type": "image",
           "src": "media/mvoneg/rosalissa-rose-preview-yg4f.webp",
           "w": 1080,
           "h": 1620,
-          "alt": ""
+          "alt": "",
+          "feed": false
         },
         {
           "type": "video",
@@ -353,7 +368,7 @@
           "h": 1920,
           "alt": "",
           "poster": "media/mvoneg/rosalissa-matchcards-draft-v5-fwli-poster.webp",
-          "feed": true
+          "feed": false
         },
         {
           "type": "image",
@@ -416,7 +431,8 @@
           "h": 1080,
           "alt": "M2L motion system, Minds2Lead",
           "poster": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0-poster.webp",
-          "feed": true
+          "feed": true,
+          "cover": true
         }
       ]
     },
