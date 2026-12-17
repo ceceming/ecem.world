@@ -430,7 +430,7 @@
       </header>
       <div class="pp-media">${p.media.map((m, i) => frame(m, i < 2)).join('')}</div>
       <div class="sheet-text"><div>
-        ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ''}
+        ${p.summary && !String(p.body || '').trim().startsWith(`# ${p.summary.trim()}`) ? `<p class="lead">${esc(p.summary)}</p>` : ''}
         <div class="prose">${p.type === 'image' ? paras(p.body) : prose(p.body)}</div>
         ${caseBlock(rest)}
         ${isTool && p.process ? `<h2 class="sub">How it was made</h2><div class="prose">${prose(p.process)}</div>` : ''}
@@ -1099,8 +1099,10 @@
     const line = p.type === 'writing'
       ? [p.fromSubstack ? 'Substack' : 'Writing', p.date ? fmtDate(p.date) : ''].filter(Boolean).join(' · ')
       : [(p.tags || []).slice(0, 2).join(', '), p.year].filter(Boolean).join(' · ');
+    // Every tile takes the shape of what was uploaded, so nothing is cropped.
+    const r = first && first.w && first.h ? first.w / first.h : 1;
     const big = p.indexLarge && first && first.w && first.h;
-    return `<a class="g-item${big ? ' is-large' : ''}" ${linkFor(p)}${big ? ` style="--r:${(first.w / first.h).toFixed(4)}"` : ''}>
+    return `<a class="g-item${big ? ' is-large' : ''}" ${linkFor(p)} style="--r:${r.toFixed(4)}">
       <span class="g-thumb">${face}</span>
       <span class="g-title">${esc(p.title)}${badge(p)}</span>
       ${line ? `<span class="g-line">${esc(line)}</span>` : ''}
@@ -1109,10 +1111,13 @@
 
   // A single image or video from a project, given its own tile on the index.
   function artHtml(p, m) {
-    const face = m.type === 'video'
+    const face = m.type === 'video' && m.poster
+      ? `<img src="${esc(src(m.poster))}" alt="" loading="lazy" decoding="async">`
+      : m.type === 'video'
       ? `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`
       : `<img src="${esc(src(m.src))}" alt="" loading="lazy" decoding="async">`;
-    return `<a class="g-item g-art" ${linkFor(p)}>
+    const r = m.w && m.h ? m.w / m.h : 1;
+    return `<a class="g-item g-art" ${linkFor(p)} style="--r:${r.toFixed(4)}">
       <span class="g-thumb">${face}</span>
       <span class="g-title">${esc(m.alt || p.title)}</span>
       ${m.alt ? `<span class="g-line">${esc(p.title)}</span>` : ''}
@@ -1132,7 +1137,16 @@
       </section>`;
     }).join('');
     watchVideos(slot('gview'));
+    slot('gview').querySelectorAll('.g-grid').forEach((g) => gridFit.observe(g));
   }
+
+  // Masonry: each tile spans as many 4px rows as it is tall, plus the gap.
+  const gridFit = new ResizeObserver((entries) => entries.forEach(({ target: g }) => {
+    const gap = parseFloat(getComputedStyle(g).getPropertyValue('--rgap')) || 36;
+    g.querySelectorAll(':scope > .g-item').forEach((it) => {
+      it.style.gridRowEnd = `span ${Math.ceil((it.getBoundingClientRect().height + gap) / 4)}`;
+    });
+  }));
 
   function render() {
     renderPanel();
