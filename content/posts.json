@@ -473,7 +473,7 @@
           "w": 1200,
           "h": 896,
           "alt": "",
-          "index": true
+          "index": false
         },
         {
           "type": "video",
@@ -481,7 +481,8 @@
           "w": 2736,
           "h": 2050,
           "alt": "",
-          "poster": "media/52yppi/fasulye-white-vid-p1rp-poster.webp"
+          "poster": "media/52yppi/fasulye-white-vid-p1rp-poster.webp",
+          "index": true
         },
         {
           "type": "image",
