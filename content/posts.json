@@ -431,7 +431,8 @@
           "h": 1080,
           "alt": "M2L motion system, Minds2Lead",
           "poster": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0-poster.webp",
-          "feed": true
+          "feed": true,
+          "cover": true
         }
       ]
     },
