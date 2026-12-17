@@ -524,6 +524,39 @@
       "substack": "https://luckbug.substack.com/p/i-bought-a-keychain-from-torontos"
     },
     {
+      "id": "52yppi",
+      "type": "project",
+      "status": "published",
+      "slug": "fasulye-branding",
+      "title": "Fasulye Branding",
+      "year": "2026",
+      "client": "",
+      "role": "Art Direction, Graphic Design",
+      "tags": [
+        "Art Direction"
+      ],
+      "summary": "",
+      "body": "",
+      "credits": "",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/52yppi/asset-2-2x-88jp.webp",
+          "w": 1081,
+          "h": 1462,
+          "alt": ""
+        },
+        {
+          "type": "video",
+          "src": "media/52yppi/fasulye-white-vid-p1rp.mp4",
+          "w": 2736,
+          "h": 2050,
+          "alt": "",
+          "poster": "media/52yppi/fasulye-white-vid-p1rp-poster.webp"
+        }
+      ]
+    },
+    {
       "id": "l0u7js",
       "type": "project",
       "status": "published",
@@ -779,32 +812,6 @@
           "alt": "",
           "poster": "media/9gotii/mushroom-d2t5-poster.webp",
           "size": "m"
-        }
-      ]
-    },
-    {
-      "id": "52yppi",
-      "type": "project",
-      "status": "draft",
-      "slug": "fasulye-branding",
-      "title": "Fasulye Branding",
-      "year": "2026",
-      "client": "",
-      "role": "Art Direction, Graphic Design",
-      "tags": [
-        "Art Direction"
-      ],
-      "summary": "",
-      "body": "",
-      "credits": "",
-      "media": [
-        {
-          "type": "image",
-          "src": "media/52yppi/fasulye-black-h100.webp",
-          "w": 2400,
-          "h": 1799,
-          "alt": "",
-          "size": "s"
         }
       ]
     },
