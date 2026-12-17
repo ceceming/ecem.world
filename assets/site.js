@@ -1137,11 +1137,76 @@
       if (!list.length) return '';
       return `<section class="gsec" aria-labelledby="g-${key}">
         <h2 class="fsec-h" id="g-${key}">${esc(label)}</h2>
-        <div class="g-grid">${list.map((p) => thumbHtml(p, n++)).join('')}</div>
+        <div class="g-grid">${list.map((p) => thumbHtml(p, n++)
+          + (p.media || []).filter((m) => m.index && !m.cover && (m.type === 'image' || m.type === 'video')).map((m) => artHtml(p, m)).join('')).join('')}</div>
       </section>`;
     }).join('');
     watchVideos(slot('gview'));
+    slot('gview').querySelectorAll('.g-grid').forEach((g) => gridFit.observe(g));
   }
+
+  // Stacking, in order: each tile goes into the shortest column(s), so a
+  // short tile tucks in under the one above it and the order still reads
+  // top to bottom. The grid runs in 4px rows; a tile spans as many as it is
+  // tall. Twelve columns on a wide screen (a tile takes four, a large landscape
+  // eight, a large portrait six with small tiles beside it), four on a
+  // narrower one, two on a phone.
+  function packGrid(g) {
+    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length;
+    const gap = parseFloat(getComputedStyle(g).getPropertyValue('--rgap')) || 40;
+    const tops = new Array(cols).fill(0);
+    // A large portrait takes one half; the tiles after it stack in the other
+    // half, at half width, until they reach its height.
+    let beside = null;   // { start, until }
+    const place = (it, span, starts) => {
+      it.style.gridColumn = `1 / span ${span}`;
+      it.style.gridRow = 'auto';
+      const h = it.getBoundingClientRect().height + gap;
+      let best = starts[0], bestTop = Infinity;
+      starts.forEach((c) => {
+        const t = Math.max(...tops.slice(c, c + span));
+        if (t < bestTop - 1) { bestTop = t; best = c; }
+      });
+      const start = Math.round(bestTop / 4) + 1, rows = Math.ceil(h / 4);
+      it.style.gridColumn = `${best + 1} / span ${span}`;
+      it.style.gridRow = `${start} / span ${rows}`;
+      for (let c = best; c < best + span; c += 1) tops[c] = (start - 1 + rows) * 4;
+      return { best, bottom: (start - 1 + rows) * 4 };
+    };
+    g.querySelectorAll(':scope > .g-item').forEach((it) => {
+      const large = it.classList.contains('is-large');
+      const portrait = parseFloat(it.style.getPropertyValue('--r')) < 1;
+      if (cols < 12) {
+        const span = large ? cols : cols >= 4 ? 2 : 1;
+        place(it, span, [...Array(cols - span + 1).keys()].filter((c) => c % span === 0));
+        return;
+      }
+      // Beside a large portrait: two small columns, a quarter width each.
+      if (beside && !large) {
+        place(it, 3, [beside.start, beside.start + 3]);
+        if (Math.min(tops[beside.start], tops[beside.start + 3]) >= beside.until - 60) {
+          beside = null;
+          const level = Math.max(...tops); tops.fill(level);   // both halves end together
+        }
+        return;
+      }
+      if (large && portrait) {
+        const r = place(it, 6, [0, 6]);
+        beside = { start: r.best === 0 ? 6 : 0, until: r.bottom };
+        return;
+      }
+      if (large) { place(it, 8, [0, 4]); return; }
+      place(it, 4, [0, 4, 8]);
+    });
+    if (beside) { const level = Math.max(...tops); tops.fill(level); }
+  }
+  const packed = new WeakMap();
+  const gridFit = new ResizeObserver((entries) => entries.forEach(({ target: g, contentRect }) => {
+    if (packed.get(g) === contentRect.width) return;   // only when the width changes
+    packed.set(g, contentRect.width);
+    packGrid(g);
+  }));
+  if (document.fonts) document.fonts.ready.then(() => document.querySelectorAll('.g-grid').forEach(packGrid));
 
   function render() {
     renderPanel();
