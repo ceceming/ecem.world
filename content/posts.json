@@ -548,6 +548,14 @@
       "media": [
         {
           "type": "image",
+          "src": "media/52yppi/fasulye-napkin-embroidered-poat.webp",
+          "w": 1200,
+          "h": 896,
+          "alt": "",
+          "index": true
+        },
+        {
+          "type": "image",
           "src": "media/52yppi/asset-2-2x-88jp.webp",
           "w": 1081,
           "h": 1462,
