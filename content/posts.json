@@ -340,6 +340,13 @@
           "feed": true
         },
         {
+          "type": "image",
+          "src": "media/mvoneg/rosalissa-rose-preview-yg4f.webp",
+          "w": 1080,
+          "h": 1620,
+          "alt": ""
+        },
+        {
           "type": "video",
           "src": "media/mvoneg/rosalissa-matchcards-draft-v5-fwli.mp4",
           "w": 1080,
