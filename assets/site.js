@@ -1078,7 +1078,7 @@
   /* ── The index ────────────────────────────────────────────────────────
      The first view: the four parts, each a grid of thumbnails with a title
      and one line under it; a click opens the piece's own page. */
-  function thumbHtml(p, i, asRow = false) {
+  function thumbHtml(p, i) {
     let face = '';
     let first = null;
     if (p.type === 'writing') {
@@ -1106,24 +1106,6 @@
     // Every tile takes the shape of what was uploaded, so nothing is cropped.
     const r = first && first.w && first.h ? first.w / first.h : 1;
     const big = p.indexLarge && first && first.w && first.h;
-    if (asRow) {
-      // Selected Work: one project per row: the picture, and beside it what
-      // the project is, its idea, and the way in.
-      const extra = (p.media || []).filter((m) => m !== first && m.index && (m.type === 'image' || m.type === 'video'));
-      const still = (m) => src(m.type === 'video' ? m.poster || '' : m.src);
-      return `<a class="g-row" ${linkFor(p)} style="--r:${r.toFixed(4)}">
-        <span class="gr-media">
-          <span class="g-thumb">${face}</span>
-          ${extra.length ? `<span class="gr-strip">${extra.filter(still).map((m) => `<img src="${esc(still(m))}" alt="" loading="lazy" style="--r:${(m.w && m.h ? m.w / m.h : 1).toFixed(4)}">`).join('')}</span>` : ''}
-        </span>
-        <span class="gr-text">
-          <span class="g-title">${esc(p.title)}${badge(p)}</span>
-          ${idea ? `<span class="g-idea"><mark>${esc(idea)}</mark></span>` : ''}
-          ${line ? `<span class="g-line">${esc(line)}</span>` : ''}
-          <span class="gr-cta">View project <span aria-hidden="true">→</span></span>
-        </span>
-      </a>`;
-    }
     return `<a class="g-item${big ? ' is-large' : ''}" ${linkFor(p)} style="--r:${r.toFixed(4)}">
       <span class="g-thumb">${face}</span>
       <span class="g-title">${esc(p.title)}${badge(p)}</span>
@@ -1155,9 +1137,7 @@
       if (!list.length) return '';
       return `<section class="gsec" aria-labelledby="g-${key}">
         <h2 class="fsec-h" id="g-${key}">${esc(label)}</h2>
-        ${key === 'selected'
-          ? `<div class="g-rows">${list.map((p) => thumbHtml(p, n++, true)).join('')}</div>`
-          : `<div class="g-grid">${list.map((p) => thumbHtml(p, n++)).join('')}</div>`}
+        <div class="g-grid">${list.map((p) => thumbHtml(p, n++)).join('')}</div>
       </section>`;
     }).join('');
     watchVideos(slot('gview'));
