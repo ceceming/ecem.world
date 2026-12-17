@@ -1078,13 +1078,17 @@
   /* ── The index ────────────────────────────────────────────────────────
      The first view: the four parts, each a grid of thumbnails with a title
      and one line under it; a click opens the piece's own page. */
+  // The picture that stands for a project: the one marked as cover, else the
+  // first one in the feed.
+  const coverOf = (p) => (p.media || []).find((x) => x.cover) || (p.type === 'project' || p.type === 'tool' ? feedMedia(p) : p.media || [])[0];
+
   function thumbHtml(p, i) {
     let face = '';
     let first = null;
     if (p.type === 'writing') {
       face = p.image ? `<img src="${esc(coverSrc(p.image))}" alt="" loading="lazy">` : `<span class="g-paper">${esc(p.title)}</span>`;
     } else {
-      const m = (p.media || []).find((x) => x.cover) || (p.type === 'project' || p.type === 'tool' ? feedMedia(p) : p.media)[0];
+      const m = coverOf(p);
       first = m || null;
       if (m && m.type === 'video') {
         face = `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`;
@@ -1116,9 +1120,7 @@
 
   // A single image or video from a project, given its own tile on the index.
   function artHtml(p, m) {
-    const face = m.type === 'video' && m.poster
-      ? `<img src="${esc(src(m.poster))}" alt="" loading="lazy" decoding="async">`
-      : m.type === 'video'
+    const face = m.type === 'video'
       ? `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`
       : `<img src="${esc(src(m.src))}" alt="" loading="lazy" decoding="async">`;
     const r = m.w && m.h ? m.w / m.h : 1;
@@ -1138,7 +1140,7 @@
       return `<section class="gsec" aria-labelledby="g-${key}">
         <h2 class="fsec-h" id="g-${key}">${esc(label)}</h2>
         <div class="g-grid">${list.map((p) => thumbHtml(p, n++)
-          + (p.media || []).filter((m) => m.index && !m.cover && (m.type === 'image' || m.type === 'video')).map((m) => artHtml(p, m)).join('')).join('')}</div>
+          + (p.media || []).filter((m) => m.index && m !== coverOf(p) && (m.type === 'image' || m.type === 'video')).map((m) => artHtml(p, m)).join('')).join('')}</div>
       </section>`;
     }).join('');
     watchVideos(slot('gview'));
