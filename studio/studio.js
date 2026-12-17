@@ -733,7 +733,7 @@
           <label class="check"><input type="checkbox" name="showClient" ${p.showClient ? 'checked' : ''}> Show the client's name on the site</label>
           <label class="check"><input type="checkbox" name="indexLarge" ${p.indexLarge ? 'checked' : ''}> Large on the home page (twice the size, at its own shape)</label>
           <div class="row">${field('role', 'Role', p.role, '', 'e.g. Art direction, 3D')}${field('tags', 'Disciplines', (p.tags || []).join(', '), '', 'comma between')}</div>
-          ${field('summary', 'One line', p.summary, '', 'shown first when the project opens')}
+          ${field('summary', 'The idea, in one line', p.summary, '', 'shown under the picture on the home page, and first when the project opens')}
           ${area('body', 'Description', p.body, 7, 'a blank line starts a new paragraph')}
           <fieldset class="case-fields"><legend>Case study <span class="muted">— shown on the site in this order, after the description; empty ones are left out</span></legend>
             ${area('problem', 'Problem', p.problem, 2)}
