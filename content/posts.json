@@ -321,7 +321,19 @@
           "w": 1714,
           "h": 2400,
           "alt": "",
-          "feed": true
+          "feed": true,
+          "index": true,
+          "cover": true
+        },
+        {
+          "type": "video",
+          "src": "media/mvoneg/rosalissa-farm-to-bottle-1080x1920-7edd.mp4",
+          "w": 1080,
+          "h": 1920,
+          "alt": "",
+          "poster": "media/mvoneg/rosalissa-farm-to-bottle-1080x1920-7edd-poster.webp",
+          "feed": true,
+          "index": true
         },
         {
           "type": "image",
@@ -344,7 +356,8 @@
           "src": "media/mvoneg/rosalissa-rose-preview-yg4f.webp",
           "w": 1080,
           "h": 1620,
-          "alt": ""
+          "alt": "",
+          "feed": false
         },
         {
           "type": "video",
