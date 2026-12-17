@@ -1084,7 +1084,7 @@
     if (p.type === 'writing') {
       face = p.image ? `<img src="${esc(coverSrc(p.image))}" alt="" loading="lazy">` : `<span class="g-paper">${esc(p.title)}</span>`;
     } else {
-      const m = (p.type === 'project' || p.type === 'tool' ? feedMedia(p) : p.media)[0];
+      const m = (p.media || []).find((x) => x.cover) || (p.type === 'project' || p.type === 'tool' ? feedMedia(p) : p.media)[0];
       first = m || null;
       if (m && m.type === 'video') {
         face = `<video data-src="${esc(src(m.src))}" ${m.poster ? `poster="${esc(src(m.poster))}"` : ''} muted loop playsinline autoplay preload="none" disablepictureinpicture aria-hidden="true"></video>`;
