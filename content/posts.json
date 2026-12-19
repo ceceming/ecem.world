@@ -227,7 +227,8 @@
       "idea": "I 3D scanned the house and built a virtual archive around it.",
       "execution": "You can walk through the rooms, spin the objects and turn the pages of a catalogue of things I remember. The objects were modelled with Meshy from my own catalogue artwork and graphic design. I also designed a pop-up card version, to test how much of that physicality can live in the digital, and come back out of it.",
       "result": "Indestructible memory bits: a visual world you can step inside.",
-      "showClient": true
+      "showClient": true,
+      "autoplay": 0
     },
     {
       "id": "yr8k0v",
