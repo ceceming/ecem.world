@@ -187,7 +187,8 @@
   // Which list a piece belongs to: the Work page, the archive, or the tools.
   const listOf = (p) => (p.type === 'tool' ? 'tools' : p.section === 'archive' ? 'archive' : 'work');
   const inList = (name) => posts.filter((p) => listOf(p) === name);
-  const LISTS = { work: ['Work', '/'], tools: ['Tools', '/tools'], archive: ['Archive', '/archive'] };
+  // Tools have no page of their own: they fold open at the foot of Work.
+  const LISTS = { work: ['Work', '/'], tools: ['Work', '/'], archive: ['Archive', '/archive'] };
 
   /* ── The panel ────────────────────────────────────────────────────── */
 
@@ -200,7 +201,6 @@
     if (site.email) slot('email').href = `mailto:${site.email}`;
     if (site.instagram) slot('instagram').href = igUrl(site.instagram);
     // Menu items with nothing behind them stay out of the way.
-    document.querySelectorAll('[data-nav="tools"]').forEach((a) => { a.hidden = !inList('tools').length; });
     document.querySelectorAll('[data-nav="archive"]').forEach((a) => { a.hidden = !inList('archive').length; });
     document.querySelectorAll('[data-nav="writing"]').forEach((a) => { a.hidden = !writing.length; });
   }
@@ -260,11 +260,23 @@
       ${text ? `<div class="cta-text">${paras(text)}</div>` : ''}
       <p class="cta-actions">
         <a class="btn" href="mailto:${esc(email)}?subject=${subject}">${esc(button)} <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="/freelance/">What I offer</a>
+        <a class="btn ghost" href="#/offer">What I offer</a>
       </p>
       <p class="cta-mail">or write to <a href="mailto:${esc(email)}">${esc(email)}</a></p>
     </aside>`;
   }
+
+  // The tools, folded away under the Work page: a bar that opens on a tap.
+  let toolsOpen = false;
+  function toolsFold() {
+    const list = inList('tools');
+    if (!list.length) return '';
+    return `<details class="fold" id="tools"${toolsOpen ? ' open' : ''}>
+      <summary><span>Tools <sup>${list.length}</sup></span><span class="fold-note">Small tools I design and build for my own work</span><span class="fold-pm" aria-hidden="true"></span></summary>
+      <ol class="cards">${list.map(cardHtml).join('')}</ol>
+    </details>`;
+  }
+  document.addEventListener('toggle', (e) => { if (e.target.id === 'tools') toolsOpen = e.target.open; }, true);
 
   function listView(name) {
     const [label] = LISTS[name];
@@ -275,6 +287,7 @@
       ${name === 'work' ? '' : `<header class="view-head"><h1>${esc(label)}</h1>${intro}</header>`}
       <ol class="cards">${list.map(cardHtml).join('')}</ol>
       ${name === 'work' ? ctaHtml(null) : ''}
+      ${name === 'work' ? toolsFold() : ''}
     </section>`;
   }
 
@@ -413,6 +426,60 @@
   // The back link goes to its list, which comes back scrolled to where it was.
   function goBack(to) { location.hash = to; }
 
+  /* ── What I offer, and the CV ───────────────────────────────────────
+     Their own pages (/freelance/, /cv/) still work on their own; here they
+     open as pages in the main area, each in a frame sized to its full
+     height so the site scrolls as one. */
+
+  function offerView() {
+    return `<section class="sub-page">
+      <a class="back" href="#/"><span aria-hidden="true">←</span> Work</a>
+      <iframe class="page-frame" src="/freelance/?embed" title="What I offer" scrolling="no"></iframe>
+    </section>`;
+  }
+
+  function cvView() {
+    return `<section class="sub-page cv-page">
+      <p class="sub-bar">
+        <a class="back" href="#/"><span aria-hidden="true">←</span> Work</a>
+        <a class="btn ghost" href="/assets/ecem-ozturk-cv.pdf?v=20261207a" download="Ecem-Ozturk-CV-2026.pdf">Download the CV (PDF)</a>
+      </p>
+      <div class="paper"><iframe class="cv-frame" src="/assets/cv-source.html?embed&v=20261211a" title="Ecem Ozturk, Designer &amp; Art Director — curriculum vitae" scrolling="no"></iframe></div>
+    </section>`;
+  }
+
+  // A frame as tall as what is inside it (both pages are on this site).
+  function fitFrames() {
+    const offer = view.querySelector('.page-frame');
+    if (offer) {
+      const fit = () => { try { const d = offer.contentDocument; if (d && d.body) offer.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) { /* not reachable */ } };
+      offer.addEventListener('load', () => {
+        fit();
+        try { new ResizeObserver(fit).observe(offer.contentDocument.body); } catch (e) { setInterval(fit, 1000); }
+      });
+    }
+    // The CV's real pages are 816px wide (US Letter): scaled to the column,
+    // or reflowed at the column's width on a phone.
+    const cv = view.querySelector('.cv-frame');
+    if (cv) {
+      const paper = cv.parentElement;
+      const fit = () => {
+        let doc; try { doc = cv.contentDocument; } catch (e) { return; }
+        if (!doc || !doc.body || !paper.isConnected) return;
+        const narrow = paper.clientWidth < 700;
+        const W = narrow ? paper.clientWidth : 816;
+        cv.style.width = W + 'px';
+        const H = doc.documentElement.scrollHeight;
+        const k = narrow ? 1 : Math.min(1, paper.clientWidth / W);
+        cv.style.height = H + 'px';
+        cv.style.transform = `scale(${k})`;
+        paper.style.height = Math.ceil(H * k) + 'px';
+      };
+      cv.addEventListener('load', () => { fit(); setTimeout(fit, 300); setTimeout(fit, 1200); });
+      addEventListener('resize', fit);
+    }
+  }
+
   /* ── Full size ─────────────────────────────────────────────────────── */
 
   const lightbox = $('#lightbox');
@@ -480,12 +547,15 @@
   function route() {
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, '')).replace(/\/$/, '');
     if (shown && LISTS[shown] !== undefined) scrollAt[shown] = scrollY;
-    let html, nav, title = HOME_TITLE, key = h || 'work';
+    let html, nav, title = HOME_TITLE, key = h || 'work', anim = false;
     view.classList.remove('is-about');
 
     if (!h || h === 'work') { html = listView('work'); nav = 'work'; key = 'work'; }
-    else if (h === 'tools' || h === 'archive') { html = listView(h); nav = h; title = `${LISTS[h][0]} — Ecem Öztürk`; }
+    else if (h === 'tools') { toolsOpen = true; location.replace('#/'); return; }
+    else if (h === 'archive') { html = listView(h); nav = h; title = `${LISTS[h][0]} — Ecem Öztürk`; }
     else if (h === 'writing') { html = writingView(); nav = 'writing'; title = 'Writing — Ecem Öztürk'; }
+    else if (h === 'offer') { html = offerView(); nav = 'offer'; title = 'What I offer — Ecem Öztürk'; anim = true; }
+    else if (h === 'cv') { html = cvView(); nav = 'cv'; title = 'CV — Ecem Öztürk'; anim = true; }
     else if (h === 'about') { html = aboutView(); nav = 'about'; title = `About — ${site.name || 'Ecem Öztürk'}`; view.classList.add('is-about'); }
     else if (h.startsWith('w/')) {
       const w = writing.find((x) => x.slug === h.slice(2));
@@ -495,8 +565,13 @@
       if (p) { html = projectView(p); nav = listOf(p); title = `${p.title} — Ecem Öztürk`; }
     }
     if (!html) { html = listView('work'); nav = 'work'; key = 'work'; }
+    if (key === 'work' && listOf(posts.find((x) => x.slug === shown) || {}) === 'tools') toolsOpen = true;
 
     view.innerHTML = html;
+    // What I offer and the CV open like a page being unfolded into place.
+    view.classList.remove('opening');
+    if (anim) { void view.offsetWidth; view.classList.add('opening'); }
+    fitFrames();
     view.dataset.page = key.split('/')[0];
     setNav(nav);
     document.title = title;
