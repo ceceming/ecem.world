@@ -367,20 +367,17 @@
   const current = () => state.posts.find((p) => p.id === state.selected);
   const subFor = (p) => (p && p.substack ? (state.substack.items || []).find((s) => s.url === p.substack) : null);
   const titleOf = (p) => (p.substack ? (subFor(p) || {}).title || p.substack : p.title) || 'Untitled';
-  const TYPE_LABEL = { project: 'Project', image: 'Image', tool: 'Tool', writing: 'Writing' };
+  const TYPE_LABEL = { project: 'Project', tool: 'Tool' };
   const STATUS_LABEL = { published: 'Live', draft: 'Draft', archived: 'Archived' };
 
   function newPost(type) {
     const id = uid();
-    const base = { id, type, status: 'draft', slug: '', title: '', year: String(new Date().getFullYear()) };
-    const extra = {
-      project: { client: '', role: '', tags: [], summary: '', body: '', credits: '', media: [] },
-      image: { tags: [], body: '', size: 'small', media: [] },
-      tool: { tags: [], summary: '', body: '', process: '', live: '', repo: '', embed: '',
-        credits: 'Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code', media: [] },
-      writing: { date: new Date().toISOString().slice(0, 10), summary: '', body: '', url: '', media: [] },
-    }[type];
-    const p = { ...base, ...extra };
+    const p = {
+      id, type, status: 'draft', slug: '', title: '', year: String(new Date().getFullYear()),
+      client: '', showClient: true, role: '', tags: [], summary: '', body: '', problem: '', idea: '', process: '',
+      execution: '', result: '', copy: '', credits: '', live: '', media: [],
+      ...(type === 'tool' ? { repo: '', credits: 'Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code' } : { section: 'selected' }),
+    };
     p.slug = uniqueSlug(`untitled-${type}`, id);
     state.posts.unshift(p);
     state.selected = id;
@@ -599,7 +596,7 @@
     const before = new Map(JSON.parse(state.saved || '{"posts":[]}').posts.map((p) => [p.id, JSON.stringify(p)]));
 
     $('#list').innerHTML = vis.length ? vis.map((p) => {
-      const meta = [TYPE_LABEL[p.type], p.substack ? 'from Substack' : '', p.client, p.year].filter(Boolean).join(' · ');
+      const meta = [p.type === 'tool' ? 'Tool' : p.section === 'archive' ? 'Archive' : 'Work page', p.client, p.year].filter(Boolean).join(' · ');
       const edited = before.get(p.id) !== JSON.stringify(p);
       return `<li draggable="true" tabindex="0" data-id="${esc(p.id)}" class="${p.id === state.selected ? 'is-selected' : ''} s-${p.status}">
         <span class="grip" aria-hidden="true">⋮⋮</span>
@@ -617,42 +614,12 @@
   const area = (name, label, value, rows, hint = '') =>
     `<label>${label}${hint ? ` <span class="muted">— ${hint}</span>` : ''}<textarea name="${name}" rows="${rows}">${esc(value)}</textarea></label>`;
 
-  // How a post's images sit in the feed, and whether a gallery moves on its own.
-  const feedOptions = (p) => {
-    const layout = p.feedLayout || (p.type === 'image' ? 'gallery' : 'stack');
-    const sec = p.section || (p.type === 'project' ? 'selected' : 'lab');
-    return `<div class="row">
-      <label>Section <span class="muted">— where it sits on the site</span>
-        <select name="section">
-          <option value="selected" ${sec === 'selected' ? 'selected' : ''}>Selected work (the strongest, first)</option>
-          <option value="lab" ${sec === 'lab' ? 'selected' : ''}>Lab / Tools</option>
-          <option value="archive" ${sec === 'archive' ? 'selected' : ''}>Archive</option>
-        </select></label>
-    </div>
-    <div class="row">
-      <label>Images in the feed <span class="muted">— with more than one</span>
-        <select name="feedLayout">
-          <option value="stack" ${layout === 'stack' ? 'selected' : ''}>Stacked, one under another</option>
-          <option value="gallery" ${layout === 'gallery' ? 'selected' : ''}>Sliding gallery, side by side</option>
-          <option value="phone-gallery" ${layout === 'phone-gallery' ? 'selected' : ''}>Stacked on desktop, sliding gallery on phones</option>
-        </select></label>
-      <label>Gallery moves on its own <span class="muted">— seconds per image; empty: only by hand</span>
-        <input name="autoplay" type="number" min="1" max="30" step="0.5" class="short" placeholder="off" value="${esc(p.autoplay ?? '')}"></label>
-    </div>`;
-  };
-
   function statusSwitch(p) {
     return `<div class="segmented" role="radiogroup" aria-label="Status">${['draft', 'published', 'archived'].map((s) =>
       `<button type="button" role="radio" data-status-set="${s}" aria-checked="${p.status === s}">${STATUS_LABEL[s]}</button>`).join('')}</div>`;
   }
 
-  // Which pieces show in the feed before a project is opened. Mirrors
-  // feedMedia() in assets/site.js: explicit choices, else the first three.
-  function inFeed(p, i) {
-    if (!p.media.some((m) => typeof m.feed === 'boolean')) return i < 3;
-    const any = p.media.some((m) => m.feed);
-    return any ? !!p.media[i].feed : i === 0;
-  }
+  const coverOf = (p) => (p.media || []).find((m) => m.cover) || (p.media || [])[0];
 
   function mediaTile(m, i, n, p) {
     let inner;
@@ -662,8 +629,9 @@
     else inner = `<img src="${esc(mediaUrl(m.src))}" alt="">`;
     const tag = { image: '', gif: 'GIF', video: 'Video', embed: 'Link', html: 'HTML' }[m.type];
     const isNew = state.pending.has(m.src) ? '<i class="dot" title="Uploads when you publish"></i>' : '';
-    return `<li class="tile" draggable="true" data-i="${i}">
-      <div class="tile-media" style="aspect-ratio:${m.w || 16}/${m.h || 9}">${inner}</div>
+    const isCover = coverOf(p) === m;
+    return `<li class="tile${isCover ? ' is-cover' : ''}" draggable="true" data-i="${i}">
+      <div class="tile-media" style="aspect-ratio:${m.w || 16}/${m.h || 9}">${inner}${isCover ? '<span class="cover-flag">Cover</span>' : ''}</div>
       <div class="tile-bar">
         <span>${isNew}${tag ? `${tag} · ` : ''}${m.w && m.type !== 'embed' && m.type !== 'html' ? `${m.w}×${m.h}` : ''}</span>
         <span>
@@ -672,11 +640,7 @@
           <button type="button" data-m="remove" aria-label="Remove">×</button>
         </span>
       </div>
-      <div class="sizes" role="radiogroup" aria-label="Size">${[['s', 'S', 'Small'], ['m', 'M', 'Medium'], ['l', 'L', 'Large']].map(([v, t, name]) =>
-        `<button type="button" role="radio" data-m="size" data-size="${v}" title="${name}" aria-checked="${(m.size || 'l') === v}">${t}</button>`).join('')}</div>
-      ${p && p.type !== 'image' ? `<label class="infeed"><input type="checkbox" data-m="feed" ${inFeed(p, i) ? 'checked' : ''}> In the feed</label>` : ''}
-      ${p && p.type !== 'image' && (m.type === 'image' || m.type === 'video') ? `<label class="infeed"><input type="checkbox" data-m="index" ${m.index ? 'checked' : ''}> Own tile on the home page</label>` : ''}
-      ${p && p.type !== 'image' && (m.type === 'image' || m.type === 'video') ? `<label class="infeed"><input type="checkbox" data-m="cover" ${m.cover ? 'checked' : ''}> Cover on the home page</label>` : ''}
+      ${m.type === 'image' || m.type === 'gif' || m.type === 'video' || m.poster ? `<button type="button" class="make-cover" data-m="cover" ${isCover ? 'disabled' : ''}>${isCover ? 'This is the cover' : 'Use as cover'}</button>` : ''}
       ${m.type === 'html' ? `<label class="ratio">Shape <select data-m="ratio">${[['16:9', 'Landscape 16:9'], ['4:3', '4:3'], ['1:1', 'Square'], ['4:5', 'Portrait 4:5'], ['9:16', 'Tall 9:16']].map(([v, t]) =>
         `<option value="${v}" ${`${m.w}:${m.h}` === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
       <input class="alt" data-m="alt" value="${esc(m.alt)}" placeholder="Describe it (for screen readers)">
@@ -684,110 +648,100 @@
   }
 
   function mediaManager(p) {
-    const one = p.type === 'image';
     return `<div class="media-block">
-      <div class="block-head"><span>${one ? 'Images' : 'Images, GIFs and video'}</span>
-        <span class="muted">${one ? 'One image, or several: several show together as a sliding row, in this order (drag to reorder). With several, the note folds under the caption behind a “Note” bar.' : 'Drag to reorder. Tick “In the feed” for the pieces shown before the project is opened (until you choose, the first three); the rest appear when it is opened.'}</span></div>
       <ol class="tiles" id="tiles">${p.media.map((m, i) => mediaTile(m, i, p.media.length, p)).join('')}</ol>
       <div class="drop" id="drop">
-        <p>Drop files here, or <label class="linkish">choose files<input type="file" id="file" multiple
+        <p>Drop images or videos here, or <label class="linkish">choose files<input type="file" id="file" multiple
           accept="image/*,video/mp4,video/webm,video/quicktime,.heic,.html,.htm,text/html" hidden></label>.</p>
-        <p class="muted">Photos are resized to ${IMAGE_MAX}px and saved as WebP. Video: MP4 under 25 MB is best; for longer films, use a Vimeo or YouTube link. HTML: one self-contained file; choose its shape on the tile.</p>
-        ${one ? '' : '<button type="button" id="add-embed">Add video link</button>'}
+        <p class="muted">The cover goes on the card; the rest show on the project's page in this order (drag to reorder). Photos are resized to ${IMAGE_MAX}px. Video: MP4 under 25 MB.</p>
+        <button type="button" id="add-embed">Add a Vimeo or YouTube link</button>
       </div>
     </div>`;
   }
 
+  // The card as it will look on the Work page, updated as you type.
+  function cardPreview(p) {
+    const m = coverOf(p);
+    let face = '<span class="cp-blank">Add a cover in step 3</span>';
+    if (m && m.type === 'video') face = `<video src="${esc(mediaUrl(m.src))}" muted loop playsinline autoplay></video>`;
+    else if (m && (m.type === 'image' || m.type === 'gif')) face = `<img src="${esc(mediaUrl(m.src))}" alt="">`;
+    else if (m && m.poster) face = `<img src="${esc(mediaUrl(m.poster))}" alt="">`;
+    const rows = [['Client', p.showClient ? p.client : ''], ['Role', p.role], ['Year', p.year]].filter(([, v]) => String(v || '').trim());
+    return `<div class="cp-card">
+      <span class="cp-cover" style="aspect-ratio:${m && m.w ? `${m.w}/${m.h}` : '4/3'}">${face}</span>
+      <span class="cp-info">
+        <b>${esc(p.title || 'Untitled')}</b>
+        ${rows.map(([k, v]) => `<span class="cp-row"><i>${k}</i>${esc(v)}</span>`).join('')}
+        <u>${p.type === 'tool' ? 'See the tool' : 'See the project'} →</u>
+      </span>
+    </div>`;
+  }
+
+  // One step of the editor: a number, a title, a line saying what it is for.
+  const step = (n, title, note, inner, cls = '') => `<section class="step ${cls}">
+      <header><span class="step-n">${n}</span><div><h3>${title}</h3><p class="muted">${note}</p></div></header>
+      ${inner}
+    </section>`;
+
   function renderEditor() {
     const p = current();
     const ed = $('#editor');
-    if (!p) { ed.innerHTML = `<div class="empty-ed"><p>Select something on the left, or add a project.</p></div>`; return; }
+    if (!p) { ed.innerHTML = `<div class="empty-ed"><p>Select a project on the left, or add one.</p></div>`; return; }
+    const tool = p.type === 'tool';
+    const savedCopy = new Map(JSON.parse(state.saved).posts.map((q) => [q.id, JSON.stringify(q)])).get(p.id);
 
     const head = `<div class="ed-head">
-      <div><span class="muted">${TYPE_LABEL[p.type]}${p.substack ? ' · from Substack' : ''}</span>
-        ${statusSwitch(p)}</div>
+      <div><span class="muted">${TYPE_LABEL[p.type] || ''}</span>${statusSwitch(p)}</div>
       <div class="ed-actions">
-        ${p.status === 'published' && JSON.stringify(p) === (new Map(JSON.parse(state.saved).posts.map((q) => [q.id, JSON.stringify(q)])).get(p.id))
-          ? `<a href="../#/${p.type === 'writing' ? 'w/' : ''}${esc(p.slug)}" target="_blank" rel="noopener">View on site ↗</a>` : ''}
-        ${p.substack ? '' : '<button type="button" data-act="duplicate">Duplicate</button>'}
+        ${p.status === 'published' && JSON.stringify(p) === savedCopy ? `<a href="../#/${esc(p.slug)}" target="_blank" rel="noopener">View on site ↗</a>` : ''}
+        <button type="button" data-act="duplicate">Duplicate</button>
         <button type="button" data-act="delete" class="danger">Delete</button>
       </div>
     </div>`;
 
-    let body;
-    if (p.substack) {
-      const s = subFor(p);
-      body = `<div class="fields">
-        <p class="big">${esc(titleOf(p))}</p>
-        <p class="muted">${s ? esc(s.subtitle) : 'Waiting for the next Substack sync to bring this post in.'}</p>
-        <p><a href="${esc(p.substack)}" target="_blank" rel="noopener">${esc(p.substack)} ↗</a></p>
-        <p class="hint">Its title, text and picture come from Substack and stay in sync. Whether it opens here or on Substack is set on the Substack tab.</p>
-      </div>`;
-    } else {
-      const slugField = field('slug', 'Address', p.slug, 'spellcheck="false"', `ecem.world/#/${p.type === 'writing' ? 'w/' : ''}${esc(p.slug)}`);
-      const common = field('title', 'Title', p.title, 'autocomplete="off"');
-      if (p.type === 'project') {
-        body = `<div class="fields">
-          ${common}
-          <div class="row">${field('client', 'Client', p.client, '', 'shown on the site only if ticked below')}${field('year', 'Year', p.year, 'inputmode="numeric" class="short"')}</div>
-          <label class="check"><input type="checkbox" name="showClient" ${p.showClient ? 'checked' : ''}> Show the client's name on the site</label>
-          <label class="check"><input type="checkbox" name="indexLarge" ${p.indexLarge ? 'checked' : ''}> Large on the home page (twice the size, at its own shape)</label>
-          <div class="row">${field('role', 'Role', p.role, '', 'e.g. Art direction, 3D')}${field('tags', 'Disciplines', (p.tags || []).join(', '), '', 'comma between')}</div>
-          ${field('summary', 'The idea, in one line', p.summary, '', 'shown under the picture on the home page, and first when the project opens')}
-          ${area('body', 'Description', p.body, 7, 'a blank line starts a new paragraph')}
-          <fieldset class="case-fields"><legend>Case study <span class="muted">— shown on the site in this order, after the description; empty ones are left out</span></legend>
-            ${area('problem', 'Problem', p.problem, 2)}
-            ${area('idea', 'Idea', p.idea, 2)}
-            ${area('execution', 'Execution', p.execution, 3)}
-            ${area('result', 'Result', p.result, 2, 'what came of it: numbers, reactions, where it went')}
-            ${area('copy', 'Headlines & taglines', p.copy, 3, 'one per line: copy you wrote for this project')}
-          </fieldset>
-          <div class="row">${field('live', 'Try-it link', p.live, 'placeholder="https://… or virtual-nostalgia/"', 'optional — for a project people can open and use')}</div>
-          ${area('credits', 'Credits', p.credits, 3, 'one per line, e.g. Photography: Name')}
-          ${feedOptions(p)}
-          ${slugField}
-        </div>${mediaManager(p)}`;
-      } else if (p.type === 'tool') {
-        body = `<div class="fields">
-          ${common}
-          <div class="row">${field('tags', 'What it does', (p.tags || []).join(', '), '', 'e.g. 3D rendering, Lighting')}${field('year', 'Year', p.year, 'inputmode="numeric" class="short"')}</div>
-          ${field('summary', 'One line', p.summary, '', 'what it is, for someone skimming')}
-          <div class="row">${field('live', 'Try-it link', p.live, 'type="url" placeholder="https://…"', 'where the working tool lives')}${field('repo', 'Source link', p.repo, 'type="url" placeholder="https://github.com/…"', 'optional')}</div>
-          ${area('body', 'What it is', p.body, 6, 'a blank line starts a new paragraph')}
-          <fieldset class="case-fields"><legend>Case study <span class="muted">— shown on the site in this order, after the description; empty ones are left out</span></legend>
-            ${area('problem', 'Problem', p.problem, 2)}
-            ${area('idea', 'Idea', p.idea, 2)}
-            ${area('execution', 'Execution', p.execution, 3)}
-            ${area('result', 'Result', p.result, 2, 'what came of it: numbers, reactions, where it went')}
-            ${area('copy', 'Headlines & taglines', p.copy, 3, 'one per line: copy you wrote for this project')}
-          </fieldset>
-          ${area('process', 'How it was made', p.process, 6, 'the problem, what you directed, what the AI wrote, what you judged')}
-          ${area('credits', 'Credits', p.credits, 3, 'one per line, e.g. Built with: Claude Code')}
-          ${feedOptions(p)}
-          ${slugField}
-        </div>${mediaManager(p)}`;
-      } else if (p.type === 'image') {
-        body = `<div class="fields">
-          ${common}
-          <div class="row">${field('tags', 'Medium', (p.tags || []).join(', '), '', 'e.g. Rhino, Blender')}${field('year', 'Year', p.year, 'inputmode="numeric" class="short"')}</div>
-          <label>Space in the feed <span class="muted">— small sits beside another piece; large spans the width. The image's own S / M / L is set on it below.</span>
-            <select name="size"><option value="small" ${p.size !== 'large' ? 'selected' : ''}>Small</option><option value="large" ${p.size === 'large' ? 'selected' : ''}>Large</option></select></label>
-          ${area('body', 'Note', p.body, 3, 'optional')}
-          <label class="check"><input type="checkbox" name="noteBeside" ${p.noteBeside ? 'checked' : ''}> Show the note right next to the image <span class="muted">— off: it sits on the image itself, behind a small + in the corner</span></label>
-          ${feedOptions(p)}
-          ${slugField}
-        </div>${mediaManager(p)}`;
-      } else {
-        body = `<div class="fields">
-          ${common}
-          <div class="row">${field('date', 'Date', p.date, 'type="date"')}${field('url', 'Link', p.url, 'type="url" placeholder="https://…"', 'optional — if this lives elsewhere')}</div>
-          ${field('summary', 'Subtitle', p.summary)}
-          ${area('body', 'Text', p.body, 14, 'a blank line starts a new paragraph')}
-          ${slugField}
-        </div>`;
-      }
-    }
-    ed.innerHTML = head + body;
+    const card = step(1, 'The card', tool ? 'What shows in the list of tools.' : 'What shows on the Work page: the cover, the title, the client, your role and the year.', `
+      <div class="card-step">
+        <div class="fields">
+          ${field('title', 'Title', p.title, 'autocomplete="off"')}
+          ${tool ? '' : `<div class="row">${field('client', 'Client', p.client, 'placeholder="e.g. Minds2Lead, or Self-initiated"')}${field('year', 'Year', p.year, 'inputmode="numeric" class="short"')}</div>
+          <label class="check"><input type="checkbox" name="showClient" ${p.showClient ? 'checked' : ''}> Show the client's name <span class="muted">— untick for work under NDA</span></label>`}
+          ${tool ? field('year', 'Year', p.year, 'inputmode="numeric" class="short"') : ''}
+          ${field('role', 'Your role', p.role, 'placeholder="e.g. Concept, art direction and design"')}
+          ${tool ? '' : `<label>Where it shows <select name="section">
+            <option value="selected" ${p.section !== 'archive' ? 'selected' : ''}>The Work page (first page)</option>
+            <option value="archive" ${p.section === 'archive' ? 'selected' : ''}>The Archive (from the menu)</option></select></label>`}
+        </div>
+        <div class="card-preview"><p class="muted">Preview</p><div id="card-preview">${cardPreview(p)}</div></div>
+      </div>`);
+
+    const story = step(2, 'The case study', 'Shown on the project\'s page in this order. Short and specific reads best; empty boxes are left out.', `
+      <div class="fields">
+        ${field('summary', 'The idea, in one line', p.summary, 'placeholder="e.g. What if a land could send you a postcard?"', 'highlighted under the title')}
+        ${field('tags', tool ? 'What it does' : 'Disciplines', (p.tags || []).join(', '), 'placeholder="e.g. Campaign, Art Direction"', 'comma between')}
+        ${area('body', 'Overview', p.body, 3, 'the project in two or three sentences. A line starting with # becomes a big question')}
+        ${area('problem', 'Brief', p.problem, 3, 'what was asked, for whom, and why')}
+        ${area('idea', 'Idea', p.idea, 4, 'the insight, and the idea that answers it')}
+        ${area('process', 'Process', p.process, 4, 'research, sketches, tests, decisions along the way')}
+        ${area('execution', 'Execution', p.execution, 4, 'what was made: the system, the pieces, the craft')}
+        ${area('result', 'Result', p.result, 2, 'what came of it: numbers, reactions, where it went')}
+        ${area('copy', 'Headlines & taglines', p.copy, 3, 'one per line')}
+        ${area('credits', 'Credits', p.credits, 3, 'one per line, e.g. Photography: Name')}
+      </div>`);
+
+    const images = step(3, 'Images and video', 'Pick the cover for the card; the rest fill the project\'s page.', mediaManager(p));
+
+    const extras = step(4, 'Links', 'Optional.', `
+      <div class="fields">
+        <div class="row">${field('live', 'Try-it link', p.live, 'placeholder="https://… or virtual-nostalgia/"', 'for something people can open and use')}${tool ? field('repo', 'Source link', p.repo, 'type="url" placeholder="https://github.com/…"') : ''}</div>
+        ${field('slug', 'Address', p.slug, 'spellcheck="false"', `ecem.world/#/${esc(p.slug)}`)}
+      </div>`);
+
+    ed.innerHTML = head + card + story + images + extras;
+  }
+
+  function updateCardPreview() {
+    const p = current(); const el = $('#card-preview');
+    if (p && el) el.innerHTML = cardPreview(p);
   }
 
   /* ── Rendering: Substack and Site tabs ────────────────────────────── */
@@ -795,15 +749,12 @@
   function renderSubstack() {
     const sub = state.site.substack;
     const items = state.substack.items || [];
-    const inFeed = new Set(state.posts.filter((p) => p.substack).map((p) => p.substack));
     $('#sub-show').checked = sub.show !== false;
-    $('#sub-feed').checked = sub.feed !== false;
-    $('#sub-feed').disabled = sub.show === false;
     $('#sub-mode').value = sub.mode || 'link';
     $('#sync-info').textContent = state.substack.synced
       ? `${items.length} posts · last change picked up ${new Date(state.substack.synced).toLocaleString()}`
       : 'Not synced yet — the first hourly run will fill this in.';
-    $('#subs').innerHTML = `<thead><tr><th></th><th>Post</th><th>Date</th><th>On the site</th><th>Opens</th><th>Main feed</th></tr></thead><tbody>` +
+    $('#subs').innerHTML = `<thead><tr><th></th><th>Post</th><th>Date</th><th>On the site</th><th>Opens</th></tr></thead><tbody>` +
       items.map((s) => {
         const hidden = sub.hidden.includes(s.id);
         const rep = sub.mode === 'repost' || sub.reposted.includes(s.id);
@@ -813,7 +764,6 @@
           <td class="nowrap">${esc(fmtDate(s.date))}</td>
           <td><label class="check"><input type="checkbox" data-sub="show" ${hidden ? '' : 'checked'}> Shown</label></td>
           <td><label class="check"><input type="checkbox" data-sub="repost" ${rep ? 'checked' : ''} ${sub.mode === 'repost' ? 'disabled' : ''}> Full text here</label></td>
-          <td>${inFeed.has(s.url) ? '<span class="muted">In feed</span>' : '<button type="button" data-sub="add">Add to feed</button>'}</td>
         </tr>`;
       }).join('') + '</tbody>';
   }
@@ -821,6 +771,8 @@
   function renderSite() {
     const f = $('#site-form');
     ['name', 'bio', 'aboutHero', 'aboutHeroSize', 'about', 'aboutSize', 'currently', 'email', 'instagram', 'aboutTools', 'aboutCapabilities'].forEach((k) => { if (document.activeElement !== f[k]) f[k].value = state.site[k] ?? ''; });
+    const cta = state.site.cta || {};
+    ['title', 'text', 'button'].forEach((k) => { const el = f[`cta.${k}`]; if (el && document.activeElement !== el) el.value = cta[k] ?? ''; });
   }
 
   function renderAll() {
@@ -923,6 +875,7 @@
     }
     if (t.name === 'slug') p.slugTouched = true;
     changed();
+    if (['title', 'client', 'role', 'year'].includes(t.name)) updateCardPreview();
   });
 
   editor.addEventListener('change', (e) => {
@@ -933,34 +886,11 @@
       t.value = p.slug;
       changed({ editor: true });
     }
-    if (t.name === 'size') { p.size = t.value; changed(); }
-    if (t.name === 'noteBeside') { p.noteBeside = t.checked; changed(); }
-    if (t.name === 'feedLayout') { p.feedLayout = t.value; changed(); }
     if (t.name === 'section') { p.section = t.value; changed(); }
-    if (t.name === 'showClient') { p.showClient = t.checked; changed(); }
-    if (t.name === 'indexLarge') { p.indexLarge = t.checked; changed(); }
+    if (t.name === 'showClient') { p.showClient = t.checked; changed(); updateCardPreview(); }
     if (t.dataset.m === 'ratio') {
       const m = p.media[+t.closest('.tile').dataset.i];
       [m.w, m.h] = t.value.split(':').map(Number);
-      changed({ editor: true });
-    }
-    if (t.name === 'autoplay') { p.autoplay = t.value === '' ? '' : Number(t.value); changed(); }
-    if (t.dataset.m === 'cover') {
-      // Only one cover per project.
-      const i = +t.closest('.tile').dataset.i;
-      p.media.forEach((m, k) => { if (m.cover || k === i) m.cover = k === i && t.checked; });
-      changed({ editor: true });
-    }
-    if (t.dataset.m === 'index') {
-      p.media[+t.closest('.tile').dataset.i].index = t.checked;
-      changed({ editor: true });
-    }
-    if (t.dataset.m === 'feed') {
-      // Turn the default (first three) into explicit choices, then apply this one.
-      const i = +t.closest('.tile').dataset.i;
-      const now = p.media.map((m, k) => inFeed(p, k));   // read all before writing any
-      p.media.forEach((m, k) => { m.feed = now[k]; });
-      p.media[i].feed = t.checked;
       changed({ editor: true });
     }
     if (t.id === 'file') addFiles(t.files, p);
@@ -971,7 +901,7 @@
     const b = e.target.closest('button'); if (!b) return;
 
     if (b.dataset.statusSet) {
-      if (b.dataset.statusSet === 'published' && p.type !== 'writing' && !p.media.length) {
+      if (b.dataset.statusSet === 'published' && !p.media.length) {
         if (!confirm('This has no images yet. Put it live anyway?')) return;
       }
       p.status = b.dataset.statusSet;
@@ -988,9 +918,9 @@
       return changed({ editor: true });
     }
     const tile = b.closest('.tile');
-    if (tile && b.dataset.m === 'size') {
-      const m = p.media[+tile.dataset.i];
-      if (b.dataset.size === 'l') delete m.size; else m.size = b.dataset.size;   // large is the default
+    if (tile && b.dataset.m === 'cover') {
+      const i = +tile.dataset.i;
+      p.media.forEach((m, k) => { if (k === i) m.cover = true; else delete m.cover; });
       return changed({ editor: true });
     }
     if (tile && b.dataset.m) {
@@ -1048,7 +978,6 @@
   /* ── Events: Substack and Site ────────────────────────────────────── */
 
   $('#sub-show').addEventListener('change', (e) => { state.site.substack.show = e.target.checked; changed(); renderSubstack(); });
-  $('#sub-feed').addEventListener('change', (e) => { state.site.substack.feed = e.target.checked; changed(); });
   $('#sub-mode').addEventListener('change', (e) => { state.site.substack.mode = e.target.value; changed(); renderSubstack(); });
 
   $('#subs').addEventListener('change', (e) => {
@@ -1060,16 +989,6 @@
     if (e.target.dataset.sub === 'repost') toggle('reposted', e.target.checked);
     changed();
     renderSubstack();
-  });
-
-  $('#subs').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-sub="add"]'); if (!b) return;
-    const s = state.substack.items.find((x) => x.id === b.closest('tr').dataset.sid);
-    const id = uid();
-    state.posts.unshift({ id, type: 'writing', status: 'published', slug: uniqueSlug(slugify((s.url.match(/\/p\/([^/?#]+)/) || [, s.title])[1]), id), substack: s.url });
-    changed();
-    renderSubstack();
-    toast('Added to the top of the feed. Reorder it in the Library.');
   });
 
   $('#sync-now').addEventListener('click', async () => {
@@ -1086,7 +1005,8 @@
   $('#site-form').addEventListener('input', (e) => {
     const el = e.target;
     // Sizes are numbers; an empty box means "the usual size".
-    state.site[el.name] = el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value;
+    if (el.name.startsWith('cta.')) state.site.cta = { ...(state.site.cta || {}), [el.name.slice(4)]: el.value };
+    else state.site[el.name] = el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value;
     changed({ list: false });
   });
 

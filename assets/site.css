@@ -1,47 +1,40 @@
 /*
- * ecem.world — the portfolio.
+ * ecem.world — the portfolio. White, one typeface, the work first.
  *
- * The shape comes from the reference study (ecem-world-notes/REFERENCE-STUDY.md):
- *   - a pinned panel with the bio always visible (Emi, Nik, Amy)
- *   - (an index list here, later: collaborators and clients)
- *   - media at its own ratio, never cropped to one shape (Nik, Emi)
- *   - one typeface, two sizes, hierarchy from position, grey and hairlines
- *   - a project opens over the page, so closing it puts you back (Amy)
+ *   - a pinned panel: the bio and the menu, always in reach
+ *   - Work: the projects as a short stack of cards, cover beside the facts
+ *   - a project: its case study, then one clear next step
  *
  * Every colour and size is a token below. Change them here, not in rules.
  */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg: #000;
-  --fg: #fff;
-  --dim: rgba(255, 255, 255, 0.52);    /* captions, meta */
-  --faint: rgba(255, 255, 255, 0.3);   /* separators */
-  --rule: rgba(255, 255, 255, 0.16);   /* hairlines */
-  --tile: #111;                        /* where media is still loading */
+  --bg: #fff;
+  --fg: #111;
+  --dim: rgba(17, 17, 17, 0.56);      /* labels, meta */
+  --faint: rgba(17, 17, 17, 0.32);
+  --rule: rgba(17, 17, 17, 0.14);     /* hairlines */
+  --card: #fff;
+  --tile: #f2f1ee;                    /* where media is still loading */
+  --hl: #f2eee4;                      /* paper: the highlight behind "What I offer" */
 
   --font: "Jost", Helvetica, Arial, sans-serif;
-  --t-small: 12px;   /* everything but the bio */
-  --t-large: 15px;   /* the bio, and titles inside a project */
+  --t-small: 12px;
+  --t-body: 15px;
 
   --panel-w: 360px;
-  --gap: 12px;       /* between pieces of media */
-  --pad: 18px;       /* page margins */
-  /* The largest any image may show, in the feed or in an opened project.
-     Height: the Mediterranean postcard as it shows at 1440×900 (511px).
-     Width: twice Glyph light's width there (2 × 413px). */
-  --max-h: 512px;
-  --max-w: 826px;
+  --gap: 12px;
+  --pad: 18px;
+  --wide: 1080px;    /* the reading width of a project */
 
-  --mark: 92px;      /* the drifting "e" */
-  --big: min(42vmin, 205px);  /* the "e" on the coming-soon page, and at the start */
+  --mark: 92px;
+  --big: min(42vmin, 205px);
 }
 
 * { box-sizing: border-box; }
-
 html { background: var(--bg); }
-
 body {
   margin: 0;
   background: var(--bg);
@@ -50,890 +43,304 @@ body {
   letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
 }
-
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 img, video { display: block; max-width: 100%; }
-
-:focus-visible { outline: 1px solid var(--dim); outline-offset: 3px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
 
 /* ── The panel ───────────────────────────────────────────────────────── */
 
 .panel {
   position: fixed;
   inset: 0 auto 0 0;
+  z-index: 3;
   width: var(--panel-w);
   display: flex;
   flex-direction: column;
   padding: var(--pad);
   padding-bottom: max(var(--pad), env(safe-area-inset-bottom));
   border-right: 1px solid var(--rule);
+  background: var(--bg);
 }
 
 .mark { position: relative; display: block; width: var(--mark); aspect-ratio: 1 / 1; margin: -10px 0 4px -14px; }
-
-/* The "e" is always drawn at the coming-soon page's size (--big) and scaled
-   down into its corner (--k = mark ÷ big, set by the page's script). That
-   keeps it crisp, and lets the opening move grow it back without redrawing. */
-#stage {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--big);
-  aspect-ratio: 1 / 1;
-  transform-origin: 0 0;
-  transform: scale(var(--k, 0.41));
-}
+#stage { position: absolute; left: 0; top: 0; width: var(--big); aspect-ratio: 1 / 1; transform-origin: 0 0; transform: scale(var(--k, 0.41)); }
 #stage canvas { display: block; width: 100% !important; height: 100% !important; }
-/* After the opening (or straight away when there is none) the "e" is drawn
-   at the corner's own size instead: the same look, a fraction of the pixels
-   to render every frame, so scrolling stays smooth on phones. */
 html.small #stage { width: 100%; transform: none; }
 
-/* ── The opening ─────────────────────────────────────────────────────────
-   On the first visit of a session the page starts as the coming-soon page
-   did — the "e" large in the middle of black — then the "e" moves into its
-   corner and everything else fades in. html.intro is set in <head>, before
-   anything paints, so nothing flashes first. */
+/* The opening: on the first visit of a session the "e" starts large in the
+   middle, then moves into its corner as everything else fades in. */
 html.intro body { overflow: hidden; }
 html.intro #stage { position: fixed; left: calc(50vw - var(--big) / 2); top: calc(50vh - var(--big) / 2); transform: none; z-index: 5; }
-html.intro .panel > :not(.mark),
-html.intro .feed,
-html.arrive .panel > :not(.mark),
-html.arrive .feed { opacity: 0; }
-html.arrive .panel { border-right-color: transparent; }
-html.departing .panel > :not(.mark),
-html.departing .feed { opacity: 0; transition: opacity 380ms ease !important; }
-html.departing .panel { border-right-color: transparent; transition: border-color 380ms ease; }
+html.intro .panel > :not(.mark), html.intro .view { opacity: 0; }
 html.intro .panel { border-right-color: transparent; }
 .panel { transition: border-color 900ms ease 450ms; }
-.panel > :not(.mark), .feed { transition: opacity 900ms ease 450ms; }
+.panel > :not(.mark), .view { transition: opacity 900ms ease 450ms; }
 
-.name {
-  margin: 0 0 10px;
-  font-size: calc(var(--t-small) * 1.5);   /* 18px */
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.bio {
-  margin: 0;
-  font-size: 13px;   /* 2px under --t-large */
-  line-height: 1.38;
-  letter-spacing: 0;
-  text-wrap: pretty;
-}
+.name { margin: 0 0 10px; font-size: 18px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
+.bio { margin: 0; font-size: 13px; line-height: 1.38; letter-spacing: 0; text-wrap: pretty; }
 .bio p { margin: 0 0 0.7em; }
 .bio p:last-child { margin-bottom: 0; }
-
 .currently { margin: 12px 0 0; color: var(--dim); }
 
-/* As far below "What I offer" as that is below the bio, so it sits midway. */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin: 24px 0 0;
-  padding-bottom: 12px;
-}
+.offer-link { align-self: flex-start; display: inline-block; margin: 24px 0 0; padding: 3px 9px; background: var(--fg); color: var(--bg);
+  font-size: var(--t-small); letter-spacing: 0.1em; text-transform: uppercase; transition: opacity 200ms ease; }
+.offer-link:hover { opacity: 0.8; }
 
-.filters button { color: var(--dim); transition: color 150ms ease; }
-.filters button[aria-pressed="true"] { color: var(--fg); }
-/* Work · About · CV · Contact: plain labels, the page you are on in white. */
-/* A box shows on hover only; the padding keeps each an easy target. The first
-   one is pulled left so the words still line up with the text above. */
-.filters a { display: inline-block; padding: 6px 12px; border: 1px solid transparent; color: var(--dim); text-decoration: none; transition: color 150ms ease, border-color 150ms ease; }
+/* The menu: a box shows on hover; the page you are on is in full black. */
+.filters { display: flex; flex-wrap: wrap; gap: 0; margin: 24px 0 0 -8px; padding-bottom: 12px; }
+.filters a { display: inline-block; padding: 6px 8px; border: 1px solid transparent; color: var(--dim); transition: color 150ms ease, border-color 150ms ease; }
 .filters a[aria-current="page"] { color: var(--fg); }
-.filters a:hover, .filters a:focus-visible { color: var(--fg); border-color: var(--fg); }
-.filters a:focus-visible { outline: none; }
-.filters a:first-child { margin-left: -12px; }
-.filters sup { font-size: 0.75em; margin-left: 2px; color: var(--faint); }
+.filters a:hover, .filters a:focus-visible { color: var(--fg); border-color: var(--fg); outline: none; }
 
-/* Empty room between the filters and the footer menu, so the menu sits
-   at the bottom of the panel. (The index list that was here is gone for
-   now: that space is for collaborators and clients, once there are some.) */
-.spacer { flex: 1; }
-
-@media (hover: hover) {
-  .filters button:hover { color: var(--fg); }
-}
-
-/* Instagram, LinkedIn and the newsletter, right under the menu. */
-.menu {
-  margin: 0;
-  padding-top: 6px;
-  letter-spacing: 0.03em;
-  line-height: 2;
-}
-
-.menu a {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-  padding-bottom: 2px;
-  white-space: nowrap;
-  transition: border-color 250ms ease;
-}
-
+.menu { margin: 0; padding-top: 6px; letter-spacing: 0.03em; line-height: 2; }
+.menu a { border-bottom: 1px solid var(--faint); padding-bottom: 2px; white-space: nowrap; transition: border-color 250ms ease; }
 .menu a:hover, .menu a:focus-visible { border-bottom-color: var(--fg); }
 .menu .sep { padding: 0 0.4em; opacity: 0.4; }
+.spacer { flex: 1; }
 
-/* ── The feed ────────────────────────────────────────────────────────── */
+/* ── The page beside the panel ───────────────────────────────────────── */
 
-.feed {
-  margin-left: var(--panel-w);
-  padding: var(--pad);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-flow: row dense;
-  gap: 64px var(--gap);
-  align-items: start;
-}
+.view { margin-left: var(--panel-w); padding: 40px clamp(18px, 3vw, 48px) 120px; min-height: 100vh; }
 
-.item { grid-column: span 2; min-width: 0; }
-.item.is-small { grid-column: span 1; }
+.back { display: inline-flex; gap: 8px; align-items: center; margin: 0 0 28px; color: var(--dim); letter-spacing: 0.12em; font-size: var(--t-small); transition: color 150ms ease; }
+.back:hover { color: var(--fg); }
+.narrow-only { display: none; }
 
-/* Each piece of media is sized by height: every piece at the same S / M / L
-   is the same height (--sz × --max-h), whatever its shape, and its width
-   follows its own ratio, so nothing is cropped and a row lines up evenly.
-   Never wider than the column (a very wide piece then gets a little
-   shorter). Pieces that fit side by side share a line; the rest wrap. */
-.frames { display: flex; flex-wrap: wrap; gap: var(--gap); align-items: flex-start; }
+.view-head { max-width: var(--wide); margin: 8px 0 28px; }
+.view-head h1 { margin: 0 0 6px; font-size: 30px; font-weight: 400; line-height: 1.15; }
+.list-intro { margin: 0; color: var(--dim); font-size: var(--t-body); max-width: 40em; }
+.list-intro a { border-bottom: 1px solid var(--faint); }
 
-.frame {
+.badge { display: inline-block; margin-left: 8px; padding: 0 5px; border: 1px solid var(--faint); border-radius: 3px; font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); vertical-align: middle; }
+
+/* Buttons: one solid (the step to take), one outlined (the alternative). */
+.btn { display: inline-flex; gap: 8px; align-items: center; padding: 11px 18px; background: var(--fg); color: var(--bg); border: 1px solid var(--fg);
+  font-size: 14px; letter-spacing: 0.02em; transition: opacity 150ms ease, background 150ms ease, color 150ms ease; }
+.btn:hover { opacity: 0.82; }
+.btn.ghost { background: transparent; color: var(--fg); }
+.btn.ghost:hover { opacity: 1; background: var(--fg); color: var(--bg); }
+
+/* ── Cards ───────────────────────────────────────────────────────────────
+   Each project is a folder: a tab with its number, the cover on the left at
+   its own shape (never cropped), and beside it the title, client, role and
+   year. One under another, a short scrolling stack. */
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; max-width: var(--wide); }
+.card {
+  --h: clamp(230px, 27vw, 380px);
   position: relative;
-  flex: none;
-  width: min(100%, calc(var(--max-h) * var(--sz, 1) * var(--r)));
-  aspect-ratio: var(--r);
-  min-width: 0;
-  background: var(--tile);
-  overflow: hidden;
+  display: flex;
+  gap: clamp(18px, 2.4vw, 36px);
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  transition: border-color 200ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+.card-tab {
+  position: absolute; left: -1px; bottom: 100%;
+  padding: 3px 14px 2px;
+  border: 1px solid var(--rule); border-bottom: 0;
+  background: var(--card);
+  color: var(--dim); font-size: 11px; letter-spacing: 0.14em;
+}
+.card-cover { flex: none; height: var(--h); width: calc(var(--h) * var(--r)); max-width: 60%; display: flex; align-items: center; overflow: hidden; }
+.card-cover img, .card-cover video { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.cover-blank { display: block; width: 100%; height: 100%; }
+.card-info { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 4px 4px 2px 0; }
+.card-title { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; margin: 0 0 18px; }
+.card-facts { margin: 0; border-top: 1px solid var(--rule); }
+.card-facts div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.card-facts dt, .pp-facts dt { color: var(--dim); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding-top: 2px; }
+.card-facts dd { margin: 0; font-size: var(--t-body); line-height: 1.35; }
+.card-go { margin-top: auto; padding-top: 18px; font-size: 14px; align-self: flex-start; border-bottom: 1px solid var(--fg); padding-bottom: 2px; }
+@media (hover: hover) {
+  .card:hover { border-color: var(--fg); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07); transform: translateY(-2px); }
+  .card:hover .card-tab { border-color: var(--fg); color: var(--fg); }
 }
 
-.frame > img, .frame > video, .frame > iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: 0;
-}
+/* ── The call to action ──────────────────────────────────────────────── */
 
+.cta { max-width: var(--wide); margin: 64px 0 0; padding: clamp(24px, 4vw, 48px); background: var(--fg); color: var(--bg); }
+.cta-title { margin: 0 0 10px; font-size: clamp(26px, 3vw, 40px); font-weight: 400; line-height: 1.1; }
+.cta-text { max-width: 36em; font-size: var(--t-body); line-height: 1.5; opacity: 0.78; }
+.cta-text p { margin: 0 0 0.6em; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.cta .btn { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+.cta .btn.ghost { background: transparent; color: var(--bg); }
+.cta .btn.ghost:hover { background: var(--bg); color: var(--fg); }
+.cta-mail { margin: 16px 0 0; font-size: var(--t-small); opacity: 0.62; }
+.cta-mail a { border-bottom: 1px solid currentColor; }
 
+/* ── A project ───────────────────────────────────────────────────────── */
 
+.pp { max-width: var(--wide); }
+.pp-head { margin: 0 0 32px; }
+.pp-title { margin: 0 0 12px; font-size: clamp(30px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.005em; }
+.pp-idea { display: inline; margin: 0; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; background: var(--hl); padding: 2px 8px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 24px; margin: 26px 0 0; border-top: 1px solid var(--fg); }
+.pp-facts div { padding: 10px 0 0; }
+.pp-facts dd { margin: 4px 0 0; font-size: var(--t-body); line-height: 1.35; }
+.pp-try { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 0; }
+
+.frame { position: relative; aspect-ratio: var(--r); background: var(--tile); overflow: hidden; }
+.frame > img, .frame > video, .frame > iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
 .frame img { opacity: 0; transition: opacity 500ms ease; }
 .frame img.loaded { opacity: 1; }
+@media (hover: hover) { .pp .frame:has(img), .pp .frame:has(video) { cursor: zoom-in; } }
 
-/* One caption for everything: the title on the left; the year and, after
-   it, the discipline on the right ("2026 · Graphic Design"). Long lines wrap
-   on both sides rather than push each other out. */
-.caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-top: 10px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--rule);
-  color: var(--dim);
-  font-size: var(--t-large);   /* 15px, was 12px */
-  line-height: 1.35;
-}
+.pp-hero .frame { width: min(100%, calc(80vh * var(--r))); }
 
-.caption > :first-child { color: var(--fg); }
-.caption > :first-child { flex: 0 1 auto; max-width: 70%; }
-.caption .c-end { flex: 1 1 0; min-width: 0; text-align: right; }
+/* The story: a label on the left, the text on the right, on hairlines. */
+.pp-story { margin: 48px 0 0; }
+.pp-sec { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 8px 32px; padding: 18px 0 20px; border-top: 1px solid var(--rule); }
+.pp-sec h2 { margin: 3px 0 0; font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); }
+.pp-sec .prose, .pp-sec > div { max-width: 40em; font-size: var(--t-body); line-height: 1.6; }
+.prose p { margin: 0 0 0.9em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose a { border-bottom: 1px solid var(--faint); }
+.prose .q { margin: 0 0 14px; font-size: 24px; font-weight: 400; line-height: 1.25; }
+.prose h4 { margin: 18px 0 6px; font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); }
+.pp-copy p { margin: 0 0 10px; font-size: 22px; line-height: 1.3; }
+.credits { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.credits dt { color: var(--dim); }
+.credits dd { margin: 0; }
+.credits dd.wide { grid-column: 1 / -1; }
 
-.more { color: var(--faint); }
+/* The rest of the pictures: rows that fill the width, each picture at its
+   own shape, none taller than the screen. */
+.pp-gallery { display: flex; flex-wrap: wrap; gap: var(--gap); margin: 40px 0; }
+.pp-gallery .frame { flex: var(--r) 1 calc(var(--r) * 320px); max-width: min(100%, calc(var(--r) * 80vh)); }
+.pp-story + .pp-copy, .pp-gallery + .pp-sec { margin-top: 0; }
 
-/* Writing: text, not a picture of text. */
-/* Writing reads as a list: one full-width row each, the cover on the left
-   and everything else beside it. Without a cover the text takes the row. */
-.writing a.card {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  grid-template-areas: "cover meta" "cover title" "cover sub" "cover go";
-  grid-template-rows: auto auto auto 1fr;
-  column-gap: 28px;
-  padding: 12px 0 14px;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);   /* closes the post, like a caption's line */
-}
-.writing a.card.no-cover { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "title" "sub" "go"; }
-.writing .w-meta { grid-area: meta; color: var(--dim); display: flex; justify-content: space-between; }
-.writing h2 { grid-area: title; margin: 14px 0 10px; font-size: 26px; font-weight: 400; line-height: 1.2; letter-spacing: -0.005em; }
-.writing p { grid-area: sub; margin: 0; color: var(--dim); font-size: var(--t-large); line-height: 1.4; max-width: 40em; }
-.writing .w-cover { grid-area: cover; width: 100%; aspect-ratio: 320 / 192; background: var(--tile); }
-.writing .w-cover img { width: 100%; height: 100%; object-fit: cover; }
-.writing .go { grid-area: go; align-self: end; justify-self: start; margin-top: 16px; color: var(--fg); }
+.next { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin: 28px 0 0; padding: 18px 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--rule); }
+.next span { color: var(--dim); font-size: var(--t-small); letter-spacing: 0.14em; text-transform: uppercase; }
+.next strong { font-weight: 400; font-size: clamp(20px, 2vw, 26px); }
+.next:hover strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-@media (hover: hover) {
-  .item a { transition: opacity 200ms ease; }
-  .item a:hover .frame { opacity: 0.86; }
-  .writing a.card:hover h2 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-}
+/* ── Writing ─────────────────────────────────────────────────────────── */
 
-.item.flash { animation: flash 1200ms ease; }
-@keyframes flash { 0%, 40% { opacity: 0.35; } 100% { opacity: 1; } }
+.posts { list-style: none; margin: 0; padding: 0; max-width: var(--wide); border-top: 1px solid var(--rule); }
+.post { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.post-cover { aspect-ratio: 3 / 2; background: var(--tile); overflow: hidden; }
+.post-cover img { width: 100%; height: 100%; object-fit: cover; }
+.post-info { display: flex; flex-direction: column; gap: 6px; }
+.post-date { color: var(--dim); }
+.post-title { font-size: 22px; line-height: 1.2; }
+.post-sub { color: var(--dim); font-size: var(--t-body); line-height: 1.4; }
+.post .card-go { padding-top: 10px; }
+.post:hover .post-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-.empty { grid-column: 1 / -1; color: var(--dim); padding-top: 40vh; text-align: center; }
+.article { max-width: 680px; }
+.article h1 { margin: 6px 0 24px; font-size: 32px; font-weight: 400; line-height: 1.15; }
+.article .prose { font-size: 16px; line-height: 1.65; }
+.article .prose img { height: auto; margin: 1.5em 0; }
+.article .prose figure { margin: 0; }
+.article .prose figcaption { font-size: var(--t-small); color: var(--dim); }
+.article .prose blockquote { margin: 0 0 1em; padding-left: 1em; border-left: 1px solid var(--faint); }
+.article > p:last-child { margin-top: 32px; }
 
-/* Shown only in the studio's preview: drafts and archived pieces appear
-   there so they can be checked before going live. */
-.badge {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 5px;
-  border: 1px solid var(--faint);
-  border-radius: 3px;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
+/* ── About ───────────────────────────────────────────────────────────── */
 
-/* ── A project, opened ───────────────────────────────────────────────── */
-
-dialog { border: 0; padding: 0; color: var(--fg); background: transparent; max-width: none; max-height: none; }
-dialog::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-
-.sheet {
-  width: 100vw;
-  height: 100dvh;
-  margin: 0;
-  background: var(--bg);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.sheet::backdrop { background: var(--bg); }
-
-.sheet-bar {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-  padding: var(--pad);
-  background: linear-gradient(var(--bg) 60%, transparent);
-}
-
-.sheet-title { margin: 0; color: var(--dim); }
-.sheet-title b { font-weight: 400; color: var(--fg); }
-.sheet .close { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); letter-spacing: 0.12em; }
-.sheet .close:hover, .sheet .close:focus-visible { color: var(--fg); }
-.sheet .close .short { display: none; }
-.sheet-bar .sheet-title { text-align: right; }
-/* About: the whole page is a way back, so the cursor says so (same arrow as the CV page) */
-.sheet.is-about { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACl0lEQVR42u1XTUhUURg99747jiFOSFqtKhczFVQMYoQtxEUtXbkTjBbpQmbROgxyUWokZbQ0ERICXc3CRQjubKUbQQicRat5Q4SpjTD63r2nRXfsNc5oP86zwAN387jwnfPdc757H3CM/xziSAtLKQHACb04SSGEAIC70Wj0QpjdECQFSQkgNTw8/JHkRQCw36oKKaVEX19fBMCD8fHxLL8jFALSnncMwON0Ov2ZJD3P04VCoeoEpOM4AHCqoaHh5fz8/Fdb3ITRAccWPxuPx98sLi7mi8r5A1Uj4CilACDe0tIys7q6WiDJnZ0dQ7Konpubm5cBSOsN54D128WvdnR0zLquq0vabgIdOK+UQk1NDZRSFZeN7R6ocsUjkYj2PO96V1fX84mJiZuxWAxaayqlhG13cQ4gmUz2+L6ftQq5j6gIgLcA1u3MYLnhIaSUNMbc6u/vfzo6Opqsra2F1hqO4+zuJbmraGpqKru2trYNQJKV64+MjGRc170jhMiSFOXIiunpaUdK2TM0NPTBGEOSRuug3/4cbW1tswBO2zjvivnJuSsrKwLAycbGxnohBIwxrHR2h4WgBzg4OKillK96e3tzuVzuycDAQNx2QljmezA3N/cln897JPc9Atd1TwBQpXtEhQRo3/dvp1KpZ2NjY9esLyClFKUeaG1tfbi0tJS1YniA2D0mPCiGN7q7u99vbW2RpPF9v1wMz/1NDH+FxJXOzs53ruuawCyo+iAqJdHc3t4+k8lkvDBHcSmJM4lE4vXy8vJ2mJdR6aVU39TU9GJhYSF4KYX7IAEQraure5ROp9dJcmNjIzQCQRKOlPL+5OTkJ5KXwiQAACIQqXuJRKL5KJ7oQghRzHboz/J/4sfkGIeGb43VDs7S/yilAAAAAElFTkSuQmCC") 16 16, pointer; }
-.sheet.is-about a, .sheet.is-about .portrait { cursor: pointer; }
-.sheet:not(.is-about) .close .label { display: none; }
-.sheet:not(.is-about) .close .short { display: inline; }
-@media (hover: none) {
-  .sheet .close .label { display: none; }
-  .sheet .close .short { display: inline; }
-}
-
-.sheet-body { outline: none; max-width: 1180px; margin: 0 auto; padding: 0 var(--pad) 120px; }
-
-.sheet-media { display: grid; gap: var(--gap); }
-.sheet-media .frame { flex: none; width: 100%; max-width: calc(88vh * var(--r)); margin: 0 auto; }
-
-.sheet-text {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 40px;
-  margin: 56px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-}
-
-.sheet-text h2 { margin: 0 0 18px; font-size: var(--t-large); font-weight: 400; }
-.sheet-text .prose { font-size: var(--t-large); line-height: 1.5; max-width: 38em; }
-.sheet-text .prose p { margin: 0 0 1em; }
-.sheet-text .prose a { border-bottom: 1px solid var(--faint); }
-.sheet-text .prose img { height: auto; margin: 1.5em 0; }
-.sheet-text .prose figure { margin: 0; }
-.sheet-text .prose figcaption { font-size: var(--t-small); color: var(--dim); }
-.sheet-text .prose blockquote { margin: 0 0 1em; padding-left: 1em; border-left: 1px solid var(--faint); }
-.sheet-text dl { margin: 0; color: var(--dim); }
-.sheet-text dt { color: var(--faint); }
-.sheet-text dd { margin: 0 0 10px; color: var(--fg); }
-
-.sheet-next {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 80px;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-  color: var(--dim);
-}
-.sheet-next a:hover { color: var(--fg); }
-
-/* About: the portrait beside the text. The photo is black and white, and
-   turns to colour on hover — the colour version sits on top, fading in.
-   A screen without hover (phone, tablet) toggles it with a tap instead. */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 48px;
-  align-items: start;
-}
-.portrait { position: relative; margin: 0; background: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.view.is-about { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111'/%3E%3Cpath d='M22 16H10M14 11l-5 5 5 5' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 16 16, pointer; }
+.view.is-about a, .view.is-about .portrait { cursor: pointer; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; max-width: 1180px; }
+.portrait { position: relative; margin: 0; background: var(--tile); -webkit-tap-highlight-color: transparent; }
 .portrait img { width: 100%; height: auto; }
 .portrait .color { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity 700ms ease; }
 @media (hover: hover) { .portrait:hover .color { opacity: 1; } }
 .portrait.is-color .color { opacity: 1; }
-.about-text { position: sticky; top: 70px; }
+.about-text { position: sticky; top: 28px; }
 .about-text .lead { margin: 0 0 1.2em; font-size: var(--hero, 20px); line-height: 1.35; max-width: 30em; }
 .about-text .lead p { margin: 0 0 0.6em; }
-.about-text .lead p:last-child { margin-bottom: 0; }
-.about-text .prose { font-size: var(--body, var(--t-large)); line-height: 1.5; max-width: 34em; }
-.about-text .prose p { margin: 0 0 1em; }
+.about-text .prose { font-size: var(--body, var(--t-body)); line-height: 1.5; max-width: 34em; }
 .about-lists { margin: 32px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: 34em; }
-.about-lists .label { margin: 0 0 8px; color: var(--faint); }
-.about-lists ul { margin: 0; padding: 0; list-style: none; font-size: var(--t-large); line-height: 1.55; }
-.about-text dl { margin: 32px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 7em 1fr; gap: 6px 12px; }
-.about-text dt { color: var(--faint); }
-.about-text dd { margin: 0; }
-.about-text dd a { border-bottom: 1px solid var(--faint); }
-.about-text dd a:hover { border-bottom-color: var(--fg); }
-
-/* ── A project, opened in place ──────────────────────────────────────
-   The details sit under the caption at zero height and unfold to their
-   natural height (the 0fr → 1fr grid-row trick animates "auto" height).
-   Opening is slow and soft: the space eases open while what is inside
-   rises and fades in, piece after piece. Closing is quicker and plain. */
-
-.details {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 550ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-.item.is-open .details {
-  grid-template-rows: 1fr;
-  transition: grid-template-rows 1100ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.details-inner { min-height: 0; overflow: hidden; }
-.details-inner > :first-child { margin-top: 28px; }
-.details-inner > *,
-.details .more-frames > .frame {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 300ms ease, transform 300ms ease;
-}
-.item.is-open .details-inner > *,
-.item.is-open .details .more-frames > .frame {
-  opacity: 1;
-  transform: none;
-  transition: opacity 900ms ease, transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-/* One after another: each extra image, then the text, then Close. */
-.item.is-open .details .more-frames > .frame { transition-delay: calc(150ms + var(--i, 0) * 90ms); }
-.item.is-open .details-inner > .sheet-text { transition-delay: 300ms; }
-.item.is-open .details-inner > .fold { transition-delay: 450ms; }
-
-/* Opened, the bar above folds away; Close waits at the bottom. */
-.more-bar {
-  max-height: 60px; overflow: hidden;
-  transition: max-height 500ms ease, padding 500ms ease, opacity 250ms ease,
-              border-color 200ms ease, background 200ms ease;
-}
-.item.is-open .more-bar {
-  max-height: 0; padding-top: 0; padding-bottom: 0; border-bottom-width: 0;
-  opacity: 0; pointer-events: none;
-}
-.details .sheet-text { margin-top: 40px; }
-.details .lead { margin: 0 0 1.1em; font-size: 20px; line-height: 1.35; max-width: 34em; }
-.fold {
-  display: flex; justify-content: space-between; align-items: center;
-  width: 100%; margin: 36px 0 8px; padding: 6px 12px;
-  border: 1px solid var(--rule); border-radius: 0;
-  font-size: var(--t-large); font-style: italic; color: var(--fg); text-align: left;
-}
-
-/* A single image's note. Beside the image when chosen in the studio (the
-   piece then takes the full width, so the image keeps its size); otherwise
-   folded under the caption behind "Note +", using the same unfolding as
-   projects. */
-.item.has-note { grid-column: span 2; }
-
-/* A Works post with several images: all of them in one sliding row, across
-   the full width. Its note, if it has one, folds under the caption behind a
-   "Note" bar that stays in place (it reads "Close" while open). */
-.item.has-gallery { grid-column: span 2; }
-.item.has-gallery .carousel, .item > .carousel { margin-top: 0; }
-.item.image .more-bar { max-height: 60px; }
-.item.image.is-open .more-bar {
-  max-height: 60px; padding-top: 6px; padding-bottom: 6px; border-bottom-width: 1px;
-  opacity: 1; pointer-events: auto;
-}
-.item.image .details-inner > .note { margin: 14px 0 4px; font-size: var(--t-large); color: var(--fg); }
-.with-note { display: flex; gap: 28px; align-items: flex-start; }
-.with-note .frames { flex: 1 1 auto; }
-.with-note .note { flex: 0 0 min(300px, 34%); }
-.note { margin: 0; color: var(--dim); font-size: var(--t-small); line-height: 1.55; max-width: 34em; }
-.note p { margin: 0 0 0.9em; }
-.item.image .details-inner > .note { margin: 12px 0 4px; }
-
-/* The images held back from the feed, at the top of the opened project:
-   one row, all the same height, that slides sideways (arrows, a swipe or
-   a trackpad), settling on an image each time. */
-.carousel { position: relative; margin-top: 28px; }
-.more-frames {
-  --car-h: min(440px, 56vh);
-  flex-wrap: nowrap;
-  align-items: center;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-.more-frames::-webkit-scrollbar { display: none; }
-.more-frames > .frame {
-  /* S / M / L from the studio: half, three-quarter or full row height. */
-  width: min(calc(var(--car-h) * var(--sz, 1) * var(--r)), 88%);
-  scroll-snap-align: start;
-}
-.car-prev, .car-next {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  width: 44px; height: 44px; display: grid; place-items: center;
-  background: rgba(0, 0, 0, 0.62); border: 1px solid var(--rule);
-  color: var(--fg); font-size: 20px;
-  transition: opacity 250ms ease, background 200ms ease;
-}
-.car-prev { left: 10px; }
-.car-next { right: 10px; }
-.car-prev:hover, .car-next:hover { background: rgba(0, 0, 0, 0.85); }
-.carousel.at-start .car-prev, .carousel.at-end .car-next { opacity: 0; pointer-events: none; }
+.about-lists .label { margin: 0 0 8px; color: var(--dim); }
+.about-lists ul { margin: 0; padding: 0; list-style: none; font-size: var(--t-body); line-height: 1.55; }
+.about-links { margin: 32px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 7em 1fr; gap: 6px 12px; }
+.about-links dt { color: var(--dim); }
+.about-links dd { margin: 0; }
+.about-links dd a { border-bottom: 1px solid var(--faint); }
+.about-links dd a:hover { border-bottom-color: var(--fg); }
 
 /* ── Full size ───────────────────────────────────────────────────────── */
-@media (hover: hover) { .frame:has(img), .frame:has(video) { cursor: zoom-in; } }
-#lightbox {
-  width: 100vw;
-  height: 100dvh;
-  margin: 0;
-  padding: 24px;
-  display: none;
-  place-items: center;
-  background: transparent;
-  cursor: zoom-out;
-  overflow: hidden;
-}
+
+dialog { border: 0; padding: 0; color: var(--fg); background: transparent; max-width: none; max-height: none; }
+#lightbox { width: 100vw; height: 100dvh; margin: 0; padding: 24px; display: none; place-items: center; background: transparent; cursor: zoom-out; overflow: hidden; }
 #lightbox:focus { outline: none; }
 #lightbox[open] { display: grid; animation: lb-in 250ms ease; }
-#lightbox::backdrop { background: rgba(0, 0, 0, 0.82); animation: lb-in 250ms ease; }
-#lightbox img, #lightbox video {
-  display: block;
-  max-width: 100%;
-  max-height: calc(100dvh - 48px);
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  cursor: default;
-}
+#lightbox::backdrop { background: rgba(255, 255, 255, 0.96); animation: lb-in 250ms ease; }
+#lightbox img, #lightbox video { display: block; max-width: 100%; max-height: calc(100dvh - 48px); width: auto; height: auto; object-fit: contain; cursor: default; }
 .lb-stage { display: grid; place-items: center; width: 100%; height: 100%; }
-.lb-stage img, .lb-stage video { animation: lb-in 300ms ease; }
-#lightbox .lb-prev, #lightbox .lb-next {
-  position: fixed; top: 50%; transform: translateY(-50%);
-  width: 56px; height: 56px; display: grid; place-items: center;
-  color: var(--fg); font-size: 26px; cursor: pointer; opacity: 0.7;
-  transition: opacity 150ms ease;
-}
-@media (min-width: 861px) { #lightbox { padding: 24px 72px; } }
+#lightbox .lb-prev, #lightbox .lb-next { position: fixed; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; display: grid; place-items: center;
+  font-size: 26px; cursor: pointer; opacity: 0.6; transition: opacity 150ms ease; }
 #lightbox .lb-prev { left: 8px; }
 #lightbox .lb-next { right: 8px; }
 #lightbox .lb-prev:hover, #lightbox .lb-next:hover { opacity: 1; }
-.lb-count { position: fixed; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; color: var(--dim); font-size: var(--t-small); }
+.lb-count { position: fixed; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; color: var(--dim); }
+@media (min-width: 861px) { #lightbox { padding: 24px 72px; } }
 @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* ── Read more ───────────────────────────────────────────────────────
-   The only thing that opens a project (or a folded note): unmistakable on
-   a phone, a full-width slim box with square corners. */
-.more-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin-top: 0;
-  padding: 6px 12px;
-  border: 1px solid var(--rule);    /* a hairline box, square corners */
-  border-top: 0;                    /* hangs from the caption's line */
-  border-radius: 0;
-  font-size: var(--t-large);
-  font-style: italic;
-  color: var(--fg);
-  text-align: left;
-}
-.more-bar .arrow { font-style: normal; transition: transform 300ms ease; }
-.more-bar .when-open { display: none; }
-.item.is-open .more-bar .when-open { display: inline; }
-.item.is-open .more-bar .when-closed { display: none; }
-.item.is-open .more-bar .arrow { transform: rotate(180deg); }
-@media (hover: hover) {
-  .fold { transition: border-color 200ms ease, background 200ms ease; }
-  .more-bar:hover, .fold:hover { border-color: var(--dim); background: #0d0d0d; }
-}
-/* The caption no longer opens anything, so it loses its pointer. */
-.caption { cursor: default; }
+/* ── The newsletter popup ─────────────────────────────────────────────── */
 
-/* A single image's note, laid over the image on a see-through black. */
-.note-over {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  padding: 18px 18px 56px;
-  overflow-y: auto;
-  background: rgba(0, 0, 0, 0.72);
-  color: var(--fg);
-  font-size: var(--t-large);
-  line-height: 1.5;
-  cursor: default;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 300ms ease, visibility 0s 300ms;
-}
-.note-over p { margin: 0 0 0.9em; }
-.frame.note-open .note-over { opacity: 1; visibility: visible; transition: opacity 300ms ease; }
-.note-pm {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.6);
-  color: var(--fg);
-  font-size: 22px;
-  line-height: 36px;
-  text-align: center;
-  cursor: pointer;
-}
-.note-pm::before { content: "+"; }
-.frame.note-open .note-pm::before { content: "−"; }
-@media (hover: hover) { .note-pm:hover { background: rgba(0, 0, 0, 0.85); } }
-
-/* Tools: a way to try them, everywhere they appear. */
-/* Try it, on the title's line, a little way after the title. */
-.try-line { margin-left: 28px; display: inline-flex; gap: 20px; }
-.try-line a { color: var(--fg); border-bottom: 1px solid var(--faint); }
-.try-line a:hover { border-bottom-color: var(--fg); }
-.tool-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin: 0 0 24px; }
-.tool-summary { margin: 0; font-size: 20px; line-height: 1.35; max-width: 36em; }
-.sheet-text h2.sub { margin-top: 2.2em; }
-
-/* Reposted writing reads as a column of text, not a project. */
-.sheet.is-writing .sheet-text { grid-template-columns: minmax(0, 1fr); max-width: 680px; margin: 0 auto; border: 0; }
-
-/* ── The newsletter popup (as on the coming-soon page) ──────────────── */
-
+#newsletter::backdrop { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .panel-pop { position: relative; width: min(480px, calc(100vw - 48px)); outline: none; }
 .pop-head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 34px; margin-bottom: 12px; }
 .pop-head .eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-indent: 0.3em; opacity: 0.75; }
-.panel-pop iframe { display: block; width: 100%; height: var(--embed-height, 320px); border: 0; border-radius: 6px; background: #fff; }
-.panel-pop .close {
-  position: absolute; top: 50%; right: -4px; transform: translateY(-50%);
-  width: 34px; height: 34px; display: grid; place-items: center;
-  opacity: 0.6; font-size: 24px; line-height: 1; transition: opacity 200ms ease;
-}
+.panel-pop iframe { display: block; width: 100%; height: var(--embed-height, 320px); border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.panel-pop .close { position: absolute; top: 50%; right: -4px; transform: translateY(-50%); width: 34px; height: 34px; display: grid; place-items: center;
+  opacity: 0.6; font-size: 24px; line-height: 1; transition: opacity 200ms ease; }
 .panel-pop .close:hover { opacity: 1; }
 @media (max-width: 520px) { .panel-pop { --embed-height: 380px; } }
-@media (max-height: 520px) { .panel-pop { --embed-height: calc(100dvh - 110px); } }
 
-/* ── Narrow screens ──────────────────────────────────────────────────────
-   One column. The panel becomes the top of the page and the index is
-   dropped, as Nik's site does on a phone — the feed is the index there. */
+/* ── The typed line ──────────────────────────────────────────────────────
+   On desktop, three words in Ecem's dotted "articulate" lettering are typed
+   up the panel's right-hand line, held, then deleted (see site.js). */
+.typeline { display: none; }
+@media (min-width: 861px) {
+  .typeline { display: block; position: absolute; left: 100%; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
+  .tl-text { position: absolute; left: 0.5px; top: 0; transform-origin: 0 0; transform: rotate(-90deg) translateY(calc(-1 * var(--base, 0px))); }
+  .tl-svg { display: block; width: 100%; height: 100%; fill: var(--fg); overflow: visible; }
+  .tl-caret { position: absolute; width: 2px; background: var(--fg); animation: tl-blink 1s steps(1) infinite; }
+  .typeline.typing .tl-caret { animation: none; }
+}
+@keyframes tl-blink { 50% { opacity: 0; } }
+
+/* ── Narrow screens: the panel is the top of the page ────────────────── */
 
 @media (max-width: 860px) {
   :root { --pad: 14px; --mark: 79px; }
-
-  .panel { position: static; width: auto; border: 0; padding-bottom: 0; }
+  .panel { position: relative; width: auto; border: 0; padding-bottom: 0; }
   .spacer { display: none; }
-  .filters { margin-top: 24px; }
+  .view { margin: 0; padding: 20px var(--pad) 90px; min-height: 0; border-top: 1px solid var(--rule); margin-top: 18px; }
 
-  .feed { margin: 0; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-bottom: 90px; }
-  .item, .item.is-small, .item.writing, .item.has-note, .item.has-gallery { grid-column: auto; }
-  /* A phone keeps the list shape with a smaller cover. */
-  .writing a.card { grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; grid-template-areas: "meta meta" "cover title" "cover sub" "cover go"; }
-  .writing .w-meta { margin-bottom: 10px; }
-  .writing h2 { font-size: 19px; margin-top: 0; }
-  .writing p { font-size: var(--t-small); }
-  .with-note { flex-direction: column; gap: 12px; }
-  .with-note .note { flex: none; }
-  .with-note .frames { flex: none; width: 100%; }
-  /* On a phone every piece in the feed spans the column, edge to edge, one
-     under another, whatever its S / M / L or shape: an easy vertical scroll.
-     (The sliding rows keep their own sizes, so the next image peeks in.) */
-  .frames:not(.more-frames) > .frame { width: 100%; }
+  .cards { gap: 40px; }
+  .card { flex-direction: column; gap: 14px; padding: 10px; }
+  .card-cover { height: auto; width: 100%; max-width: none; aspect-ratio: var(--r); max-height: 70vh; }
+  .card-cover img, .card-cover video { object-fit: contain; }
+  .card-title { font-size: 22px; margin-bottom: 12px; }
+  .card-go { padding-top: 14px; }
 
-  /* Three across is too small to read on a phone: a project's frames
-     wrap, two to a row, each still at its own ratio. */
+  .pp-sec { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pp-gallery .frame { flex-basis: 100%; max-width: none; }
+  .pp-copy p { font-size: 19px; }
 
+  .post { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
+  .post-title { font-size: 18px; }
 
-  .sheet-text { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-text { position: static; }
-  .about-lists { gap: 0 14px; }
-  .about-lists ul { font-size: 13px; white-space: nowrap; }
-  .about-lists li { overflow: hidden; text-overflow: ellipsis; }
   .about-text .lead { font-size: calc(var(--hero, 20px) * 0.85); }
+  .wide-only { display: none; }
+  .narrow-only { display: inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Media isn't offered for download (see site.js): no dragging out, no
-   long-press "Save image" on phones, no selection highlight. */
+/* Media isn't offered for download: no dragging out, no long-press save. */
 img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-
-/* Desktop: justified rows. Pieces in a row share one height and together
-   fill the column; widths follow each piece's ratio, nothing is cropped.
-   S / M / L sets how tall a row aims to be; no piece grows taller than
-   --max-h at its size. */
-@media (min-width: 861px) {
-  .frames:not(.more-frames) { flex-wrap: wrap; }
-  .frames:not(.more-frames) > .frame { flex: var(--r) 1 calc(var(--r) * 300px * var(--sz, 1)); width: auto; max-width: min(100%, calc(var(--max-h) * var(--sz, 1) * var(--r))); }
-}
-
-/* Case-study texts: the question as a title, short section headings. */
-.prose .case-q { margin: 0 0 16px; font-size: 26px; font-weight: 400; line-height: 1.2; letter-spacing: -0.005em; }
-.prose .case-h { margin: 24px 0 6px; font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
-.prose .case-q + p { margin-top: 0; }
-@media (max-width: 860px) { .prose .case-q { font-size: 21px; } }
-
-/* The "multidisciplinary generalist" sticker: stuck under the menu, crossing
-   the panel's edge onto the feed, which scrolls beneath it. A die-cut white
-   edge (in the image), a slight tilt and a soft shadow make it a sticker. */
-.panel { z-index: 3; }
-.sticker {
-  display: block; width: 172px; height: auto; margin: 30px 0 0 auto;
-  margin-right: calc(-1 * var(--pad) - 62px);
-  transform: rotate(-7deg); transform-origin: 40% 50%;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
-  user-select: none; -webkit-user-drag: none; pointer-events: none;
-}
-/* Phones: the panel sits above the feed, so the sticker is stuck on its top
-   right corner, beside the name, a little smaller. */
-@media (max-width: 860px) {
-  .panel { position: relative; }
-  .sticker { position: absolute; top: 18px; right: 10px; width: 118px; margin: 0; transform: rotate(8deg); }
-}
-
-/* Phones: a project is one sideways swipe ending on a paper story card,
-   which opens the whole project as a page (see storyHtml / openProject). */
-@media (max-width: 860px) {
-  .pstrip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; align-items: flex-start; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
-  .pstrip::-webkit-scrollbar { display: none; }
-  .pstrip > .frame, .pstrip > .story { flex: none; width: 86%; max-width: none; scroll-snap-align: start; }
-  .pstrip > .frame:only-child { width: 100%; }
-  .pstrip.has-hint > .frame:first-child::after { content: "Swipe for the story \2192"; position: absolute; right: 10px; bottom: 10px; z-index: 3;
-    background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 11px; letter-spacing: 0.02em; padding: 5px 10px; border-radius: 12px; transition: opacity 300ms ease; }
-  .pstrip.swiped > .frame:first-child::after { opacity: 0; }
-  .story { position: relative; aspect-ratio: var(--r); min-height: 300px; display: flex; flex-direction: column; padding: 18px 16px 16px;
-    background: #f2eee4; color: #111; text-decoration: none; }
-  .story small { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #6b6b6b; }
-  .story strong { font-weight: 400; font-size: 23px; line-height: 1.15; margin: 10px 0 12px; }
-  .story .st-text { font-size: 14px; line-height: 1.45; color: #333; }
-  .story em { margin-top: auto; padding-top: 14px; font-style: normal; font-size: 14px; align-self: flex-start; border-bottom: 1px solid #111; }
-  /* Beside a wide first picture: the same height as the picture, text tighter. */
-  .story.compact { min-height: 0; padding: 12px 14px; }
-  .story.compact strong { font-size: 18px; margin: 6px 0 6px; }
-  .story.compact .st-text { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .story.compact em { padding-top: 6px; font-size: 13px; }
-  .pdots { display: flex; gap: 5px; justify-content: center; margin-top: 10px; }
-  .pdots span { width: 5px; height: 5px; border-radius: 50%; background: #555; transition: background 200ms ease; }
-  .pdots span.on { background: #fff; }
-  .pdots span.txt { width: 14px; border-radius: 3px; }
-  .phone-story .caption { margin-top: 8px; }
-  /* The project page */
-  .proj-page .frame { width: 100%; max-width: none; margin: 0 0 14px; }
-  .proj-page .pp-title { font-size: 22px; margin: 4px 0 4px; }
-  .proj-page .pp-meta { color: var(--dim); margin: 0 0 18px; font-size: var(--t-small); }
-  .proj-page .pp-more { margin-top: 24px; }
-}
-
-/* "What I offer", under the bio: the paper-white highlight used for titles. */
-.offer-link { align-self: flex-start; display: inline-block; margin: 24px 0 0; padding: 3px 9px; background: #f2eee4; color: #111;
-  font-size: var(--t-small); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 200ms ease; }
-.offer-link:hover { background: #fff; }
-
-/* The feed's four parts, each under a small heading on a hairline. */
-.fsec { scroll-margin-top: 18px; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 64px var(--gap); align-items: start; }
-.fsec-h { grid-column: 1 / -1; margin-bottom: -40px !important; }
-.fsec + .fsec { margin-top: 24px; }
-.fsec-h { margin: 0 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: 11px; font-weight: 400;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); }
-@media (max-width: 860px) { .fsec { scroll-margin-top: 10px; grid-template-columns: minmax(0, 1fr); gap: 48px; } .fsec-h { margin-bottom: -28px !important; } .fsec + .fsec { margin-top: 16px; } }
-
-/* The case template: label | text rows on hairlines, then the copy, large. */
-.case-grid { margin: 22px 0 0; border-top: 1px solid var(--rule); max-width: 38em; }
-.cg-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.cg-k { color: var(--dim); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding-top: 3px; }
-.cg-v p { margin: 0 0 0.5em; } .cg-v p:last-child { margin-bottom: 0; }
-.case-copy { margin: 26px 0 0; max-width: 38em; }
-.case-copy .cg-k { display: block; margin-bottom: 10px; }
-.cc-line { margin: 0 0 10px; font-size: 22px; line-height: 1.25; }
-@media (max-width: 860px) { .cg-row { grid-template-columns: minmax(0, 1fr); } .cc-line { font-size: 19px; } }
-
-/* ── The typed line ──────────────────────────────────────────────────────
-   On desktop, three words are typed letter by letter onto the panel's
-   right-hand line, held, then deleted, with a caret, as if someone were
-   typing. They are set in the dotted face of Ecem's "articulate" lettering,
-   drawn dot by dot by site.js. The words read upward and sit on the line,
-   as their baseline, all with the same dot size, starting from the same
-   point below "About". Hidden on phones. */
-.typeline { display: none; }
-@media (min-width: 861px) {
-  .typeline { display: block; position: absolute; left: 100%; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
-  .tl-text {
-    position: absolute;
-    left: 0.5px;
-    top: 0;
-    transform-origin: 0 0;
-    transform: rotate(-90deg) translateY(calc(-1 * var(--base, 0px)));
-  }
-  .tl-svg { display: block; width: 100%; height: 100%; fill: var(--fg); overflow: visible; }
-  .tl-caret {
-    position: absolute;
-    width: 2px;
-    background: var(--fg);
-    animation: tl-blink 1s steps(1) infinite;
-  }
-  .typeline.typing .tl-caret { animation: none; }
-}
-@keyframes tl-blink { 50% { opacity: 0; } }
-
-/* ── The carousel ────────────────────────────────────────────────────────
-   The other view of the work (site.js, "The carousel"): one row of torn-
-   edged cards beside the panel; the middle one's title under it. The switch sits top right. */
-.viewswitch {
-  position: fixed;
-  top: calc(var(--pad) - 4px);
-  right: var(--pad);
-  z-index: 6;
-  display: flex;
-  gap: 6px;
-  align-items: baseline;
-  font-size: var(--t-small);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
-  background: var(--bg);
-  padding: 4px 0 4px 8px;
-}
-.viewswitch button { color: var(--dim); transition: color 150ms ease; }
-.viewswitch button:hover, .viewswitch button[aria-pressed="true"] { color: var(--fg); }
-html.intro .viewswitch, html.arrive .viewswitch { opacity: 0; }
-.viewswitch { transition: opacity 900ms ease 450ms; }
-
-.cv {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: var(--panel-w);
-  right: 0;
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
-}
-.cv[hidden], .feed[hidden] { display: none; }
-.cv { background: var(--bg); }
-.cv-track { position: absolute; left: 0; right: 0; top: 16vh; height: 56vh; cursor: grab; }
-.cv.grabbing .cv-track { cursor: grabbing; }
-.cv-card {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: block;
-  background: #111;
-  will-change: transform;
-  -webkit-user-drag: none;
-}
-.cv-card img, .cv-card video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-.cv-paper { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 18px; background: #f2eee4; color: #111; }
-.cv-paper small { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #6b6b6b; }
-.cv-paper strong { font-weight: 400; font-size: 22px; line-height: 1.15; }
-.cv-label {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  font-size: var(--t-large);
-  line-height: 1.2;
-  text-align: center;
-  color: #f2eee4;
-  pointer-events: none;
-  white-space: nowrap;
-}
-.cv-label i { font-style: normal; color: var(--dim); font-size: var(--t-small); letter-spacing: 0.04em; margin-left: 6px; }
-.cv-hint { position: absolute; right: var(--pad); bottom: var(--pad); margin: 0; font-size: var(--t-small); color: var(--faint); }
-.cv-card:focus-visible { outline: none; }
-
-/* A piece opened from the carousel, on a wide screen: the same page as on
-   phones, the pictures as large as the screen allows. */
-@media (min-width: 861px) {
-  .proj-page .frame { width: min(100%, calc(82vh * var(--r))); max-width: none; margin: 0 auto var(--gap); }
-  .proj-page .sheet-text { margin-top: 32px; }
-  .proj-page .pp-title { font-size: var(--t-large); font-weight: 400; margin: 0 0 6px; }
-  .proj-page .pp-meta { color: var(--dim); margin: 0 0 18px; font-size: var(--t-small); }
-  .proj-page .pp-more { margin-top: 40px; }
-}
-
-@media (max-width: 860px) {
-  .cv { position: relative; left: auto; right: auto; top: auto; bottom: auto; height: 82dvh; }
-  .cv-track { top: 6%; height: 64%; }
-  .cv-label { font-size: 17px; }
-  .cv-hint { display: none; }
-  .viewswitch { position: absolute; top: 12px; right: 12px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 20px; }
-}
-
-/* ── The index ───────────────────────────────────────────────────────────
-   The first view: each part a grid of square thumbnails, all one shape so
-   the titles line up, a title and one quiet line under each. */
-.gview { margin-left: var(--panel-w); padding: var(--pad); padding-top: 64px; }
-.gview[hidden] { display: none; }
-.gsec + .gsec { margin-top: 56px; }
-.gsec .fsec-h { margin-bottom: 18px !important; }
-/* The mosaic: the script sizes and places every tile from its neighbours'
-   shapes (see packGrid); pictures keep their uploaded shape, nothing cropped. */
-.g-grid { position: relative; }
-.g-grid > .g-item { position: absolute; top: 0; left: 0; }
-.g-item { display: flex; flex-direction: column; gap: 4px; color: var(--fg); text-decoration: none; min-width: 0; }
-.g-grid .g-thumb { width: 100%; }
-.g-thumb { display: block; aspect-ratio: var(--r, 1); overflow: hidden; background: #111; margin-bottom: 6px; }
-.g-thumb img, .g-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms ease; }
-.g-paper { height: 100%; display: flex; align-items: flex-end; padding: 14px; background: #f2eee4; color: #111; font-size: 17px; line-height: 1.2; }
-.g-title { font-size: var(--t-large); line-height: 1.3; }
-/* The idea, highlighted like [ What I offer ]: what an art director reads first. */
-.g-idea { margin: 2px 0 2px; font-size: var(--t-small); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.g-idea mark { background: #f2eee4; color: #111; padding: 1px 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.g-line { color: var(--dim); font-size: var(--t-small); }
-@media (hover: hover) { .g-item:hover .g-thumb img, .g-item:hover .g-thumb video { transform: scale(1.03); } }
-
-/* A piece's own page: title, then role, client and brief, then the pictures. */
-.pp-head { max-width: 46em; margin: 8px 0 32px; }
-.pp-head .pp-title { font-size: 26px; font-weight: 400; line-height: 1.2; margin: 0 0 6px; }
-.pp-head .pp-meta { color: var(--dim); margin: 0 0 22px; font-size: var(--t-small); }
-.pp-facts { margin: 0 0 14px; }
-.pp-head .try-line { margin-left: 0; padding-left: 0; }
-/* Images pack into rows that fill the width: each row shares one height and
-   every image keeps its own shape, so portraits sit side by side and a wide
-   piece gets its row. Nothing is taller than the screen. */
-.pp-media { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
-.proj-page .pp-media .frame { flex: var(--r) 1 calc(var(--r) * 460px); width: auto; max-width: min(100%, calc(var(--r) * 78vh)); margin: 0; }
-.proj-page .sheet-text { margin-top: 40px; }
-
-@media (max-width: 860px) {
-  .gview { margin: 0; padding-top: 8px; padding-bottom: 60px; }
-  .g-title { font-size: 14px; }
-  .pp-head .pp-title { font-size: 22px; }
-  .proj-page .pp-media .frame { max-width: none; }
-}

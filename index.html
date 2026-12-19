@@ -18,7 +18,7 @@
 <title>Ecem Öztürk — designer and art director, Toronto</title>
 <meta name="description" content="Ecem Öztürk is a designer and art director in Toronto, working across brand, packaging, digital and 3D.">
 <link rel="canonical" href="https://ecem.world/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/assets/icon-192.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
@@ -28,7 +28,7 @@
 <meta property="og:description" content="Designer and art director in Toronto, working across brand, packaging, digital and 3D.">
 <meta property="og:url" content="https://ecem.world/">
 
-<link rel="stylesheet" href="/assets/site.css?v=20261217m">
+<link rel="stylesheet" href="/assets/site.css?v=20261219a">
 
 <!-- The opening (see "The opening" in site.css): once per browser tab, and
      not when arriving on a project's link or in the studio's preview. If the
@@ -63,13 +63,16 @@
   <p class="currently" data-slot="currently" hidden></p>
   <a class="offer-link" href="/freelance/">[ What I offer ]</a>
 
-  <!-- The menu: plain labels, every page one click away; the links that
-       used to sit at the foot of the panel sit right under it. -->
+  <!-- The menu: every page one click away. Tools, Writing and the Archive
+       are reached only from here; the first page is the work. -->
   <nav class="filters" aria-label="Menu">
-    <a href="#" data-work aria-current="page">Work</a>
-    <a class="about-link" href="#/about">About</a>
+    <a href="#/" data-nav="work" aria-current="page">Work</a>
+    <a href="#/tools" data-nav="tools">Tools</a>
+    <a href="#/writing" data-nav="writing">Writing</a>
+    <a href="#/archive" data-nav="archive">Archive</a>
+    <a class="about-link" href="#/about" data-nav="about">About</a>
     <a href="/cv/">CV</a>
-    <a href="mailto:hello@ecem.world" data-slot="email" data-label="Contact">Contact</a>
+    <a href="mailto:hello@ecem.world" data-slot="email">Contact</a>
   </nav>
   <p class="menu">
     <a href="https://www.instagram.com/ecem.zip/" target="_blank" rel="noopener" data-slot="instagram">instagram</a><span class="sep" aria-hidden="true">·</span><a
@@ -80,34 +83,9 @@
   <div class="spacer"></div>
 </aside>
 
-<main class="feed" data-slot="feed" aria-live="polite"></main>
-
-<!-- The first view: every piece as a thumbnail and a title, one click from
-     its page (see "The index" in site.css and site.js). -->
-<main class="gview" data-slot="gview" hidden></main>
-
-<!-- The carousel (see "The carousel" in site.css and site.js), switched off
-     for now: CAROUSEL in site.js turns it back on, with a switch button. -->
-<section class="cv" data-slot="cview" aria-label="Work, as a carousel" hidden>
-  <div class="cv-track"></div>
-  <p class="cv-label"></p>
-  <p class="cv-hint">Drag, scroll or use ← →</p>
-</section>
-<div class="viewswitch" role="group" aria-label="View">
-  <button type="button" data-view="grid">Index</button><span aria-hidden="true">/</span><button type="button" data-view="feed">Feed</button>
-</div>
-
-<!-- Writing and About open over the page. Projects and tools do not: they
-     unfold in place in the feed (see "A project, opened in place"). -->
-<dialog class="sheet" id="sheet" aria-label="Project">
-  <div class="sheet-bar">
-    <button type="button" class="close" data-close aria-label="Back">
-      <svg class="arrow" width="12" height="11" viewBox="0 0 12 11" fill="none" aria-hidden="true"><path d="M11 5.5H1M5 1L1 5.5 5 10" stroke="currentColor" stroke-width="1.3"/></svg><span class="label">[&nbsp;click anywhere to go back&nbsp;]</span><span class="short">back</span>
-    </button>
-    <p class="sheet-title" data-slot="sheet-title"></p>
-  </div>
-  <div class="sheet-body" data-slot="sheet-body" tabindex="-1" autofocus></div>
-</dialog>
+<!-- Filled by assets/site.js from content/*.json: the work, a project,
+     the tools, the writing, the archive or About, by the address. -->
+<main class="view" data-slot="view" aria-live="polite"></main>
 
 <!-- An image, full size over a dimmed page. A click or tap anywhere but
      the image itself (or Escape) puts the page back. -->
@@ -168,6 +146,6 @@
   root.classList.add('small');
 </script>
 
-<script src="/assets/site.js?v=20261217m"></script>
+<script src="/assets/site.js?v=20261219a"></script>
 </body>
 </html>

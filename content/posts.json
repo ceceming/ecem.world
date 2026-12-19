@@ -5,7 +5,6 @@
       "type": "project",
       "status": "published",
       "slug": "scanner-series",
-      "indexLarge": true,
       "title": "Scanner Series",
       "year": "2026",
       "client": "",
@@ -20,96 +19,84 @@
           "src": "media/m90yvj/img-20261209-0030-1-l3uq.webp",
           "w": 2336,
           "h": 1702,
-          "alt": "",
-          "feed": true
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0027-1-1xb7.webp",
           "w": 2336,
           "h": 1702,
-          "alt": "",
-          "feed": true
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261208-0002-ry5v.webp",
           "w": 1317,
           "h": 2400,
-          "alt": "",
-          "feed": true
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261208-0003-1-n48j.webp",
           "w": 1702,
           "h": 2336,
-          "alt": "",
-          "feed": true
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0001-1-m77t.webp",
           "w": 1547,
           "h": 2336,
-          "alt": "",
-          "feed": true
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0028-1-qjbb.webp",
           "w": 2336,
           "h": 1702,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0029-1-guwh.webp",
           "w": 2336,
           "h": 1702,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0017-1-f0qe.webp",
           "w": 1702,
           "h": 2336,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0013-1-hy33.webp",
           "w": 1702,
           "h": 2336,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0011-1-xjbc.webp",
           "w": 1702,
           "h": 2336,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0003-1-b5cy.webp",
           "w": 1702,
           "h": 2336,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/m90yvj/img-20261209-0024-1-6ovx.webp",
           "w": 2336,
           "h": 1702,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
@@ -119,15 +106,7 @@
           "alt": ""
         }
       ],
-      "feedLayout": "gallery",
-      "autoplay": 0
-    },
-    {
-      "id": "g70qei",
-      "type": "writing",
-      "status": "published",
-      "slug": "brands-need-artists-like-real-art",
-      "substack": "https://luckbug.substack.com/p/brands-need-artists-like-real-art"
+      "section": "selected"
     },
     {
       "id": "vnost",
@@ -145,7 +124,6 @@
       "body": "# Can a memory be kept as a place you can walk through?\n\nI spent my childhood in my grandmother's house, in a quiet neighbourhood in Istanbul. Photographs keep how it looked; I wanted to keep how it felt to move through it.",
       "credits": "3D scan of my grandmother's house · objects modelled with Meshy from my own catalogue artwork & graphic design · paper texture: ambientCG Paper001 (CC0) · Three.js ",
       "live": "virtual-nostalgia/",
-      "embed": "virtual-nostalgia/",
       "media": [
         {
           "type": "video",
@@ -153,18 +131,14 @@
           "w": 1280,
           "h": 720,
           "alt": "",
-          "poster": "media/vnost/2x8cb2yrjjsp4ksczzye9q-owa5-poster.webp",
-          "feed": true
+          "poster": "media/vnost/2x8cb2yrjjsp4ksczzye9q-owa5-poster.webp"
         },
         {
           "type": "image",
           "src": "media/vnost/keychain-rmvt-bcg-titlehead-ticket-a3y2.webp",
           "w": 1800,
           "h": 1300,
-          "alt": "Virtual Nostalgia logo",
-          "index": true,
-          "size": "m",
-          "feed": false
+          "alt": "Virtual Nostalgia logo"
         },
         {
           "type": "video",
@@ -172,54 +146,42 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/vnost/version-11-pcrs-poster.webp",
-          "feed": false,
-          "size": "m"
+          "poster": "media/vnost/version-11-pcrs-poster.webp"
         },
         {
           "type": "image",
           "src": "media/vnost/07-catalogue-page-turning-2-s1gi.webp",
           "w": 1080,
           "h": 1350,
-          "alt": "",
-          "size": "m",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/vnost/10-catalogue-back-page-intro-2-chgi.webp",
           "w": 1080,
           "h": 1350,
-          "alt": "",
-          "size": "m",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/vnost/11-catalogue-gameboy-childhood-photo-2-3ysc.webp",
           "w": 1080,
           "h": 1350,
-          "alt": "",
-          "size": "m",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/vnost/17-object-ceiling-lamp-2-gg88.webp",
           "w": 1080,
           "h": 1350,
-          "alt": "",
-          "size": "m",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/vnost/20-kitchen-window-view-6nup.webp",
           "w": 1920,
           "h": 1080,
-          "alt": "",
-          "size": "m",
-          "feed": false
+          "alt": ""
         }
       ],
       "section": "selected",
@@ -270,8 +232,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/yr8k0v/sticky-bloom-app-demo-v2-web-duc5-poster.webp",
-          "feed": false
+          "poster": "media/yr8k0v/sticky-bloom-app-demo-v2-web-duc5-poster.webp"
         },
         {
           "type": "video",
@@ -287,12 +248,9 @@
           "w": 1080,
           "h": 1920,
           "alt": "Sticky Bloom logo",
-          "poster": "media/yr8k0v/sticky-bloom-logo-360-0u3e-poster.webp",
-          "index": true
+          "poster": "media/yr8k0v/sticky-bloom-logo-360-0u3e-poster.webp"
         }
       ],
-      "feedLayout": "gallery",
-      "autoplay": 2.5,
       "section": "selected",
       "problem": "AI can write the features. It doesn't give an app a point of view, a character, or a reason to smile at it every morning.",
       "idea": "Sticky Bloom is a desktop stickies app for playful creatives. Before building anything with Claude Code, I designed the world it lives in: a mechanical flower made of gears, drawn first as lines, then brought to life in 3D.",
@@ -323,8 +281,6 @@
           "w": 1714,
           "h": 2400,
           "alt": "",
-          "feed": false,
-          "index": false,
           "cover": false
         },
         {
@@ -333,9 +289,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/mvoneg/rosalissa-farm-to-bottle-1080x1920-7edd-poster.webp",
-          "feed": false,
-          "index": true
+          "poster": "media/mvoneg/rosalissa-farm-to-bottle-1080x1920-7edd-poster.webp"
         },
         {
           "type": "image",
@@ -349,25 +303,21 @@
           "src": "media/mvoneg/artboard-1-copy-8-2x-dt18.webp",
           "w": 1714,
           "h": 2400,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/mvoneg/artboard-1-copy-7-2x-ucih.webp",
           "w": 1714,
           "h": 2400,
-          "alt": "",
-          "feed": false,
-          "index": true
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/mvoneg/rosalissa-rose-preview-yg4f.webp",
           "w": 1080,
           "h": 1620,
-          "alt": "",
-          "feed": false
+          "alt": ""
         },
         {
           "type": "video",
@@ -375,8 +325,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/mvoneg/rosalissa-matchcards-draft-v5-fwli-poster.webp",
-          "feed": false
+          "poster": "media/mvoneg/rosalissa-matchcards-draft-v5-fwli-poster.webp"
         }
       ],
       "problem": "Rosalissa is a rosewater brand from Isparta, Türkiye. Its roses are picked and distilled in the same place: the distillery sits right at the farm. This spec campaign imagines Rosalissa's launch in Canada.",
@@ -384,7 +333,7 @@
       "execution": "A pair of stamps. On one, a rose picker in the field: \"Bottled right at the farm in Isparta, Türkiye.\" On the other, the bottle: \"Farm to Bottle. Isparta, Türkiye.\" Seen together, they read from farm to bottle.\nOne system. A perforated stamp frame, a blue sky that holds the headline, rose pink and a film grain across both. \"Isparta, Türkiye\" signs every stamp, and the logo sits in the corner like a postmark.\n2D mockups. The stamps are shown as postcards that arrive from elsewhere, the way you'd receive one from a loved one.",
       "copy": "What if a land could send you a postcard?\nFarm to Bottle. Isparta, Türkiye.\nBottled right at the farm in Isparta, Türkiye.",
       "result": "",
-      "indexLarge": true
+      "section": "selected"
     },
     {
       "id": "rospkg",
@@ -410,7 +359,6 @@
           "w": 1080,
           "h": 1920,
           "alt": "Rosalissa packaging render",
-          "feed": true,
           "cover": true
         },
         {
@@ -418,24 +366,21 @@
           "src": "media/mvoneg/products-material-draft02-ld46.webp",
           "w": 1080,
           "h": 1920,
-          "alt": "Rosalissa packaging render",
-          "feed": true
+          "alt": "Rosalissa packaging render"
         },
         {
           "type": "image",
           "src": "media/mvoneg/products-100-draft02-423q.webp",
           "w": 1080,
           "h": 1920,
-          "alt": "Rosalissa packaging render",
-          "feed": true
+          "alt": "Rosalissa packaging render"
         },
         {
           "type": "image",
           "src": "media/mvoneg/products-30-draft02-s3rx.webp",
           "w": 1080,
           "h": 1920,
-          "alt": "Rosalissa packaging render",
-          "feed": false
+          "alt": "Rosalissa packaging render"
         }
       ]
     },
@@ -461,17 +406,9 @@
           "h": 1080,
           "alt": "M2L motion system, Minds2Lead",
           "poster": "media/mvoneg/iueiqp8jvsyz3kb-abgypw-zaf0-poster.webp",
-          "feed": true,
           "cover": true
         }
       ]
-    },
-    {
-      "id": "5k7rva",
-      "type": "writing",
-      "status": "published",
-      "slug": "i-bought-a-keychain-from-torontos",
-      "substack": "https://luckbug.substack.com/p/i-bought-a-keychain-from-torontos"
     },
     {
       "id": "52yppi",
@@ -494,8 +431,7 @@
           "src": "media/52yppi/fasulye-napkin-embroidered-poat.webp",
           "w": 1200,
           "h": 896,
-          "alt": "",
-          "index": false
+          "alt": ""
         },
         {
           "type": "video",
@@ -503,8 +439,7 @@
           "w": 2736,
           "h": 2050,
           "alt": "",
-          "poster": "media/52yppi/fasulye-white-vid-p1rp-poster.webp",
-          "index": true
+          "poster": "media/52yppi/fasulye-white-vid-p1rp-poster.webp"
         },
         {
           "type": "image",
@@ -513,7 +448,8 @@
           "h": 1462,
           "alt": ""
         }
-      ]
+      ],
+      "section": "selected"
     },
     {
       "id": "l0u7js",
@@ -538,8 +474,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/l0u7js/osseous-reel-v13-hlf6-poster.webp",
-          "feed": true
+          "poster": "media/l0u7js/osseous-reel-v13-hlf6-poster.webp"
         },
         {
           "type": "video",
@@ -547,8 +482,7 @@
           "w": 540,
           "h": 960,
           "alt": "",
-          "poster": "media/l0u7js/cqms6fmto-l57180c8v-g-vfe5-poster.webp",
-          "feed": true
+          "poster": "media/l0u7js/cqms6fmto-l57180c8v-g-vfe5-poster.webp"
         },
         {
           "type": "video",
@@ -556,8 +490,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/l0u7js/osseous-reel-3d-v4-dho7-poster.webp",
-          "feed": true
+          "poster": "media/l0u7js/osseous-reel-3d-v4-dho7-poster.webp"
         },
         {
           "type": "video",
@@ -565,11 +498,9 @@
           "w": 540,
           "h": 960,
           "alt": "",
-          "poster": "media/l0u7js/osegxn-tdvenqp2-diqvyq-mkg9-poster.webp",
-          "feed": true
+          "poster": "media/l0u7js/osegxn-tdvenqp2-diqvyq-mkg9-poster.webp"
         }
       ],
-      "feedLayout": "gallery",
       "section": "selected",
       "idea": "I designed the visual language and brand world for Osseous, a fictional light design brand.",
       "execution": "The animations for the short-form videos help build the playful world of Osseous."
@@ -594,9 +525,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-8901-textured-logo-spin-ovvz-poster.webp",
-          "size": "m",
-          "feed": true
+          "poster": "media/8ly8v8/img-8901-textured-logo-spin-ovvz-poster.webp"
         },
         {
           "type": "video",
@@ -604,9 +533,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-6112-textured-logo-spin-nv7a-poster.webp",
-          "size": "m",
-          "feed": true
+          "poster": "media/8ly8v8/img-6112-textured-logo-spin-nv7a-poster.webp"
         },
         {
           "type": "video",
@@ -614,9 +541,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-4832-textured-logo-spin-buu4-poster.webp",
-          "size": "m",
-          "feed": true
+          "poster": "media/8ly8v8/img-4832-textured-logo-spin-buu4-poster.webp"
         },
         {
           "type": "video",
@@ -624,9 +549,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-3149-textured-logo-spin-mlmn-poster.webp",
-          "size": "m",
-          "feed": true
+          "poster": "media/8ly8v8/img-3149-textured-logo-spin-mlmn-poster.webp"
         },
         {
           "type": "video",
@@ -634,9 +557,7 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-3246-textured-logo-spin-xtnh-poster.webp",
-          "size": "m",
-          "feed": true
+          "poster": "media/8ly8v8/img-3246-textured-logo-spin-xtnh-poster.webp"
         },
         {
           "type": "video",
@@ -644,12 +565,9 @@
           "w": 1080,
           "h": 1920,
           "alt": "",
-          "poster": "media/8ly8v8/img-7273-textured-logo-spin-ptj0-poster.webp",
-          "size": "m",
-          "feed": true
+          "poster": "media/8ly8v8/img-7273-textured-logo-spin-ptj0-poster.webp"
         }
       ],
-      "feedLayout": "phone-gallery",
       "section": "selected",
       "idea": "Late-90s aesthetics and organic, flowy volumes, the core of my personal identity.",
       "execution": "The chrome \"e\" of my logo spins in front of everyday scenes: a road, a campfire at dusk, a car window at sunset, a bar, a hand, a park. The scenes carry a coarse, full-on texture; the logo stays a smooth 3D volume. Six short vertical videos, each one a card that places the logo somewhere new."
@@ -677,86 +595,66 @@
           "w": 720,
           "h": 1280,
           "alt": "",
-          "poster": "media/dq2oqb/202611020358-1-mpk0-poster.webp",
-          "feed": true,
-          "size": "m"
+          "poster": "media/dq2oqb/202611020358-1-mpk0-poster.webp"
         },
         {
           "type": "image",
           "src": "media/dq2oqb/crafts-monship-page-01-image-0001-1mdi.webp",
           "w": 1532,
           "h": 2400,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/dq2oqb/crafts-monship-page-03-image-0002-a2nk.webp",
           "w": 1726,
           "h": 2400,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/dq2oqb/crafts-monship-page-02-image-0001-5vpp.webp",
           "w": 1536,
           "h": 2400,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/dq2oqb/crafts-monship-page-06-image-0001-awig.webp",
           "w": 1538,
           "h": 2400,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/dq2oqb/crafts-monship-page-10-image-0001-6504.webp",
           "w": 1556,
           "h": 2400,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/dq2oqb/crafts-monship-page-05-image-0001-sihz.webp",
           "w": 1458,
           "h": 2400,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/dq2oqb/crafts-monship-page-08-image-0001-x81c.webp",
           "w": 1495,
           "h": 2400,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/dq2oqb/crafts-monship-page-09-image-0001-cbp9.webp",
           "w": 1559,
           "h": 2400,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         }
       ],
-      "feedLayout": "gallery",
-      "autoplay": "",
-      "section": "lab"
+      "section": "archive"
     },
     {
       "id": "18quen",
@@ -782,8 +680,6 @@
           "w": 800,
           "h": 1000,
           "alt": "light design plastic semi-opaque shell in the shape of a rectangular prism. a metal frame holds the light source and allows screws to hang on the wall.",
-          "size": "m",
-          "feed": true,
           "poster": "media/18quen/glyph-brick-b-left-45-vers1-animasyon-8yxt-poster.webp"
         },
         {
@@ -791,17 +687,14 @@
           "src": "media/18quen/image-1791961486107-72q1.webp",
           "w": 1600,
           "h": 2000,
-          "alt": "light design plastic semi-opaque shell in the shape of a rectangular prism. a metal frame holds the light source and allows screws to hang on the wall.",
-          "size": "m",
-          "feed": false
+          "alt": "light design plastic semi-opaque shell in the shape of a rectangular prism. a metal frame holds the light source and allows screws to hang on the wall."
         },
         {
           "type": "image",
           "src": "media/18quen/glyph-brick-drawing-t88v.webp",
           "w": 953,
           "h": 1082,
-          "alt": "",
-          "size": "m"
+          "alt": ""
         }
       ],
       "section": "selected",
@@ -821,18 +714,12 @@
       "summary": "",
       "body": "",
       "credits": "",
-      "media": []
-    },
-    {
-      "id": "zpmel1",
-      "type": "writing",
-      "status": "published",
-      "slug": "i-want-to-hold-tech-in-my-hands",
-      "substack": "https://luckbug.substack.com/p/i-want-to-hold-tech-in-my-hands"
+      "media": [],
+      "section": "selected"
     },
     {
       "id": "9gotii",
-      "type": "image",
+      "type": "project",
       "status": "draft",
       "slug": "mushroom",
       "title": "Mushroom",
@@ -841,7 +728,6 @@
         "Illustration"
       ],
       "body": "",
-      "size": "small",
       "media": [
         {
           "type": "video",
@@ -849,14 +735,16 @@
           "w": 720,
           "h": 960,
           "alt": "",
-          "poster": "media/9gotii/mushroom-d2t5-poster.webp",
-          "size": "m"
+          "poster": "media/9gotii/mushroom-d2t5-poster.webp"
         }
-      ]
+      ],
+      "section": "archive",
+      "client": "",
+      "role": ""
     },
     {
       "id": "s2b8m3",
-      "type": "image",
+      "type": "project",
       "status": "published",
       "slug": "a-mediterranean-summer-can-be-exercised-anywhere-postcard",
       "title": "Postcard design ",
@@ -866,35 +754,33 @@
       ],
       "summary": "",
       "body": "Made for the Substack post \"A Mediterranean summer can be exercised anywhere.\". Generated 3D models using photos I took during my Bodrum summer trip, as a keepsake of what I wanted to keep forever from my time there. ",
-      "size": "small",
       "media": [
         {
           "type": "image",
           "src": "media/s2b8m3/d7159cf7-f0a7-4ae9-a7f1-c895a92b90fc-146-0ykn.webp",
           "w": 1460,
           "h": 2103,
-          "alt": "",
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/s2b8m3/64d5d0b7-2b86-4406-a1a6-3201dc9d6388-1-1-69pv.webp",
           "w": 2048,
           "h": 1535,
-          "alt": "",
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/s2b8m3/bc1453f9-699b-44db-b3a9-8022056fe659-1-1-vxl4.webp",
           "w": 2048,
           "h": 1536,
-          "alt": "",
-          "size": "m"
+          "alt": ""
         }
       ],
       "slugTouched": true,
-      "section": "lab"
+      "section": "archive",
+      "client": "",
+      "role": ""
     },
     {
       "id": "t2txtr",
@@ -910,7 +796,6 @@
       "summary": "A tactile image-filter studio: stack print, paper and painterly textures on any image, live.",
       "live": "tools/textures/",
       "repo": "",
-      "embed": "tools/textures/?embed=1",
       "body": "# Can a digital image feel printed?",
       "process": "I built it with Claude Code. I defined the textures by reference to real print processes, set the look of the interface, and tested each filter against how the real thing looks on paper, sending it back until it did. Claude Code wrote the code; the taste and the decisions are mine.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
@@ -920,30 +805,23 @@
           "src": "media/t2txtr/texturingtool-8hp8.webp",
           "w": 966,
           "h": 668,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/tools/textures-studio-result.webp",
           "w": 996,
           "h": 668,
-          "alt": "A landscape rendered as a halftone print with grain",
-          "feed": false,
-          "size": "m"
+          "alt": "A landscape rendered as a halftone print with grain"
         },
         {
           "type": "image",
           "src": "media/tools/textures-studio.webp",
           "w": 1500,
           "h": 940,
-          "alt": "The Textures Studio interface: presets on the left, the image in the centre, the filter stack on the right",
-          "feed": true,
-          "size": "m"
+          "alt": "The Textures Studio interface: presets on the left, the image in the centre, the filter stack on the right"
         }
       ],
-      "section": "lab",
       "problem": "I love printed matter, and wanted digital images to carry its texture without a trip through a print shop or a heavy desktop app.",
       "idea": "Drop in an image and stack textures on it: halftone, riso, newsprint, letterpress, cyanotype, grain, glyphs. Every parameter is tuned live, then a full-resolution PNG is exported.",
       "execution": "It runs entirely in the browser. Nothing is uploaded; the pixels never leave the page."
@@ -963,7 +841,6 @@
       "summary": "A browser-based render studio that lights 3D models the way a photographer lights a set.",
       "live": "https://ceceming.github.io/Obj_renderer_environment/",
       "repo": "https://github.com/ceceming/Obj_renderer_environment",
-      "embed": "",
       "body": "# What makes a 3D render look photographed?",
       "process": "I built it with Claude Code. I set the brief and the standards — photographic lighting rigs, physically based materials, outputs a designer actually uses — and judged every build by eye against renders I would accept in client work. Claude Code wrote the code; I directed what it should do, what it should look like, and what was not good enough yet.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
@@ -973,30 +850,23 @@
           "src": "media/t1rndr/renderingotol-wb7r.webp",
           "w": 966,
           "h": 668,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/tools/obj-render-studio-render.webp",
           "w": 898,
           "h": 898,
-          "alt": "A glossy white knot rendered under a studio softbox",
-          "feed": false,
-          "size": "m"
+          "alt": "A glossy white knot rendered under a studio softbox"
         },
         {
           "type": "image",
           "src": "media/tools/obj-render-studio.webp",
           "w": 1600,
           "h": 1000,
-          "alt": "The render studio's interface: model controls on the left, the render in the centre",
-          "feed": true,
-          "size": "m"
+          "alt": "The render studio's interface: model controls on the left, the render in the centre"
         }
       ],
-      "section": "lab",
       "problem": "The hard part of getting a usable image out of a 3D file is not the geometry. It is the light.",
       "idea": "The studio is built around light: 25 lighting rigs drawn from real photographic setups, every source movable, resizable and re-colourable, so the highlight on a glossy surface is the actual shape of the softbox you placed.",
       "execution": "Drop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches."
@@ -1016,7 +886,6 @@
       "summary": "This website, and the private studio behind it where I add, order and publish projects, images and writing.",
       "live": "https://ecem.world",
       "repo": "https://github.com/ceceming/ecem.world",
-      "embed": "",
       "body": "# Can a portfolio be built by directing, not coding?\n\n## Two halves\n\nThe public site: black, one typeface, a pinned panel with the bio and an index, and a feed of work set in even rows, where nothing is cropped and a project unfolds in place.\n\nThe studio, which only I can use: a library where I drag projects into the order the site shows them, mark them draft, live or archived, upload images and video (resized in the browser before they are saved), preview the real site with unpublished changes, and publish everything in one step. My Substack posts arrive on their own, and I decide which appear and whether they open here or on Substack.\n\nThere is no server and no database: the site is a handful of files, the content is three of them, and publishing is a single commit to GitHub.",
       "process": "I built it with Claude Code, in conversation. I started from four portfolios I admire, had them studied for layout, measurements and how each introduces its work, and decided from that what mine should do. From there I directed every step and judged each one in the browser: the pinned panel, the opening animation of the chrome \"e\", the About portrait that turns to colour on hover, hiding client names from the public site, replacing the project pop-up with projects that unfold in place. Claude Code wrote the code and tested it; I decided what it should be, and sent back what was not right.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
@@ -1026,30 +895,23 @@
           "src": "media/t3site/renderingotol-copy-t545.webp",
           "w": 966,
           "h": 668,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/tools/ecem-world-site.webp",
           "w": 1600,
           "h": 1000,
-          "alt": "The ecem.world home page: the bio and index on the left, the feed of work on the right",
-          "feed": false,
-          "size": "m"
+          "alt": "The ecem.world home page: the bio and index on the left, the feed of work on the right"
         },
         {
           "type": "image",
           "src": "media/tools/ecem-world-studio.webp",
           "w": 1600,
           "h": 1000,
-          "alt": "The studio's library: entries in site order on the left, the selected entry's form on the right",
-          "feed": false,
-          "size": "m"
+          "alt": "The studio's library: entries in site order on the left, the selected entry's form on the right"
         }
-      ],
-      "section": "lab"
+      ]
     },
     {
       "id": "97d7iz",
@@ -1109,16 +971,14 @@
           "src": "media/xxtr4k/screenshot-2025-10-19-at-6-15-40-pm-nwbb.webp",
           "w": 2398,
           "h": 1346,
-          "alt": "",
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/xxtr4k/screenshot-2025-10-19-at-6-27-06-pm-z5oy.webp",
           "w": 1200,
           "h": 1434,
-          "alt": "",
-          "size": "m"
+          "alt": ""
         }
       ],
       "section": "archive"
@@ -1146,16 +1006,14 @@
           "src": "media/cz76jq/screenshot-2025-10-19-at-6-53-46-pm-qv6h.webp",
           "w": 1600,
           "h": 1138,
-          "alt": "",
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/cz76jq/screenshot-2025-10-19-at-6-53-55-pm-qxo6.webp",
           "w": 1594,
           "h": 1142,
-          "alt": "",
-          "size": "m"
+          "alt": ""
         }
       ],
       "section": "archive"
@@ -1183,36 +1041,28 @@
           "src": "media/ac60z4/screenshot-2025-10-19-at-6-55-01-pm-ne9w.webp",
           "w": 1594,
           "h": 898,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/ac60z4/screenshot-2025-10-19-at-6-55-47-pm-2erf.webp",
           "w": 2392,
           "h": 1340,
-          "alt": "",
-          "feed": true,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/ac60z4/screenshot-2025-10-19-at-6-55-12-pm-b3od.webp",
           "w": 1272,
           "h": 716,
-          "alt": "",
-          "feed": false,
-          "size": "m"
+          "alt": ""
         },
         {
           "type": "image",
           "src": "media/ac60z4/screenshot-2025-10-19-at-6-54-52-pm-3pkh.webp",
           "w": 1596,
           "h": 890,
-          "alt": "",
-          "feed": false,
-          "size": "m"
+          "alt": ""
         }
       ],
       "section": "archive"
