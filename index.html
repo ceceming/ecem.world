@@ -28,7 +28,7 @@
 <meta property="og:description" content="Designer and art director in Toronto, working across brand, packaging, digital and 3D.">
 <meta property="og:url" content="https://ecem.world/">
 
-<link rel="stylesheet" href="/assets/site.css?v=20261219a">
+<link rel="stylesheet" href="/assets/site.css?v=20261219c">
 
 <!-- The opening (see "The opening" in site.css): once per browser tab, and
      not when arriving on a project's link or in the studio's preview. If the
@@ -61,17 +61,16 @@
   <h1 class="name" data-slot="name">Ecem Ozturk</h1>
   <div class="bio" data-slot="bio"></div>
   <p class="currently" data-slot="currently" hidden></p>
-  <a class="offer-link" href="/freelance/">[ What I offer ]</a>
+  <a class="offer-link" href="#/offer" data-nav="offer">[ What I offer ]</a>
 
-  <!-- The menu: every page one click away. Tools, Writing and the Archive
-       are reached only from here; the first page is the work. -->
+  <!-- The menu: every page one click away. Writing and the Archive are
+       reached only from here; the tools fold open at the foot of the Work page. -->
   <nav class="filters" aria-label="Menu">
     <a href="#/" data-nav="work" aria-current="page">Work</a>
-    <a href="#/tools" data-nav="tools">Tools</a>
     <a href="#/writing" data-nav="writing">Writing</a>
     <a href="#/archive" data-nav="archive">Archive</a>
     <a class="about-link" href="#/about" data-nav="about">About</a>
-    <a href="/cv/">CV</a>
+    <a href="#/cv" data-nav="cv">CV</a>
     <a href="mailto:hello@ecem.world" data-slot="email">Contact</a>
   </nav>
   <p class="menu">
@@ -146,6 +145,6 @@
   root.classList.add('small');
 </script>
 
-<script src="/assets/site.js?v=20261219a"></script>
+<script src="/assets/site.js?v=20261219c"></script>
 </body>
 </html>
