@@ -377,38 +377,6 @@
           "alt": "",
           "poster": "media/mvoneg/rosalissa-matchcards-draft-v5-fwli-poster.webp",
           "feed": false
-        },
-        {
-          "type": "image",
-          "src": "media/mvoneg/products-200-draft02-z927.webp",
-          "w": 1080,
-          "h": 1920,
-          "alt": "",
-          "feed": false
-        },
-        {
-          "type": "image",
-          "src": "media/mvoneg/products-material-draft02-ld46.webp",
-          "w": 1080,
-          "h": 1920,
-          "alt": "",
-          "feed": false
-        },
-        {
-          "type": "image",
-          "src": "media/mvoneg/products-100-draft02-423q.webp",
-          "w": 1080,
-          "h": 1920,
-          "alt": "",
-          "feed": false
-        },
-        {
-          "type": "image",
-          "src": "media/mvoneg/products-30-draft02-s3rx.webp",
-          "w": 1080,
-          "h": 1920,
-          "alt": "",
-          "feed": false
         }
       ],
       "problem": "Rosalissa is a rosewater brand from Isparta, Türkiye. Its roses are picked and distilled in the same place: the distillery sits right at the farm. This spec campaign imagines Rosalissa's launch in Canada.",
@@ -417,6 +385,59 @@
       "copy": "What if a land could send you a postcard?\nFarm to Bottle. Isparta, Türkiye.\nBottled right at the farm in Isparta, Türkiye.",
       "result": "",
       "indexLarge": true
+    },
+    {
+      "id": "rospkg",
+      "type": "project",
+      "status": "published",
+      "slug": "rosalissa-packaging-design",
+      "title": "Rosalissa Packaging Design",
+      "year": "2026",
+      "client": "",
+      "role": "",
+      "tags": [
+        "Packaging Design",
+        "Spec"
+      ],
+      "summary": "",
+      "body": "",
+      "credits": "",
+      "section": "selected",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/mvoneg/products-200-draft02-z927.webp",
+          "w": 1080,
+          "h": 1920,
+          "alt": "Rosalissa packaging render",
+          "feed": true,
+          "cover": true
+        },
+        {
+          "type": "image",
+          "src": "media/mvoneg/products-material-draft02-ld46.webp",
+          "w": 1080,
+          "h": 1920,
+          "alt": "Rosalissa packaging render",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/mvoneg/products-100-draft02-423q.webp",
+          "w": 1080,
+          "h": 1920,
+          "alt": "Rosalissa packaging render",
+          "feed": true
+        },
+        {
+          "type": "image",
+          "src": "media/mvoneg/products-30-draft02-s3rx.webp",
+          "w": 1080,
+          "h": 1920,
+          "alt": "Rosalissa packaging render",
+          "feed": false
+        }
+      ]
     },
     {
       "id": "m2l",
