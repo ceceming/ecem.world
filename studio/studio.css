@@ -1,18 +1,18 @@
-/* ecem.world studio — same black, same Helvetica, built for working in. */
+/* ecem.world studio — the same white and the same Jost as the site, built for working in. */
 
 :root {
-  color-scheme: dark;
-  accent-color: #fff;
-  --bg: #000;
-  --raise: #0d0d0d;
-  --raise-2: #161616;
-  --fg: #fff;
-  --dim: rgba(255, 255, 255, 0.55);
-  --faint: rgba(255, 255, 255, 0.3);
-  --rule: rgba(255, 255, 255, 0.14);
-  --live: #9be29b;
-  --draft: #e8c46a;
-  --danger: #ff7a6e;
+  color-scheme: light;
+  accent-color: #111;
+  --bg: #fff;
+  --raise: #f7f6f3;
+  --raise-2: #efeee9;
+  --fg: #111;
+  --dim: rgba(17, 17, 17, 0.58);
+  --faint: rgba(17, 17, 17, 0.3);
+  --rule: rgba(17, 17, 17, 0.13);
+  --live: #1f7a3a;
+  --draft: #a86b00;
+  --danger: #c0392b;
   --font: "Jost", Helvetica, Arial, sans-serif;
 }
 
@@ -131,8 +131,8 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--d
 .label small { color: var(--dim); font-size: 12px; }
 
 .pill { font-size: 11px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--rule); color: var(--dim); white-space: nowrap; }
-.s-published .pill { color: var(--live); border-color: rgba(155, 226, 155, 0.35); }
-.s-draft .pill { color: var(--draft); border-color: rgba(232, 196, 106, 0.35); }
+.s-published .pill { color: var(--live); border-color: rgba(31, 122, 58, 0.35); }
+.s-draft .pill { color: var(--draft); border-color: rgba(168, 107, 0, 0.35); }
 
 /* ── Editor ──────────────────────────────────────────────────────────── */
 
@@ -157,7 +157,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--d
 .fields .big { font-size: 18px; margin: 0; }
 .fields p { margin: 0; }
 .fields h3.sub { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--rule, #333); font-size: 13px; font-weight: 500; }
-.fields input.short { max-width: 8em; }
+.fields input.short { max-width: 8em; display: block; }
 
 .media-block { margin-top: 28px; max-width: 1100px; }
 .block-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; flex-wrap: wrap; }
@@ -241,3 +241,28 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--d
 
 .tile-media iframe { width: 100%; height: 100%; border: 0; pointer-events: none; background: #fff; }
 .tile .ratio { display: flex; gap: 6px; align-items: center; color: var(--dim); font-size: 12px; margin: 4px 0; }
+
+/* ── The editor, in steps ────────────────────────────────────────────── */
+.step { max-width: 1100px; margin: 0 0 18px; padding: 18px 20px 22px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
+.step > header { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.step h3 { margin: 0; font-size: 15px; font-weight: 500; }
+.step header p { margin: 2px 0 0; }
+.step-n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-size: 12px; }
+.step .media-block { margin-top: 0; }
+.card-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 28px; align-items: start; }
+.card-preview > p { margin: 0 0 6px; font-size: 12px; }
+.cp-card { display: flex; gap: 12px; padding: 10px; border: 1px solid var(--rule); }
+.cp-cover { flex: none; width: 46%; max-height: 220px; background: var(--raise-2); display: grid; place-items: center; overflow: hidden; }
+.cp-cover img, .cp-cover video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cp-blank { color: var(--dim); font-size: 11px; padding: 10px; text-align: center; }
+.cp-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cp-info b { font-weight: 400; font-size: 17px; line-height: 1.15; margin-bottom: 4px; }
+.cp-row { font-size: 12px; border-top: 1px solid var(--rule); padding-top: 5px; }
+.cp-row i { font-style: normal; color: var(--dim); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-right: 8px; }
+.cp-info u { margin-top: auto; font-size: 12px; text-underline-offset: 3px; }
+.tile.is-cover { border-color: var(--fg); }
+.tile-media { position: relative; }
+.cover-flag { position: absolute; left: 6px; top: 6px; background: var(--fg); color: var(--bg); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; }
+.make-cover { display: block; width: calc(100% - 16px); margin: 6px 8px 0; padding: 4px 8px; font-size: 12px; }
+.make-cover:disabled { opacity: 1; background: var(--fg); color: var(--bg); }
+@media (max-width: 800px) { .card-step { grid-template-columns: 1fr; } }

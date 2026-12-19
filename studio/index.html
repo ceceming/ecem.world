@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,300..700&display=swap">
 <meta name="robots" content="noindex, nofollow">
 <title>Studio — ecem.world</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="../assets/icon-192.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="studio.css?v=20261110a">
+<link rel="stylesheet" href="studio.css?v=20261219a">
 </head>
 <body>
 
@@ -88,9 +88,7 @@
         <div class="chips" id="type-filter">
           <button type="button" data-type="all" aria-pressed="true">All</button>
           <button type="button" data-type="project" aria-pressed="false">Projects</button>
-          <button type="button" data-type="image" aria-pressed="false">Images</button>
           <button type="button" data-type="tool" aria-pressed="false">Tools</button>
-          <button type="button" data-type="writing" aria-pressed="false">Writing</button>
         </div>
         <div class="chips" id="status-filter">
           <button type="button" data-status="all" aria-pressed="true">Any</button>
@@ -99,13 +97,11 @@
           <button type="button" data-status="archived" aria-pressed="false">Archived</button>
         </div>
         <div class="new">
-          <button type="button" data-new="project" class="primary">+ Project</button>
-          <button type="button" data-new="image">+ Image</button>
-          <button type="button" data-new="tool">+ Tool</button>
-          <button type="button" data-new="writing">+ Writing</button>
+          <button type="button" data-new="project" class="primary">+ New project</button>
+          <button type="button" data-new="tool">+ New tool</button>
         </div>
       </div>
-      <p class="hint">Drag to reorder — top of the list is top of the site. Or select one and press Alt + ↑ / ↓.</p>
+      <p class="hint">Drag to reorder: the order here is the order on the site. Writing comes from Substack (see the Substack tab).</p>
       <ol class="list" id="list"></ol>
     </div>
     <div class="edit-pane" id="editor"></div>
@@ -119,8 +115,7 @@
         <button type="button" id="sync-now">Check Substack now</button>
       </div>
       <div class="settings-row">
-        <label class="check"><input type="checkbox" id="sub-show"> Show my Substack posts on the site (in the index and under Writing)</label>
-        <label class="check"><input type="checkbox" id="sub-feed"> Also show them in the main feed, after your work</label>
+        <label class="check"><input type="checkbox" id="sub-show"> Show my Substack posts under Writing (in the menu)</label>
         <label>When someone opens a post
           <select id="sub-mode">
             <option value="link">Send them to Substack</option>
@@ -128,7 +123,7 @@
           </select>
         </label>
       </div>
-      <p class="hint">New posts arrive on their own within the hour. To place one in the main feed among your work, choose <b>Add to feed</b>; it then appears in the Library to be ordered like anything else.</p>
+      <p class="hint">New posts arrive on their own within the hour and show under Writing, newest first.</p>
       <table class="subs" id="subs"></table>
     </div>
   </section>
@@ -140,6 +135,12 @@
         <label>Name <input name="name"></label>
         <label>Bio <span class="muted">— pinned beside the work. Each Enter starts a new paragraph.</span>
           <textarea name="bio" rows="4"></textarea></label>
+        <h3 class="sub">Call to action</h3>
+        <p class="muted">The black box at the end of the Work page and of every project: one clear next step. Empty boxes use the wording in grey.</p>
+        <label>Heading <input name="cta.title" placeholder="Have a project in mind?"></label>
+        <label>Text <span class="muted">— optional, a line or two on what you take on</span>
+          <textarea name="cta.text" rows="2" placeholder="e.g. I'm taking on art direction and design: brand, packaging, campaigns, digital and 3D."></textarea></label>
+        <label>Button <input name="cta.button" placeholder="Start a project"></label>
         <h3 class="sub">About page</h3>
         <label>Big text <span class="muted">— at the top, beside your photo. Left empty, the bio is used. Each Enter starts a new paragraph.</span>
           <textarea name="aboutHero" rows="4"></textarea></label>
@@ -167,6 +168,6 @@
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="studio.js?v=20261217e"></script>
+<script src="studio.js?v=20261219a"></script>
 </body>
 </html>
