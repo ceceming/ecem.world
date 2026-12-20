@@ -575,7 +575,7 @@
     {
       "id": "dq2oqb",
       "type": "project",
-      "status": "published",
+      "status": "draft",
       "slug": "selected-notebook-pages",
       "title": "Selected Notebook Pages",
       "year": "2026",
@@ -659,7 +659,7 @@
     {
       "id": "18quen",
       "type": "project",
-      "status": "published",
+      "status": "draft",
       "slug": "glyph-light-work-in-progress",
       "title": "Glyph Light",
       "year": "2026",
