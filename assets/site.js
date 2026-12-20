@@ -57,9 +57,10 @@
       return `<p>${esc(p).replace(/\n/g, '<br>')
         .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</p>`;
     }).join('');
-  // Every Enter starts a new paragraph (the bio, About, case-study fields).
+  // Every Enter starts a new paragraph (the bio, About, case-study fields);
+  // a line starting "## " is a small heading.
   const paras = (text) => String(text || '').split(/\n+/).map((l) => l.trim()).filter(Boolean)
-    .map((l) => `<p>${esc(l)}</p>`).join('');
+    .map((l) => (/^## /.test(l) ? `<h4>${esc(l.slice(3).trim())}</h4>` : `<p>${esc(l)}</p>`)).join('');
   const px = (n, lo, hi) => (Number(n) >= lo && Number(n) <= hi ? `${Number(n)}px` : '');
 
   const igUrl = (h) => (/^https?:/.test(h) ? h : `https://www.instagram.com/${String(h).replace(/^@/, '').trim()}/`);
