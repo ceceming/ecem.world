@@ -824,7 +824,8 @@
       ],
       "problem": "I love printed matter, and wanted digital images to carry its texture without a trip through a print shop or a heavy desktop app.",
       "idea": "Drop in an image and stack textures on it: halftone, riso, newsprint, letterpress, cyanotype, grain, glyphs. Every parameter is tuned live, then a full-resolution PNG is exported.",
-      "execution": "It runs entirely in the browser. Nothing is uploaded; the pixels never leave the page."
+      "execution": "It runs entirely in the browser. Nothing is uploaded; the pixels never leave the page.",
+      "icon": "media/tools/textures-studio-result.webp"
     },
     {
       "id": "t1rndr",
@@ -869,7 +870,8 @@
       ],
       "problem": "The hard part of getting a usable image out of a 3D file is not the geometry. It is the light.",
       "idea": "The studio is built around light: 25 lighting rigs drawn from real photographic setups, every source movable, resizable and re-colourable, so the highlight on a glossy surface is the actual shape of the softbox you placed.",
-      "execution": "Drop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches."
+      "execution": "Drop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches.",
+      "icon": "media/tools/obj-render-studio-render.webp"
     },
     {
       "id": "t3site",
@@ -911,7 +913,8 @@
           "h": 1000,
           "alt": "The studio's library: entries in site order on the left, the selected entry's form on the right"
         }
-      ]
+      ],
+      "icon": "assets/logo-still.webp"
     },
     {
       "id": "97d7iz",

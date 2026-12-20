@@ -273,8 +273,18 @@
     if (!list.length) return '';
     return `<details class="fold" id="tools"${toolsOpen ? ' open' : ''}>
       <summary><span>Tools <sup>${list.length}</sup></span><span class="fold-note">Small tools I design and build for my own work</span><span class="fold-pm" aria-hidden="true"></span></summary>
-      <ol class="cards">${list.map(cardHtml).join('')}</ol>
+      <ol class="apps">${list.map(appHtml).join('')}</ol>
     </details>`;
+  }
+
+  // A tool as an app icon: its cover in a rounded square, its name under
+  // it. What it is about shows only once it is opened.
+  function appHtml(p) {
+    const m = p.icon ? { type: 'image', src: p.icon, alt: '' } : coverOf(p);
+    return `<li><a class="app" href="#/${esc(p.slug)}" aria-label="${esc(p.title)}">
+      <span class="app-icon">${coverHtml(m, false)}</span>
+      <span class="app-name">${esc(p.title)}${badge(p)}</span>
+    </a></li>`;
   }
   document.addEventListener('toggle', (e) => { if (e.target.id === 'tools') toolsOpen = e.target.open; }, true);
 

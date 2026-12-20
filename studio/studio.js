@@ -641,6 +641,7 @@
         </span>
       </div>
       ${m.type === 'image' || m.type === 'gif' || m.type === 'video' || m.poster ? `<button type="button" class="make-cover" data-m="cover" ${isCover ? 'disabled' : ''}>${isCover ? 'This is the cover' : 'Use as cover'}</button>` : ''}
+      ${p.type === 'tool' && (m.type === 'image' || m.type === 'gif') ? `<button type="button" class="make-cover" data-m="icon" ${p.icon === m.src ? 'disabled' : ''}>${p.icon === m.src ? 'This is the app icon' : 'Use as app icon'}</button>` : ''}
       ${m.type === 'html' ? `<label class="ratio">Shape <select data-m="ratio">${[['16:9', 'Landscape 16:9'], ['4:3', '4:3'], ['1:1', 'Square'], ['4:5', 'Portrait 4:5'], ['9:16', 'Tall 9:16']].map(([v, t]) =>
         `<option value="${v}" ${`${m.w}:${m.h}` === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
       <input class="alt" data-m="alt" value="${esc(m.alt)}" placeholder="Describe it (for screen readers)">
@@ -918,6 +919,10 @@
       return changed({ editor: true });
     }
     const tile = b.closest('.tile');
+    if (tile && b.dataset.m === 'icon') {
+      p.icon = p.media[+tile.dataset.i].src;
+      return changed({ editor: true });
+    }
     if (tile && b.dataset.m === 'cover') {
       const i = +tile.dataset.i;
       p.media.forEach((m, k) => { if (k === i) m.cover = true; else delete m.cover; });
