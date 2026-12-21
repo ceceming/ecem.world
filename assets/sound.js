@@ -1,4 +1,4 @@
-/* Sound and the clock at the foot of the panel.
+/* Sound.
 
    A soft click when something is pressed, and a quieter tick when the
    pointer passes over something that can be pressed (only with a mouse or
@@ -106,15 +106,4 @@
     if (on) { wake(); setTimeout(() => play('click'), 30); }
   }));
   show();
-
-  // Toronto time, to the minute.
-  const clock = document.querySelector('[data-slot="clock"]');
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'America/Toronto' });
-    const tick = () => {
-      clock.textContent = `${fmt.format(new Date()).replace(/\s?([ap])\.?m\.?/i, '$1m').toLowerCase()}, toronto`;
-    };
-    tick();
-    setInterval(tick, 15000);
-  }
 })();

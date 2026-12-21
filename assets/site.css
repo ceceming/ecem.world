@@ -109,8 +109,8 @@ html.intro .panel { border-right-color: transparent; }
 .toc a:hover, .toc a.on { color: var(--fg); }
 .toc a.on::before { transform: none; }
 
-/* The foot of the panel: Toronto time, and the sound switch. */
-.panel-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+/* The foot of the panel: the sound switch. */
+.panel-foot { display: flex; justify-content: flex-start; align-items: baseline; gap: 12px; padding-top: 14px; font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
 .sound-switch { padding: 0; border: 0; background: none; color: var(--dim); font: inherit; cursor: pointer; }
 .sound-switch b { font-weight: 400; color: var(--fg); }
 .sound-switch[aria-pressed="false"] b { color: var(--dim); }
