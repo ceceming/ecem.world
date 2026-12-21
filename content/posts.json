@@ -11,7 +11,7 @@
       "role": "",
       "tags": [],
       "summary": "Space is liquid, and my belongings are trapped in it.",
-      "body": "A series of self portraits and knitted swatches were scanned for recording purposes. The practice includes a meticulous eye to collage objects and play with placement of things, to play with the eye travelling on the surface. Color, movement and rhythm become experimental processes. A curation and image making practice. ",
+      "body": "# Letting the eye travel across the surface\nA series of self portraits and knitted swatches were scanned for recording purposes. The practice includes a meticulous eye to collage objects and play with placement of things, to play with the eye travelling on the surface. Color, movement and rhythm become experimental processes. A curation and image making practice. ",
       "credits": "",
       "media": [
         {
@@ -185,10 +185,10 @@
         }
       ],
       "section": "selected",
-      "problem": "Create an online virtual exhibition for a personal artifact, in this case my grandmother's home, 3D scanned. The project questions how useful technology like LiDAR really is for archiving memory.",
-      "idea": "I 3D scanned the house and built a virtual archive around it.",
-      "execution": "You can walk through the rooms, spin the objects and turn the pages of a catalogue of things I remember. The objects were modelled with Meshy from my own catalogue artwork and graphic design. I also designed a pop-up card version, to test how much of that physicality can live in the digital, and come back out of it.",
-      "result": "Indestructible memory bits: a visual world you can step inside.",
+      "problem": "# How useful is LiDAR for keeping a memory?\nCreate an online virtual exhibition for a personal artifact, in this case my grandmother's home, 3D scanned. The project questions how useful technology like LiDAR really is for archiving memory.",
+      "idea": "# Scan the house, build the archive around it\nI 3D scanned the house and built a virtual archive around it.",
+      "execution": "# Rooms to walk, objects to spin, pages to turn\nYou can walk through the rooms, spin the objects and turn the pages of a catalogue of things I remember. The objects were modelled with Meshy from my own catalogue artwork and graphic design. I also designed a pop-up card version, to test how much of that physicality can live in the digital, and come back out of it.",
+      "result": "# Indestructible memory bits\nIndestructible memory bits: a visual world you can step inside.",
       "showClient": true
     },
     {
@@ -252,10 +252,10 @@
         }
       ],
       "section": "selected",
-      "problem": "AI can write the features. It doesn't give an app a point of view, a character, or a reason to smile at it every morning.",
-      "idea": "Sticky Bloom is a desktop stickies app for playful creatives. Before building anything with Claude Code, I designed the world it lives in: a mechanical flower made of gears, drawn first as lines, then brought to life in 3D.",
-      "execution": "The flower changes with the day, from Asleep to Heating up to Grinding, so the app follows the rhythm of a working day instead of sitting still as an icon. Two clocks keep Toronto and Istanbul side by side.",
-      "result": "Yes, when the design decisions come first. The code can be generated; the point of view can't. Claude Code built the app, and the logo and animations carry the sticky-notes concept further."
+      "problem": "# AI can write the features, not the character\nAI can write the features. It doesn't give an app a point of view, a character, or a reason to smile at it every morning.",
+      "idea": "# Design the world before the code\nSticky Bloom is a desktop stickies app for playful creatives. Before building anything with Claude Code, I designed the world it lives in: a mechanical flower made of gears, drawn first as lines, then brought to life in 3D.",
+      "execution": "# A flower that follows the working day\nThe flower changes with the day, from Asleep to Heating up to Grinding, so the app follows the rhythm of a working day instead of sitting still as an icon. Two clocks keep Toronto and Istanbul side by side.",
+      "result": "# The point of view can't be generated\nYes, when the design decisions come first. The code can be generated; the point of view can't. Claude Code built the app, and the logo and animations carry the sticky-notes concept further."
     },
     {
       "id": "mvoneg",
@@ -328,9 +328,9 @@
           "poster": "media/mvoneg/rosalissa-matchcards-draft-v5-fwli-poster.webp"
         }
       ],
-      "problem": "Rosalissa is a rosewater brand from Isparta, Türkiye. Its roses are picked and distilled in the same place: the distillery sits right at the farm. This spec campaign imagines Rosalissa's launch in Canada.",
-      "idea": "Beauty products rarely tell you where they come from. Rosalissa can: every batch is made in complete transparency with nature itself.\nFarm to Bottle: a land loved by its consumers loves them back, and sends them a postcard.\nI built the campaign around stamps: a nostalgic postcard from somewhere you hold dear to your heart. Each stamp shows the farm and the bottle, the people who pick the roses and what they become. Nothing sits in between.\nWhy a stamp: it carries the brand's story: simplicity and nostalgia, care and honest production. It stays close to its roots, close to an analogue way of life: innocent, direct and transparent.",
-      "execution": "A pair of stamps. On one, a rose picker in the field: \"Bottled right at the farm in Isparta, Türkiye.\" On the other, the bottle: \"Farm to Bottle. Isparta, Türkiye.\" Seen together, they read from farm to bottle.\nOne system. A perforated stamp frame, a blue sky that holds the headline, rose pink and a film grain across both. \"Isparta, Türkiye\" signs every stamp, and the logo sits in the corner like a postmark.\n2D mockups. The stamps are shown as postcards that arrive from elsewhere, the way you'd receive one from a loved one.",
+      "problem": "# A rosewater brand from Isparta, launching in Canada\nRosalissa is a rosewater brand from Isparta, Türkiye. Its roses are picked and distilled in the same place: the distillery sits right at the farm. This spec campaign imagines Rosalissa's launch in Canada.",
+      "idea": "# Farm to Bottle: a postcard from the land\nBeauty products rarely tell you where they come from. Rosalissa can: every batch is made in complete transparency with nature itself.\nFarm to Bottle: a land loved by its consumers loves them back, and sends them a postcard.\nI built the campaign around stamps: a nostalgic postcard from somewhere you hold dear to your heart. Each stamp shows the farm and the bottle, the people who pick the roses and what they become. Nothing sits in between.\nWhy a stamp: it carries the brand's story: simplicity and nostalgia, care and honest production. It stays close to its roots, close to an analogue way of life: innocent, direct and transparent.",
+      "execution": "# Two stamps that read from farm to bottle\nA pair of stamps. On one, a rose picker in the field: \"Bottled right at the farm in Isparta, Türkiye.\" On the other, the bottle: \"Farm to Bottle. Isparta, Türkiye.\" Seen together, they read from farm to bottle.\nOne system. A perforated stamp frame, a blue sky that holds the headline, rose pink and a film grain across both. \"Isparta, Türkiye\" signs every stamp, and the logo sits in the corner like a postmark.\n2D mockups. The stamps are shown as postcards that arrive from elsewhere, the way you'd receive one from a loved one.",
       "copy": "What if a land could send you a postcard?\nFarm to Bottle. Isparta, Türkiye.\nBottled right at the farm in Isparta, Türkiye.",
       "result": "",
       "section": "selected"
@@ -506,8 +506,8 @@
         }
       ],
       "section": "selected",
-      "idea": "I designed the visual language and brand world for Osseous, a fictional light design brand.",
-      "execution": "The animations for the short-form videos help build the playful world of Osseous."
+      "idea": "# A brand world for a fictional light brand\nI designed the visual language and brand world for Osseous, a fictional light design brand.",
+      "execution": "# Animations that build a playful world\nThe animations for the short-form videos help build the playful world of Osseous."
     },
     {
       "id": "8ly8v8",
@@ -573,8 +573,8 @@
         }
       ],
       "section": "selected",
-      "idea": "Late-90s aesthetics and organic, flowy volumes, the core of my personal identity.",
-      "execution": "The chrome \"e\" of my logo spins in front of everyday scenes: a road, a campfire at dusk, a car window at sunset, a bar, a hand, a park. The scenes carry a coarse, full-on texture; the logo stays a smooth 3D volume. Six short vertical videos, each one a card that places the logo somewhere new."
+      "idea": "# Late-90s texture, organic volume\nLate-90s aesthetics and organic, flowy volumes, the core of my personal identity.",
+      "execution": "# A smooth logo in coarse places\nThe chrome \"e\" of my logo spins in front of everyday scenes: a road, a campfire at dusk, a car window at sunset, a bar, a hand, a park. The scenes carry a coarse, full-on texture; the logo stays a smooth 3D volume. Six short vertical videos, each one a card that places the logo somewhere new."
     },
     {
       "id": "dq2oqb",
@@ -757,7 +757,7 @@
         "Graphic Design"
       ],
       "summary": "",
-      "body": "Made for the Substack post \"A Mediterranean summer can be exercised anywhere.\". Generated 3D models using photos I took during my Bodrum summer trip, as a keepsake of what I wanted to keep forever from my time there. ",
+      "body": "# A keepsake from a Bodrum summer\nMade for the Substack post \"A Mediterranean summer can be exercised anywhere.\". Generated 3D models using photos I took during my Bodrum summer trip, as a keepsake of what I wanted to keep forever from my time there. ",
       "media": [
         {
           "type": "image",
@@ -801,7 +801,7 @@
       "live": "tools/textures/",
       "repo": "",
       "body": "# Can a digital image feel printed?",
-      "process": "I built it with Claude Code. I defined the textures by reference to real print processes, set the look of the interface, and tested each filter against how the real thing looks on paper, sending it back until it did. Claude Code wrote the code; the taste and the decisions are mine.",
+      "process": "# Tested against the real thing on paper\nI built it with Claude Code. I defined the textures by reference to real print processes, set the look of the interface, and tested each filter against how the real thing looks on paper, sending it back until it did. Claude Code wrote the code; the taste and the decisions are mine.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
       "media": [
         {
@@ -826,9 +826,9 @@
           "alt": "The Textures Studio interface: presets on the left, the image in the centre, the filter stack on the right"
         }
       ],
-      "problem": "I love printed matter, and wanted digital images to carry its texture without a trip through a print shop or a heavy desktop app.",
-      "idea": "Drop in an image and stack textures on it: halftone, riso, newsprint, letterpress, cyanotype, grain, glyphs. Every parameter is tuned live, then a full-resolution PNG is exported.",
-      "execution": "It runs entirely in the browser. Nothing is uploaded; the pixels never leave the page.",
+      "problem": "# Print texture, without the print shop\nI love printed matter, and wanted digital images to carry its texture without a trip through a print shop or a heavy desktop app.",
+      "idea": "# Stack textures, tune them live\nDrop in an image and stack textures on it: halftone, riso, newsprint, letterpress, cyanotype, grain, glyphs. Every parameter is tuned live, then a full-resolution PNG is exported.",
+      "execution": "# Nothing leaves the page\nIt runs entirely in the browser. Nothing is uploaded; the pixels never leave the page.",
       "icon": "media/tools/textures-studio-result.webp"
     },
     {
@@ -847,7 +847,7 @@
       "live": "https://ceceming.github.io/Obj_renderer_environment/",
       "repo": "https://github.com/ceceming/Obj_renderer_environment",
       "body": "# What makes a 3D render look photographed?",
-      "process": "I built it with Claude Code. I set the brief and the standards — photographic lighting rigs, physically based materials, outputs a designer actually uses — and judged every build by eye against renders I would accept in client work. Claude Code wrote the code; I directed what it should do, what it should look like, and what was not good enough yet.",
+      "process": "# Judged by eye, against renders fit for client work\nI built it with Claude Code. I set the brief and the standards — photographic lighting rigs, physically based materials, outputs a designer actually uses — and judged every build by eye against renders I would accept in client work. Claude Code wrote the code; I directed what it should do, what it should look like, and what was not good enough yet.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
       "media": [
         {
@@ -872,9 +872,9 @@
           "alt": "The render studio's interface: model controls on the left, the render in the centre"
         }
       ],
-      "problem": "The hard part of getting a usable image out of a 3D file is not the geometry. It is the light.",
-      "idea": "The studio is built around light: 25 lighting rigs drawn from real photographic setups, every source movable, resizable and re-colourable, so the highlight on a glossy surface is the actual shape of the softbox you placed.",
-      "execution": "Drop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches.",
+      "problem": "# The hard part is the light\nThe hard part of getting a usable image out of a 3D file is not the geometry. It is the light.",
+      "idea": "# Built around real lighting rigs\nThe studio is built around light: 25 lighting rigs drawn from real photographic setups, every source movable, resizable and re-colourable, so the highlight on a glossy surface is the actual shape of the softbox you placed.",
+      "execution": "# From a model to a finished file\nDrop in a model, art-direct light and camera, and export a cut-out PNG, a print-resolution still, a frame sequence, or a linear EXR for grading. A command-line version renders the same scenes headlessly, up to 6K, for batches.",
       "icon": "media/tools/obj-render-studio-render.webp"
     },
     {
@@ -893,7 +893,7 @@
       "live": "https://ecem.world",
       "repo": "https://github.com/ceceming/ecem.world",
       "body": "# Can a portfolio be built by directing, not coding?\n\n## Two halves\n\nThe public site: black, one typeface, a pinned panel with the bio and an index, and a feed of work set in even rows, where nothing is cropped and a project unfolds in place.\n\nThe studio, which only I can use: a library where I drag projects into the order the site shows them, mark them draft, live or archived, upload images and video (resized in the browser before they are saved), preview the real site with unpublished changes, and publish everything in one step. My Substack posts arrive on their own, and I decide which appear and whether they open here or on Substack.\n\nThere is no server and no database: the site is a handful of files, the content is three of them, and publishing is a single commit to GitHub.",
-      "process": "I built it with Claude Code, in conversation. I started from four portfolios I admire, had them studied for layout, measurements and how each introduces its work, and decided from that what mine should do. From there I directed every step and judged each one in the browser: the pinned panel, the opening animation of the chrome \"e\", the About portrait that turns to colour on hover, hiding client names from the public site, replacing the project pop-up with projects that unfold in place. Claude Code wrote the code and tested it; I decided what it should be, and sent back what was not right.",
+      "process": "# Directed in conversation, judged in the browser\nI built it with Claude Code, in conversation. I started from four portfolios I admire, had them studied for layout, measurements and how each introduces its work, and decided from that what mine should do. From there I directed every step and judged each one in the browser: the pinned panel, the opening animation of the chrome \"e\", the About portrait that turns to colour on hover, hiding client names from the public site, replacing the project pop-up with projects that unfold in place. Claude Code wrote the code and tested it; I decided what it should be, and sent back what was not right.",
       "credits": "Designed and directed by: Ecem Öztürk\nBuilt with: Claude Code",
       "media": [
         {
