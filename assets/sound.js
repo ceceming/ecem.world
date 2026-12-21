@@ -1,8 +1,8 @@
 /* Sound.
 
-   A soft click when something is pressed, and a quieter tick when the
-   pointer passes over something that can be pressed (only with a mouse or
-   trackpad). The sounds are made in the browser, so there are no files to
+   A light tick when the pointer passes over something that can be
+   pressed (only with a mouse or trackpad), and the same tick, a little
+   fuller, when it is pressed. The sounds are made in the browser, so there are no files to
    load. "sound on / off" at the foot of the panel turns them off and the
    choice is remembered. Browsers only allow sound after a first click or
    key press, so the page is silent until then. */
@@ -23,37 +23,38 @@
     } catch (e) { ctx = null; }
   }
 
-  // A short burst of filtered noise with a fast fall: a dry, papery click.
-  // The tick is higher, shorter and quieter. Each one is pitched a little
-  // differently so repeats do not sound mechanical.
+  // One sound, the light tick, in two strengths: passing over something
+  // that can be pressed, and pressing it (a touch lower and fuller, so a
+  // tap on a phone, where there is no hovering, still answers). Each one
+  // is pitched a little differently so repeats do not sound mechanical.
   function play(kind) {
     if (!on || !ctx || ctx.state !== 'running') return;
     const now = performance.now();
     if (now - last[kind] < 60) return;
     last[kind] = now;
     try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* not supported */ }
-    const click = kind === 'click';
-    const len = click ? 0.05 : 0.025;
+    const press = kind === 'click';
+    const len = press ? 0.03 : 0.025;
     const t = ctx.currentTime;
     const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate);
     const d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, click ? 6 : 9);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 9);
     const src = ctx.createBufferSource();
     src.buffer = buf;
     src.playbackRate.value = 0.94 + Math.random() * 0.12;
     const band = ctx.createBiquadFilter();
     band.type = 'bandpass';
-    band.frequency.value = click ? 2300 : 5200;
-    band.Q.value = click ? 1.1 : 2.2;
+    band.frequency.value = press ? 4300 : 5200;
+    band.Q.value = 2.2;
     const body = ctx.createOscillator();
     body.type = 'sine';
-    body.frequency.setValueAtTime(click ? 190 : 900, t);
-    body.frequency.exponentialRampToValueAtTime(click ? 90 : 500, t + len);
+    body.frequency.setValueAtTime(press ? 760 : 900, t);
+    body.frequency.exponentialRampToValueAtTime(press ? 420 : 500, t + len);
     const bodyGain = ctx.createGain();
-    bodyGain.gain.setValueAtTime(click ? 0.5 : 0.08, t);
+    bodyGain.gain.setValueAtTime(press ? 0.1 : 0.08, t);
     bodyGain.gain.exponentialRampToValueAtTime(0.0001, t + len);
     const out = ctx.createGain();
-    out.gain.value = click ? 0.32 : 0.12;
+    out.gain.value = press ? 0.2 : 0.12;
     src.connect(band).connect(out);
     body.connect(bodyGain).connect(out);
     out.connect(ctx.destination);
