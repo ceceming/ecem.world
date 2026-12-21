@@ -311,6 +311,29 @@
 
   const STORY = [['body', 'Overview'], ['problem', 'Brief'], ['idea', 'Idea'], ['process', 'Process'], ['execution', 'Execution'], ['result', 'Result']];
 
+  /* One part of the story, laid out as a row: a headline on the left, the
+     text on the right. A first line starting "# " is the headline (without
+     one, the part's name stands in); each "## " line starts a smaller row
+     of its own. The first sentence of each row is the lead, in full white. */
+  const leadIn = (t) => {
+    const m = /^(.+?[.!?])(\s+.*)?$/.exec(t);
+    return m && m[2] ? `<span class="lead">${esc(m[1])}</span>${esc(m[2])}` : `<span class="lead">${esc(t)}</span>`;
+  };
+  function storyRows(text, label) {
+    const lines = String(text || '').split(/\n+/).map((l) => l.trim()).filter(Boolean);
+    let head = '';
+    if (lines[0] && /^# /.test(lines[0])) head = lines.shift().slice(2).trim();
+    const rows = [{ title: head || label, big: !head, sub: false, paras: [] }];
+    for (const l of lines) {
+      if (/^##? /.test(l)) rows.push({ title: l.replace(/^##? /, '').trim(), sub: true, paras: [] });
+      else rows[rows.length - 1].paras.push(l);
+    }
+    return rows.filter((r, i) => i === 0 || r.title || r.paras.length).map((r, i) => `<div class="pp-row${r.sub ? ' sub' : ''}">
+        ${r.sub ? `<h4 class="pp-hl">${esc(r.title)}</h4>` : i === 0 && !head ? `<h2 class="pp-label">${esc(label)}</h2>` : `<h3 class="pp-hl">${esc(r.title)}</h3>`}
+        <div class="pp-text">${r.paras.map((t, i) => `<p>${i === 0 ? leadIn(t) : esc(t)}</p>`).join('')}</div>
+      </div>`).join('');
+  }
+
   function tryLinks(p) {
     const links = [
       p.live ? `<a class="btn" href="${esc(/^(https?:|\/)/.test(p.live) ? p.live : '/' + p.live)}" target="_blank" rel="noopener">Try it ↗</a>` : '',
@@ -328,23 +351,25 @@
     const f = facts(p, true);
     // The one-line idea, unless the overview already opens with it.
     const idea = has(p.summary) && !String(p.body || '').trim().startsWith(`# ${p.summary.trim()}`) ? p.summary.trim() : '';
-    const story = STORY.filter(([k]) => has(p[k])).map(([k, label]) => `<section class="pp-sec">
-        <h2>${label}</h2><div class="prose">${k === 'body' ? prose(p[k]) : paras(p[k])}</div>
+    const story = STORY.filter(([k]) => has(p[k])).map(([k, label]) => `<section class="pp-sec" id="${k}" data-toc="${label}">
+        ${/^# /.test(String(p[k]).trim()) ? `<h2 class="pp-label">${label}</h2>` : ''}${storyRows(p[k], label)}
       </section>`).join('');
     const copy = String(p.copy || '').split('\n').map((t) => t.trim()).filter(Boolean);
     return `<article class="pp">
-      <a class="back" href="#${backHref}"><span aria-hidden="true">←</span> ${esc(backLabel)}</a>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#${backHref}">${esc(backLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.title)}</span></nav>
       <header class="pp-head">
         <h1 class="pp-title">${esc(p.title)}${badge(p)}</h1>
         ${idea ? `<p class="pp-idea">${esc(idea)}</p>` : ''}
-        ${f.length ? `<dl class="pp-facts">${f.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-        ${tryLinks(p)}
       </header>
       ${cover ? `<div class="pp-hero">${frame(cover, true)}</div>` : ''}
+      ${f.length || tryLinks(p) ? `<div class="pp-meta">
+        ${f.length ? `<dl class="pp-facts">${f.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+        ${tryLinks(p)}
+      </div>` : ''}
       ${story ? `<div class="pp-story">${story}</div>` : ''}
       ${rest.length ? `<div class="pp-gallery">${rest.map((m, i) => frame(m, i < 2)).join('')}</div>` : ''}
-      ${copy.length ? `<section class="pp-sec pp-copy"><h2>Headlines &amp; taglines</h2><div>${copy.map((c) => `<p>${esc(c)}</p>`).join('')}</div></section>` : ''}
-      ${has(p.credits) ? `<section class="pp-sec"><h2>Credits</h2><div>${credits(p.credits)}</div></section>` : ''}
+      ${copy.length ? `<section class="pp-sec pp-copy" id="copy" data-toc="Headlines"><div class="pp-row"><h2 class="pp-label">Headlines &amp; taglines</h2><div class="pp-text">${copy.map((c) => `<p>${esc(c)}</p>`).join('')}</div></div></section>` : ''}
+      ${has(p.credits) ? `<section class="pp-sec" id="credits" data-toc="Credits"><div class="pp-row"><h2 class="pp-label">Credits</h2><div class="pp-text">${credits(p.credits)}</div></div></section>` : ''}
       ${ctaHtml(p)}
       ${next ? `<a class="next" href="#/${esc(next.slug)}"><span>Next project</span><strong>${esc(next.title)} <span aria-hidden="true">→</span></strong></a>` : ''}
     </article>`;
@@ -579,6 +604,7 @@
     if (key === 'work' && listOf(posts.find((x) => x.slug === shown) || {}) === 'tools') toolsOpen = true;
 
     view.innerHTML = html;
+    buildToc();
     // What I offer and the CV open like a page being unfolded into place.
     view.classList.remove('opening');
     if (anim) { void view.offsetWidth; view.classList.add('opening'); }
@@ -590,6 +616,33 @@
     window.scrollTo(0, LISTS[key] !== undefined ? (scrollAt[key] || 0) : 0);
     shown = key;
   }
+
+  /* On a project page, its parts are listed in the panel, under the menu,
+     and the part being read is lit as the page scrolls. A click scrolls to
+     the part without changing the address. */
+  const toc = slot('toc');
+  let spy = null;
+  function buildToc() {
+    if (spy) { spy.disconnect(); spy = null; }
+    const secs = [...view.querySelectorAll('[data-toc]')];
+    toc.hidden = secs.length < 2;
+    toc.innerHTML = secs.length < 2 ? '' : `<span class="toc-title">On this page</span>` + secs.map((s) => `<a href="#${s.id}" data-to="${s.id}">${esc(s.dataset.toc)}</a>`).join('');
+    if (secs.length < 2) return;
+    const seen = new Map();
+    spy = new IntersectionObserver((es) => {
+      es.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+      const on = secs.find((s) => seen.get(s.id));
+      toc.querySelectorAll('a').forEach((a) => a.classList.toggle('on', !!on && a.dataset.to === on.id));
+    }, { rootMargin: '-15% 0px -55% 0px' });
+    secs.forEach((s) => spy.observe(s));
+  }
+  toc.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-to]');
+    if (!a) return;
+    e.preventDefault();
+    const el = document.getElementById(a.dataset.to);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
   window.addEventListener('hashchange', route);
 

@@ -719,12 +719,12 @@
       <div class="fields">
         ${field('summary', 'The idea, in one line', p.summary, 'placeholder="e.g. What if a land could send you a postcard?"', 'highlighted under the title')}
         ${field('tags', tool ? 'What it does' : 'Disciplines', (p.tags || []).join(', '), 'placeholder="e.g. Campaign, Art Direction"', 'comma between')}
-        ${area('body', 'Overview', p.body, 3, 'the project in two or three sentences. A line starting with # becomes a big question')}
-        ${area('problem', 'Brief', p.problem, 3, 'what was asked, for whom, and why')}
-        ${area('idea', 'Idea', p.idea, 4, 'the insight, and the idea that answers it')}
-        ${area('process', 'Process', p.process, 4, 'research, sketches, tests, decisions along the way')}
-        ${area('execution', 'Execution', p.execution, 4, 'what was made: the system, the pieces, the craft')}
-        ${area('result', 'Result', p.result, 2, 'what came of it: numbers, reactions, where it went')}
+        ${area('body', 'Overview', p.body, 3, 'the project in two or three sentences. Start with a line beginning # for the headline beside the text; a line beginning ## starts a smaller part')}
+        ${area('problem', 'Brief', p.problem, 3, 'what was asked, for whom, and why. Optional: a first line beginning # is its headline')}
+        ${area('idea', 'Idea', p.idea, 4, 'the insight, and the idea that answers it. Optional: a first line beginning # is its headline')}
+        ${area('process', 'Process', p.process, 4, 'research, sketches, tests, decisions along the way. Optional: a first line beginning # is its headline')}
+        ${area('execution', 'Execution', p.execution, 4, 'what was made: the system, the pieces, the craft. Optional: a first line beginning # is its headline')}
+        ${area('result', 'Result', p.result, 2, 'what came of it: numbers, reactions, where it went. Optional: a first line beginning # is its headline')}
         ${area('copy', 'Headlines & taglines', p.copy, 3, 'one per line')}
         ${area('credits', 'Credits', p.credits, 3, 'one per line, e.g. Photography: Name')}
       </div>`);
